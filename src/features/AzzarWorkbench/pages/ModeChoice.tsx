@@ -72,7 +72,7 @@ const ModeChoice: FC = () => {
   const [selected, setSelected] = useState<'company' | 'individual'>('company');
 
   return (
-    <Page maxWidth={820}>
+    <Page noNav maxWidth={820}>
       <Flexbox gap={24}>
         <Flexbox gap={12}>
           <Header subtitle={t('modeSubtitle')} title={t('modeTitle')} />

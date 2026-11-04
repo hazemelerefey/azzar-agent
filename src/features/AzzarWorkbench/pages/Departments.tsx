@@ -12,7 +12,18 @@ import {
 import { recommendForDepartment } from '../domain/matcher';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { useAzzarT } from '../ui/i18n';
-import { BiList, Btn, Card, DeptAvatar, Header, Marker, Notice, Page, styles } from '../ui/kit';
+import {
+  AgentAvatar,
+  BiList,
+  Btn,
+  Card,
+  DeptAvatar,
+  Header,
+  Marker,
+  Notice,
+  Page,
+  styles,
+} from '../ui/kit';
 
 const DepartmentCard: FC<{ template: DepartmentTemplate }> = ({ template }) => {
   const { bi, t } = useAzzarT();
@@ -60,7 +71,8 @@ const DepartmentCard: FC<{ template: DepartmentTemplate }> = ({ template }) => {
             {recs.slice(0, 2).map((r) => (
               <div key={r.agent.id} style={{ fontSize: 12, marginBottom: 6 }}>
                 <div style={{ ...styles.row, justifyContent: 'space-between' }}>
-                  <span>
+                  <span style={{ alignItems: 'center', display: 'inline-flex', gap: 6 }}>
+                    <AgentAvatar agent={r.agent} size={18} />
                     <strong>{bi(r.agent.name)}</strong> ({r.matchedTags.join(', ')})
                   </span>
                   <Marker
@@ -71,10 +83,7 @@ const DepartmentCard: FC<{ template: DepartmentTemplate }> = ({ template }) => {
                 {r.agent.kind === 'manager' &&
                   r.agent.availability === 'available' &&
                   !r.installed && (
-                    <Btn
-                      primary
-                      onClick={() => install(r.agent.id, { departmentId: template.id })}
-                    >
+                    <Btn primary onClick={() => install(r.agent.id, { departmentId: template.id })}>
                       {t('install')}
                     </Btn>
                   )}

@@ -9,10 +9,7 @@ const isDefaultOrLegacySystemRole = (role?: string) => {
   if (!role || !role.trim()) return true;
   const trimmed = role.trim();
   if (trimmed === 'You are Azzar, an AI Agent will help users.') return true;
-  if (
-    trimmed.startsWith('You are Azzar, an AI Agent') &&
-    (!trimmed.includes('AZZAR (أذّار)') || trimmed.includes('Chief Agent Orchestrator'))
-  ) {
+  if (trimmed.startsWith('You are Azzar, an AI Agent') && !trimmed.includes('AZZAR (أذّار)')) {
     return true;
   }
   return false;
@@ -24,10 +21,13 @@ const isDefaultOrLegacySystemRole = (role?: string) => {
  * Note: model and provider are intentionally undefined to use user's default settings
  */
 export const INBOX: BuiltinAgentDefinition = {
-  avatar: '/avatars/azzar-ai.png',
+  avatar: '/avatars/dark/00-azzar-orchestrator-dark.svg',
   runtime: (ctx) => {
     const defaultRole = createSystemRole(ctx.userLocale, {
       name: ctx.agentName,
+      nationality: ctx.nationality,
+      nationalityChanged: ctx.nationalityChanged,
+      previousNationality: ctx.previousNationality,
       title: ctx.agentTitle,
     });
     const stored = ctx.storedSystemRole?.trim();

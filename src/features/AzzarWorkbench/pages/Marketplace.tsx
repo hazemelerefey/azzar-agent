@@ -14,10 +14,11 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
 import { AGENT_TEMPLATES, DEPARTMENT_TEMPLATES, getDepartmentTemplate } from '../catalog';
+import { useChatWithAgent } from '../hooks/useChatWithAgent';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { AgentDetails } from '../ui/AgentDetails';
 import { useAzzarT } from '../ui/i18n';
-import { Btn, Card, DeptAvatar, Header, Marker, Notice, Page, styles } from '../ui/kit';
+import { AgentAvatar, Btn, Card, Header, Marker, Notice, Page, styles } from '../ui/kit';
 
 type MarketplaceTab = 'agents' | 'skills' | 'mcp';
 
@@ -35,6 +36,7 @@ const Marketplace: FC = () => {
   const mode = useWorkbench((s) => s.mode);
   const installs = useWorkbench((s) => s.installs);
   const install = useWorkbench((s) => s.installAgent);
+  const chatWithAgent = useChatWithAgent();
 
   const [activeTab, setActiveTab] = useState<MarketplaceTab>('agents');
   const [searchQuery, setSearchQuery] = useState('');
@@ -329,7 +331,7 @@ const Marketplace: FC = () => {
                   <Card key={a.id}>
                     <Flexbox gap={12}>
                       <Flexbox horizontal align="center" gap={12}>
-                        {dept && <DeptAvatar department={dept} size={44} />}
+                        <AgentAvatar agent={a} size={44} />
                         <Flexbox gap={2}>
                           <strong style={{ fontSize: 15 }}>{bi(a.name)}</strong>
                           <span style={styles.muted}>
@@ -350,6 +352,12 @@ const Marketplace: FC = () => {
                           <Btn primary onClick={() => install(a.id)}>
                             <Icon icon={Download} size="small" />
                             <span>{t('install')}</span>
+                          </Btn>
+                        )}
+                        {isInstalled && (
+                          <Btn primary onClick={() => void chatWithAgent(a.id)}>
+                            <Icon icon={Bot} size="small" />
+                            <span>{t('chat')}</span>
                           </Btn>
                         )}
                         {isInstalled && (
@@ -413,11 +421,19 @@ const Marketplace: FC = () => {
                               width: 40,
                             }}
                           >
-                            {ca.avatar?.startsWith('http') ? (
+                            {ca.avatar &&
+                            (ca.avatar.startsWith('http') ||
+                              ca.avatar.startsWith('/') ||
+                              ca.avatar.startsWith('data:')) ? (
                               <img
                                 alt={ca.title}
                                 src={ca.avatar}
-                                style={{ borderRadius: 6, height: 32, width: 32 }}
+                                style={{
+                                  borderRadius: 6,
+                                  height: 32,
+                                  objectFit: 'contain',
+                                  width: 32,
+                                }}
                               />
                             ) : (
                               ca.avatar || '🤖'
@@ -511,11 +527,14 @@ const Marketplace: FC = () => {
                           width: 40,
                         }}
                       >
-                        {sk.avatar?.startsWith('http') ? (
+                        {sk.avatar &&
+                        (sk.avatar.startsWith('http') ||
+                          sk.avatar.startsWith('/') ||
+                          sk.avatar.startsWith('data:')) ? (
                           <img
                             alt={sk.title}
                             src={sk.avatar}
-                            style={{ borderRadius: 6, height: 32, width: 32 }}
+                            style={{ borderRadius: 6, height: 32, objectFit: 'contain', width: 32 }}
                           />
                         ) : (
                           sk.avatar || '⚡'

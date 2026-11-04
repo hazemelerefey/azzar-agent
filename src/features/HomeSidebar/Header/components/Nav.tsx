@@ -45,7 +45,7 @@ const WORKBENCH_NAV_ITEMS: WorkbenchNavItemConfig[] = [
     companyOnly: true,
     icon: Network,
     key: 'cao',
-    title: 'CAO Tree (Admin)',
+    title: 'System Tree',
     url: '/azzar/cao',
   },
 ];

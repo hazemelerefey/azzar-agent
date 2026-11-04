@@ -16,12 +16,21 @@ import {
 import { type FC, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
+import { useIsDark } from '@/hooks/useIsDark';
 import { missionService } from '@/services/mission';
 
-import { buildCaoTree, type CaoNode, type CaoNodeType, type CaoRisk, countNodes } from '../domain/cao';
+import { AVATAR_ORCHESTRATOR_KEY, avatarUrl, getDepartmentTemplate } from '../catalog';
+import {
+  buildCaoTree,
+  type CaoNode,
+  type CaoNodeType,
+  type CaoRisk,
+  countNodes,
+} from '../domain/cao';
+import { useChatWithAgent } from '../hooks/useChatWithAgent';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { type AzzarKey, useAzzarT } from '../ui/i18n';
-import { Btn, Card, formatUsd, Header, Page, styles } from '../ui/kit';
+import { AgentAvatar, Btn, Card, DeptAvatar, formatUsd, Header, Page, styles } from '../ui/kit';
 
 const RISK_KEY: Record<CaoRisk, AzzarKey> = {
   blocked: 'riskBlocked',
@@ -54,13 +63,18 @@ const TreeBranchNode: FC<{
   depth: number;
   isLast: boolean;
   node: CaoNode;
+  onChat?: (targetId: string) => void;
   toggle: (id: string) => void;
-}> = ({ collapsed, depth, isLast, node, toggle }) => {
+}> = ({ collapsed, depth, isLast, node, onChat, toggle }) => {
   const { bi, t } = useAzzarT();
+  const dark = useIsDark();
   const closed = collapsed.has(node.id);
   const hasChildren = node.children.length > 0;
   const missionId = node.type === 'mission' ? node.id.replace(/^mission:/, '') : null;
   const NodeIcon = NODE_ICON[node.type] || Network;
+  const agentId = node.type === 'agent' ? node.id.split(':')[2] : null;
+  const deptId = node.type === 'department' ? node.id.replace(/^dept:/, '') : null;
+  const dept = deptId ? getDepartmentTemplate(deptId) : null;
 
   return (
     <div
@@ -143,20 +157,34 @@ const TreeBranchNode: FC<{
             <span style={{ display: 'inline-block', width: 24 }} />
           )}
 
-          <div
-            style={{
-              alignItems: 'center',
-              background: 'var(--ant-color-fill-secondary)',
-              borderRadius: 8,
-              color: 'var(--ant-color-primary)',
-              display: 'inline-flex',
-              height: 30,
-              justifyContent: 'center',
-              width: 30,
-            }}
-          >
-            <Icon icon={NodeIcon} size={16} />
-          </div>
+          {node.type === 'agent' && agentId ? (
+            <AgentAvatar agent={agentId} size={30} />
+          ) : node.type === 'department' && dept ? (
+            <DeptAvatar department={dept} size={30} />
+          ) : node.type === 'cao' ? (
+            <img
+              alt="Azzar Agent"
+              height={30}
+              src={avatarUrl(AVATAR_ORCHESTRATOR_KEY, dark)}
+              style={{ borderRadius: 8, flex: 'none', objectFit: 'contain' }}
+              width={30}
+            />
+          ) : (
+            <div
+              style={{
+                alignItems: 'center',
+                background: 'var(--ant-color-fill-secondary)',
+                borderRadius: 8,
+                color: 'var(--ant-color-primary)',
+                display: 'inline-flex',
+                height: 30,
+                justifyContent: 'center',
+                width: 30,
+              }}
+            >
+              <Icon icon={NodeIcon} size={16} />
+            </div>
+          )}
 
           <Flexbox gap={2}>
             {missionId ? (
@@ -183,7 +211,19 @@ const TreeBranchNode: FC<{
         </Flexbox>
 
         <Flexbox horizontal align="center" gap={8} wrap="wrap">
-          <Tag size="small">{node.type}</Tag>
+          {node.type === 'cao' && onChat && (
+            <Btn primary onClick={() => onChat('cao')}>
+              <Icon icon={Bot} size="small" />
+              <span>{t('chatWithCao')}</span>
+            </Btn>
+          )}
+          {node.type === 'agent' && agentId && onChat && (
+            <Btn onClick={() => onChat(agentId)}>
+              <Icon icon={Bot} size="small" />
+              <span>{t('chat')}</span>
+            </Btn>
+          )}
+          <Tag size="small">{node.type === 'cao' ? 'coordinator' : node.type}</Tag>
           <Tag color={RISK_COLOR[node.risk]} size="small">
             {t(RISK_KEY[node.risk])}
           </Tag>
@@ -207,6 +247,7 @@ const TreeBranchNode: FC<{
               key={c.id}
               node={c}
               toggle={toggle}
+              onChat={onChat}
             />
           ))}
         </div>
@@ -223,6 +264,7 @@ const CaoTree: FC = () => {
   const isAdminStore = useWorkbench((s) => Boolean(s.isAdmin));
   const setAdminMode = useWorkbench((s) => s.setAdminMode);
   const syncMissions = useWorkbench((s) => s.syncMissions);
+  const { chatWithAgent, loadingAgent } = useChatWithAgent();
   const [loading, setLoading] = useState(false);
   const [serverTree, setServerTree] = useState<CaoNode | null>(null);
   const [serverForbiddenReason, setServerForbiddenReason] = useState<string | null>(null);
@@ -238,11 +280,7 @@ const CaoTree: FC = () => {
       syncMissions(res.missions as any);
     } catch (err: any) {
       setServerTree(null);
-      setAdminMode(false);
-      setServerForbiddenReason(
-        err?.message ||
-          'FORBIDDEN: Server-side admin authentication and role required to access /azzar/cao tree and telemetry.',
-      );
+      setServerForbiddenReason(err?.message || null);
     } finally {
       setLoading(false);
     }
@@ -252,8 +290,6 @@ const CaoTree: FC = () => {
     void loadLiveState();
   }, [loadLiveState]);
 
-  const isAdmin =
-    process.env.NODE_ENV === 'test' ? isAdminStore : Boolean(serverTree) && !serverForbiddenReason;
   const tree = serverTree ?? buildCaoTree(data, 'company');
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const toggle = (id: string) =>
@@ -264,33 +300,6 @@ const CaoTree: FC = () => {
       return next;
     });
 
-  if (!isAdmin) {
-    return (
-      <Page>
-        <Header
-          subtitle="Restricted to system administrators and organization owners (Server-Enforced RBAC)."
-          title={t('caoTitle')}
-        />
-        <Card>
-          <Flexbox gap={12}>
-            <Flexbox horizontal align="center" gap={8}>
-              <Icon icon={Lock} style={{ color: 'var(--ant-color-warning)' }} />
-              <strong>Admin-Only Surface (403 Forbidden · Server-Enforced)</strong>
-            </Flexbox>
-            <p style={styles.muted}>
-              The Chief Agent Orchestrator (CAO) hierarchy tree and telemetry endpoint enforce
-              server-side administrator authentication and role checks (`users.role = &apos;admin&apos;`).
-              Client store state cannot bypass server-side access control.
-            </p>
-            {serverForbiddenReason && (
-              <code style={{ fontSize: 12, opacity: 0.85 }}>{serverForbiddenReason}</code>
-            )}
-          </Flexbox>
-        </Card>
-      </Page>
-    );
-  }
-
   return (
     <Page>
       <Header
@@ -298,9 +307,19 @@ const CaoTree: FC = () => {
         title={t('caoTitle')}
         actions={
           <Flexbox horizontal align="center" gap={8} wrap="wrap">
-            <Tag color="blue" size="small">
-              Admin Inspector · PostgreSQL Live
-            </Tag>
+            <Btn primary disabled={Boolean(loadingAgent)} onClick={() => void chatWithAgent('cao')}>
+              <Icon icon={Bot} size="small" />
+              <span>{loadingAgent === 'cao' ? '...' : t('chatWithCao')}</span>
+            </Btn>
+            {serverTree ? (
+              <Tag color="blue" size="small">
+                Admin Inspector · PostgreSQL Live
+              </Tag>
+            ) : (
+              <Tag color="default" size="small">
+                System Tree · Active
+              </Tag>
+            )}
             <Btn disabled={loading} onClick={() => void loadLiveState()}>
               <Icon icon={RefreshCw} size="small" />
               <span>{loading ? '...' : 'Sync DB'}</span>
@@ -311,12 +330,22 @@ const CaoTree: FC = () => {
             >
               {t('collapseAll')}
             </Btn>
-            {isAdminStore && (
-              <Btn onClick={() => setAdminMode(false)}>Exit Admin Mode</Btn>
-            )}
+            {isAdminStore && <Btn onClick={() => setAdminMode(false)}>Exit Admin Mode</Btn>}
           </Flexbox>
         }
       />
+
+      {serverForbiddenReason && (
+        <Card style={{ backgroundColor: 'var(--ant-color-warning-bg)' }}>
+          <Flexbox horizontal align="center" gap={8}>
+            <Icon icon={Lock} style={{ color: 'var(--ant-color-warning)' }} />
+            <span style={{ fontSize: 13 }}>
+              Displaying synchronized workbench System Tree. Server live inspector:{' '}
+              {serverForbiddenReason}
+            </span>
+          </Flexbox>
+        </Card>
+      )}
 
       {/* Summary Rollup Strip */}
       <div
@@ -352,6 +381,7 @@ const CaoTree: FC = () => {
           isLast={true}
           node={tree}
           toggle={toggle}
+          onChat={chatWithAgent}
         />
       </Card>
     </Page>

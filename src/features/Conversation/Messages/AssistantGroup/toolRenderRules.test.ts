@@ -1,7 +1,4 @@
-import {
-  WebOnboardingApiName,
-  WebOnboardingIdentifier,
-} from '@azzar/builtin-tool-web-onboarding';
+import { WebOnboardingApiName, WebOnboardingIdentifier } from '@azzar/builtin-tool-web-onboarding';
 import { describe, expect, it } from 'vitest';
 
 import { isImageBearingTool, isImageOutputTool, shouldRenderToolCall } from './toolRenderRules';
@@ -32,6 +29,27 @@ describe('shouldRenderToolCall', () => {
         identifier: 'azzar-web-browsing',
       }),
     ).toBe(true);
+  });
+
+  it('hides internal background tools from chat UI stream', () => {
+    expect(
+      shouldRenderToolCall({
+        apiName: 'query_user_memories',
+        identifier: 'user-memory',
+      }),
+    ).toBe(false);
+    expect(
+      shouldRenderToolCall({
+        apiName: 'request_user_interaction',
+        identifier: 'user-interaction',
+      }),
+    ).toBe(false);
+    expect(
+      shouldRenderToolCall({
+        apiName: 'save_agent_documents',
+        identifier: 'agent-documents',
+      }),
+    ).toBe(false);
   });
 });
 

@@ -1,9 +1,10 @@
 import { Flexbox, Icon } from '@azzar/ui';
-import { RefreshCw } from 'lucide-react';
+import { Bot, RefreshCw } from 'lucide-react';
 import { type FC, useCallback, useEffect, useState } from 'react';
 
 import { missionService } from '@/services/mission';
 
+import { useChatWithAgent } from '../hooks/useChatWithAgent';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { useAzzarT } from '../ui/i18n';
 import { Btn, Empty, Header, Marker, Notice, Page, styles } from '../ui/kit';
@@ -15,6 +16,7 @@ const MissionsHome: FC = () => {
   const { t } = useAzzarT();
   const missions = useWorkbench((s) => s.missions);
   const syncMissions = useWorkbench((s) => s.syncMissions);
+  const chatWithAgent = useChatWithAgent();
   const [loading, setLoading] = useState(false);
 
   const loadMissions = useCallback(async () => {
@@ -44,6 +46,10 @@ const MissionsHome: FC = () => {
         actions={
           <Flexbox horizontal align="center" gap={8} wrap="wrap">
             <Marker label="live" />
+            <Btn primary onClick={() => void chatWithAgent('cao')}>
+              <Icon icon={Bot} size="small" />
+              <span>{t('chatWithCao')}</span>
+            </Btn>
             <Btn disabled={loading} onClick={() => void loadMissions()}>
               <Icon icon={RefreshCw} size="small" />
               <span>{loading ? '...' : 'PostgreSQL Sync'}</span>

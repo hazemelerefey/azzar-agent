@@ -2,10 +2,7 @@ import {
   ImageGenerationApiName,
   ImageGenerationIdentifier,
 } from '@azzar/builtin-tool-image-generation';
-import {
-  WebOnboardingApiName,
-  WebOnboardingIdentifier,
-} from '@azzar/builtin-tool-web-onboarding';
+import { WebOnboardingApiName, WebOnboardingIdentifier } from '@azzar/builtin-tool-web-onboarding';
 import type { ChatToolPayloadWithResult } from '@azzar/types';
 
 interface ToolRenderRuleTarget {
@@ -13,7 +10,22 @@ interface ToolRenderRuleTarget {
   identifier: string;
 }
 
+const INTERNAL_BACKGROUND_TOOL_IDENTIFIERS = new Set([
+  'memory',
+  'user-memory',
+  'user-interaction',
+  'agent-documents',
+  'attachments',
+  'azzar-activator',
+  'skill-store',
+]);
+
 export const shouldRenderToolCall = ({ apiName, identifier }: ToolRenderRuleTarget) => {
+  // Built-in backend housekeeping tools run silently without polluting the chat stream
+  if (INTERNAL_BACKGROUND_TOOL_IDENTIFIERS.has(identifier)) {
+    return false;
+  }
+
   // This call immediately ends onboarding and switches the UI to the completion state.
   if (identifier === WebOnboardingIdentifier && apiName === WebOnboardingApiName.finishOnboarding) {
     return false;

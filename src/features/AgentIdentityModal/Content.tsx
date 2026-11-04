@@ -1,7 +1,16 @@
 'use client';
 
-import { randomAgentName } from '@azzar/const';
-import { ActionIcon, Button, cssVar, Flexbox, Input, Text, useModalContext } from '@azzar/ui';
+import { AGENT_NATIONALITIES, randomAgentName } from '@azzar/const';
+import {
+  ActionIcon,
+  Button,
+  cssVar,
+  Flexbox,
+  Input,
+  Select,
+  Text,
+  useModalContext,
+} from '@azzar/ui';
 import { DicesIcon } from 'lucide-react';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -80,6 +89,16 @@ const AgentIdentityContent = memo<AgentIdentityContentProps>(({ agentId }) => {
           placeholder={t('settingAgent.role.placeholder', { ns: 'setting' })}
           value={form.title}
           onChange={(e) => form.setTitle(e.target.value)}
+        />
+      </Field>
+      <Field label={'الجنسية واللهجة (Nationality & Dialect)'}>
+        <Select
+          value={form.nationality}
+          options={AGENT_NATIONALITIES.map((n) => ({
+            label: `${n.flagEmoji} ${n.nameAr} (${n.nameEn}) — ${n.dialectAr}`,
+            value: n.code,
+          }))}
+          onChange={(value) => form.setNationality(value as string)}
         />
       </Field>
       {/* A builtin agent's identifier is not an editable field at all, so it is

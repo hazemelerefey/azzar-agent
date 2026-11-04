@@ -74,11 +74,14 @@ describe('AzzarOllamaAI', () => {
         model: 'model-id',
         options: {
           frequency_penalty: undefined,
+          num_ctx: 65536,
+          num_predict: 16384,
           presence_penalty: undefined,
           temperature: undefined,
           top_p: undefined,
         },
         stream: true,
+        tools: undefined,
       });
       expect(response).toBeInstanceOf(Response);
     });
@@ -144,11 +147,14 @@ describe('AzzarOllamaAI', () => {
         model: 'model-id',
         options: {
           frequency_penalty: undefined,
+          num_ctx: 65536,
+          num_predict: 16384,
           presence_penalty: undefined,
           temperature: 0.35,
           top_p: undefined,
         },
         stream: true,
+        tools: undefined,
       });
       expect(response).toBeInstanceOf(Response);
     });
@@ -311,6 +317,8 @@ describe('AzzarOllamaAI', () => {
         model: 'model-id',
         options: {
           frequency_penalty: 0.5,
+          num_ctx: 65536,
+          num_predict: 16384,
           presence_penalty: 0.3,
           temperature: 0.4,
           top_p: 0.9,
@@ -362,18 +370,18 @@ describe('AzzarOllamaAI', () => {
       expect(listMock).toHaveBeenCalled();
       expect(models).toEqual([
         {
-          contextWindowTokens: undefined,
-          displayName: undefined,
-          enabled: false,
+          contextWindowTokens: 32_768,
+          displayName: 'model-1',
+          enabled: true,
           functionCall: false,
           id: 'model-1',
           reasoning: false,
           vision: false,
         },
         {
-          contextWindowTokens: undefined,
-          displayName: undefined,
-          enabled: false,
+          contextWindowTokens: 32_768,
+          displayName: 'model-2',
+          enabled: true,
           functionCall: false,
           id: 'model-2',
           reasoning: false,
@@ -426,7 +434,7 @@ describe('AzzarOllamaAI', () => {
 
       expect(models.length).toBe(2);
       const unknownModel = models.find((m) => m.id === 'unknown-model');
-      expect(unknownModel?.enabled).toBe(false);
+      expect(unknownModel?.enabled).toBe(true);
     });
 
     it('should set functionCall from known model abilities', async () => {

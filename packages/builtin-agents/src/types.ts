@@ -79,8 +79,17 @@ export interface RuntimeContext {
   /** Current model being used */
   model?: string;
 
+  /** Nationality code (e.g. "EG", "SA", "AE", "US", "GB") */
+  nationality?: string;
+
+  /** Whether the nationality setting was recently changed by the user */
+  nationalityChanged?: boolean;
+
   /** Plugins enabled for the agent */
   plugins?: string[];
+
+  /** The previous nationality code if changed */
+  previousNationality?: string;
 
   /**
    * The system role stored on the agent row, when the user customized it.

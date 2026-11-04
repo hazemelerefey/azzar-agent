@@ -286,7 +286,10 @@ export function defineConfig(config: CustomNextConfig) {
     reactStrictMode: true,
     // Old clients keep their image URLs; App routes take precedence over this fallback.
     rewrites: async () => ({
-      fallback: [{ destination: '/static/app-images/:path*', source: '/app-images/:path*' }],
+      fallback: [
+        { destination: '/static/app-images/:path*', source: '/app-images/:path*' },
+        { destination: '/avatars/:path*', source: '/azzar/avatars/:path*' },
+      ],
     }),
     redirects: async () => [
       // Sitemap generation lives on the landing site; keep legacy app sitemap URLs crawlable.

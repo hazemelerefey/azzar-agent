@@ -1,7 +1,9 @@
 import { Flexbox, Icon } from '@azzar/ui';
 import { Bot, Building2, Folder, Network, Newspaper, Store, Target } from 'lucide-react';
-import { type CSSProperties, type FC } from 'react';
+import { type CSSProperties, type FC, useEffect } from 'react';
 import { NavLink } from 'react-router';
+
+import { missionService } from '@/services/mission';
 
 import { useWorkbench } from '../hooks/useWorkbench';
 import { type AzzarKey, useAzzarT } from './i18n';
@@ -15,7 +17,7 @@ interface Item {
 }
 
 const ITEMS: Item[] = [
-  { icon: Target, label: 'navHome', to: '/' },
+  { icon: Target, label: 'navHome', to: '/azzar/missions' },
   { icon: Store, label: 'navMarketplace', to: '/azzar/marketplace' },
   { icon: Bot, label: 'navAgents', to: '/azzar/agents' },
   { companyOnly: true, icon: Building2, label: 'navDepartments', to: '/azzar/departments' },
@@ -62,6 +64,17 @@ export const WorkbenchNav: FC = () => {
   const { t } = useAzzarT();
   const mode = useWorkbench((s) => s.mode);
   const isAdmin = useWorkbench((s) => Boolean(s.isAdmin));
+  const setAdminMode = useWorkbench((s) => s.setAdminMode);
+
+  useEffect(() => {
+    if (mode === 'company' && !isAdmin && process.env.NODE_ENV !== 'test') {
+      void missionService
+        .getCaoTree('company')
+        .then(() => setAdminMode(true))
+        .catch(() => {});
+    }
+  }, [mode, isAdmin, setAdminMode]);
+
   if (!mode) return null;
 
   return (

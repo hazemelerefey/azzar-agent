@@ -18,6 +18,7 @@ import { getAgentTemplate } from '../catalog';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { useAzzarT } from '../ui/i18n';
 import {
+  AgentAvatar,
   BiList,
   Btn,
   Card,
@@ -408,7 +409,21 @@ const MissionPage: FC = () => {
         ) : (
           <Flexbox horizontal align="center" gap={8} wrap="wrap">
             {mission.activeSpecialists.map((s: string) => (
-              <Marker raw key={s} label={agentName(s)} />
+              <Flexbox
+                horizontal
+                align="center"
+                gap={6}
+                key={s}
+                style={{
+                  backgroundColor: 'var(--ant-color-fill-secondary)',
+                  borderRadius: 6,
+                  fontSize: 12,
+                  padding: '3px 8px',
+                }}
+              >
+                <AgentAvatar agent={s} size={18} />
+                <span>{agentName(s)}</span>
+              </Flexbox>
             ))}
           </Flexbox>
         )}
@@ -443,8 +458,17 @@ const MissionPage: FC = () => {
                       <Marker raw label={`${n.kind} · ${dbNode?.status || n.status}`} />
                     </Flexbox>
                   </Flexbox>
-                  <span style={{ ...styles.muted, fontSize: 12 }}>
-                    {dbNode?.assignee || agentName(n.agentId)}
+                  <span
+                    style={{
+                      ...styles.muted,
+                      alignItems: 'center',
+                      display: 'inline-flex',
+                      fontSize: 12,
+                      gap: 6,
+                    }}
+                  >
+                    <AgentAvatar agent={n.agentId} size={16} />
+                    <span>{dbNode?.assignee || agentName(n.agentId)}</span>
                   </span>
                   {n.output && <p style={{ ...styles.muted, marginTop: 4 }}>{bi(n.output)}</p>}
                   <NodeReportCard nodeId={n.id} output={nodeOutput} />
@@ -572,9 +596,22 @@ const MissionPage: FC = () => {
         <Card>
           <Flexbox gap={8}>
             {mission.events.map((e: any) => (
-              <div key={e.id} style={{ ...styles.muted, fontSize: 12 }}>
-                <code style={{ fontSize: 11 }}>{e.type}</code> · {agentName(e.agentId)} ·{' '}
-                {bi(e.text)}
+              <div
+                key={e.id}
+                style={{
+                  ...styles.muted,
+                  alignItems: 'center',
+                  display: 'flex',
+                  fontSize: 12,
+                  gap: 6,
+                }}
+              >
+                <code style={{ fontSize: 11 }}>{e.type}</code>
+                <span>·</span>
+                <AgentAvatar agent={e.agentId} size={16} />
+                <span>{agentName(e.agentId)}</span>
+                <span>·</span>
+                <span>{bi(e.text)}</span>
               </div>
             ))}
           </Flexbox>

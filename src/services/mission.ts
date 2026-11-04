@@ -84,6 +84,10 @@ class MissionService {
     return lambdaClient.mission.installAgent.mutate(params);
   };
 
+  ensureAgent = async (templateId: string) => {
+    return lambdaClient.mission.ensureAgent.mutate({ templateId });
+  };
+
   list = async (limit = 30) => {
     return lambdaClient.mission.list.query({ limit });
   };

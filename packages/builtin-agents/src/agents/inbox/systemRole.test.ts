@@ -9,24 +9,62 @@ import { INBOX } from './index';
 import { createSystemRole } from './systemRole';
 
 describe('inbox createSystemRole', () => {
-  it('defaults to Azzar when the assistant has no custom name', () => {
-    expect(createSystemRole()).toContain('You are Azzar, an AI Agent');
+  it('defaults to Azzar Agent when the assistant has no custom name', () => {
+    expect(createSystemRole()).toContain('You are Azzar Agent');
   });
 
   it('contains full AZZAR identity and origins when default', () => {
     const role = createSystemRole();
-    expect(role).toContain('AZZAR (أذّار)');
+    expect(role).toContain('Azzar Agent (أذّار)');
+    expect(role).not.toContain('CAO');
     expect(role).toContain('VO for Technology');
-    expect(role).toContain('https://www.vo.technology/en');
     expect(role).toContain('Eng. Hazem Elerefy, AI Engineer at VO for Technology');
-    expect(role).toContain('github.com/hazemelerefey');
     expect(role).not.toContain('https://hazemelerefy.tech');
     expect(role).not.toContain('under the leadership of');
     expect(role).toContain('Egyptian Arabic');
-    expect(role).toContain('Do not refer to yourself as "CAO" directly to the user');
-    expect(role).toContain('Never write your Arabic name as "عزار"');
-    expect(role).toContain('Marketing Department (Status: Available)');
-    expect(role).toContain('Other 7 Enterprise Departments (Status: Coming soon)');
+    expect(role).toContain('Never spell your Arabic name as "عزار"');
+  });
+
+  it('includes AZZAR identity block when name is Azzar AI', () => {
+    const role = createSystemRole(undefined, { name: 'Azzar AI' });
+    expect(role).toContain('Azzar Agent (أذّار)');
+    expect(role).not.toContain('Chief Agent Orchestrator (CAO)');
+    expect(role).toContain('VO for Technology');
+    expect(role).toContain('Eng. Hazem Elerefy, AI Engineer at VO for Technology');
+  });
+
+  it('supports selecting a nationality dialect from the 20-nationality registry', () => {
+    const saudiRole = createSystemRole(undefined, { nationality: 'SA' });
+    expect(saudiRole).toContain('🇸🇦');
+    expect(saudiRole).toContain('السعودية');
+    expect(saudiRole).toContain('اللهجة السعودية');
+    expect(saudiRole).toContain('strictly forbidden: "ياباشا"');
+
+    const moroccanRole = createSystemRole(undefined, { nationality: 'MA' });
+    expect(moroccanRole).toContain('🇲🇦');
+    expect(moroccanRole).toContain('المغرب');
+    expect(moroccanRole).toContain('الدارجة المغربية');
+    expect(moroccanRole).toContain('strictly forbidden: "ياباشا"');
+  });
+
+  it('generates nationality observation notice when user switches nationality setting', () => {
+    const switchedRole = createSystemRole(undefined, {
+      nationality: 'SA',
+      nationalityChanged: true,
+      previousNationality: 'EG',
+    });
+    expect(switchedRole).toContain('[CRITICAL OBSERVATION: NATIONALITY SETTING CHANGED]');
+    expect(switchedRole).toContain('اللهجة المصرية');
+    expect(switchedRole).toContain('اللهجة السعودية');
+    expect(switchedRole).toContain('أهلاً بك، لاحظت تحديثك لإعدادات اللهجة إلى اللهجة السعودية');
+  });
+
+  it('enforces direct deliverables and bans street slang in identity block', () => {
+    const role = createSystemRole();
+    expect(role).toContain('Direct Execution & Concrete Deliverables Mandate');
+    expect(role).toContain('DO THE WORK DIRECTLY');
+    expect(role).toContain('NEVER defer');
+    expect(role).toContain('strictly forbidden: "ياباشا"');
   });
 
   it('preserves AZZAR_IDENTITY_BLOCK in INBOX.runtime even when storedSystemRole is customized or legacy', () => {
@@ -34,15 +72,15 @@ describe('inbox createSystemRole', () => {
       plugins: [],
       storedSystemRole: 'Focus on Egyptian B2B SaaS growth.',
     });
-    expect(customRuntime.systemRole).toContain('AZZAR (أذّار)');
-    expect(customRuntime.systemRole).toContain('VO for Technology (https://www.vo.technology/en)');
+    expect(customRuntime.systemRole).toContain('Azzar Agent (أذّار)');
+    expect(customRuntime.systemRole).toContain('VO for Technology');
     expect(customRuntime.systemRole).toContain('Focus on Egyptian B2B SaaS growth.');
 
     const legacyRuntime = INBOX.runtime({
       plugins: [],
       storedSystemRole: 'You are Azzar, an AI Agent will help users.',
     });
-    expect(legacyRuntime.systemRole).toContain('AZZAR (أذّار)');
+    expect(legacyRuntime.systemRole).toContain('Azzar Agent (أذّار)');
     expect(legacyRuntime.systemRole).toContain(
       'Eng. Hazem Elerefy, AI Engineer at VO for Technology',
     );
@@ -64,14 +102,12 @@ describe('inbox createSystemRole', () => {
 
   it('uses the title as identity when there is no name', () => {
     expect(createSystemRole(undefined, { title: 'Health Assistant' })).toContain(
-      'You are Azzar (Health Assistant), an AI Agent',
+      'You are Azzar Agent (Health Assistant)',
     );
   });
 
   it('treats blank identity values as absent', () => {
-    expect(createSystemRole(undefined, { name: '  ', title: '' })).toContain(
-      'You are Azzar, an AI Agent',
-    );
+    expect(createSystemRole(undefined, { name: '  ', title: '' })).toContain('You are Azzar Agent');
   });
 
   it('keeps the preferred-language suffix', () => {
@@ -92,15 +128,11 @@ describe('inbox createSystemRole', () => {
       expect(runtime?.systemRole, `slug ${slug}`).toBeTruthy();
       expect(runtime?.systemRole, `slug ${slug} AZZAR`).toContain('AZZAR');
       expect(runtime?.systemRole, `slug ${slug} Arabic أذّار`).toContain('أذّار');
-      expect(runtime?.systemRole, `slug ${slug} VO link`).toContain(
-        'https://www.vo.technology/en',
-      );
+      expect(runtime?.systemRole, `slug ${slug} VO link`).toContain('https://www.vo.technology/en');
       expect(runtime?.systemRole, `slug ${slug} Hazem attribution`).toContain(
         'Eng. Hazem Elerefy, AI Engineer at VO for Technology',
       );
-      expect(runtime?.systemRole, `slug ${slug} GitHub link`).toContain(
-        'github.com/hazemelerefey',
-      );
+      expect(runtime?.systemRole, `slug ${slug} GitHub link`).toContain('github.com/hazemelerefey');
     }
 
     const coordinator = createProjectCoordinatorAgentConfig({

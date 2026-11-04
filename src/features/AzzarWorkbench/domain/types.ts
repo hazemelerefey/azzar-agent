@@ -221,7 +221,7 @@ export interface Mission {
 export interface WorkbenchData {
   departments: Record<string, ActiveDepartment>;
   installs: Record<string, InstalledAgent>;
-  /** Admin-only gate for the Chief Agent Orchestrator (CAO) tree. Default false for regular users. */
+  /** Admin-only gate for the System Tree. Default false for regular users. */
   isAdmin?: boolean;
   /** When the user last opened the briefing. Used for the "while you were away" section. */
   lastSeenAt: string | null;

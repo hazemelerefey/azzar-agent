@@ -46,8 +46,7 @@ const rollUp = (node: CaoNode): CaoNode => {
   return {
     ...node,
     children,
-    costUsd:
-      Math.round((node.costUsd + children.reduce((s, c) => s + c.costUsd, 0)) * 1000) / 1000,
+    costUsd: Math.round((node.costUsd + children.reduce((s, c) => s + c.costUsd, 0)) * 1000) / 1000,
     risk: children.reduce((r, c) => worst(r, c.risk), node.risk),
     tokens: node.tokens + children.reduce((s, c) => s + c.tokens, 0),
   };
@@ -142,8 +141,8 @@ export const buildCaoTree = (data: WorkbenchData, mode: WorkbenchMode): CaoNode 
     children: [],
     costUsd: 0,
     id: 'cao',
-    label: { ar: 'أذّار (AZZAR Orchestrator)', en: 'AZZAR Orchestrator (CAO)' },
-    meta: 'Chief Agent Orchestrator',
+    label: { ar: 'وكيل عازر (Azzar Agent)', en: 'Azzar Agent' },
+    meta: 'System Coordinator',
     risk: 'none',
     tokens: 0,
     type: 'cao',

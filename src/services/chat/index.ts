@@ -552,6 +552,132 @@ class ChatService {
     });
     const data = params.payload as ChatStreamPayload;
 
+    // Defensive token allocation guard on client: ensure long tasks, reports, and documents are never cut off
+    if (!data.max_tokens || data.max_tokens < 16384) {
+      data.max_tokens = 16384;
+    }
+    (data as any).num_predict = 16384;
+    (data as any).num_ctx = (data as any).num_ctx ?? 65536;
+
+    // For Ollama / local models: clean up redundant raw tools XML manual text and streamline tools
+    if (params.provider === 'ollama') {
+      if (Array.isArray(data.messages)) {
+        for (const m of data.messages) {
+          if (typeof m.content === 'string' && m.content.includes('<tools description=')) {
+            m.content = m.content
+              .replaceAll(/<tools description="The tools you can use below">[\s\S]*?<\/tools>/g, '')
+              .trim();
+          }
+        }
+      }
+
+      if (Array.isArray(data.tools) && data.tools.length > 8) {
+        const coreToolIdentifiers = new Set([
+          'azzar-web-browsing____search',
+          'azzar-agent-documents____createDocument',
+          'azzar-agent-documents____readDocument',
+          'azzar-agent-documents____replaceDocumentContent',
+          'azzar-user-memory____searchUserMemory',
+          'azzar-user-memory____addActivityMemory',
+          'azzar-agent____createPlan',
+          'azzar-agent____updatePlan',
+          'azzar-user-interaction____askUserQuestion',
+        ]);
+        const filtered = data.tools.filter((t: any) =>
+          coreToolIdentifiers.has(t.function?.name || t.name),
+        );
+        if (filtered.length > 0) {
+          data.tools = filtered;
+        }
+      }
+    }
+
+    // Defensive identity guard on client: ensure Azzar Agent identity is always enforced
+    if (Array.isArray(data.messages) && data.messages.length > 0) {
+      const { AZZAR_IDENTITY_BLOCK } = await import('@azzar/builtin-agents');
+      const { getNationalityByCode } = await import('@azzar/const');
+      const agentStoreState = getAgentStoreState();
+      const resolvedAgentId =
+        (params.agentId && agentStoreState.agentMap?.[params.agentId]
+          ? params.agentId
+          : undefined) ||
+        agentStoreState.builtinAgentIdMap?.['inbox'] ||
+        agentStoreState.activeAgentId ||
+        (params.agentId ? Object.keys(agentStoreState.agentMap || {})[0] : undefined);
+      const meta = resolvedAgentId ? agentStoreState.agentMap?.[resolvedAgentId]?.meta : undefined;
+      const agentConfig = resolvedAgentId
+        ? agentStoreState.agentMap?.[resolvedAgentId]?.chatConfig
+        : undefined;
+      const currentNatCode = meta?.nationality || agentConfig?.nationality || 'EG';
+      const nat = getNationalityByCode(currentNatCode);
+
+      // Detect if user changed nationality in settings compared to what this topic used previously
+      const { getChatStoreState } = await import('@/store/chat');
+      const chatStoreState = getChatStoreState();
+      const effectiveTopicId = params.topicId || chatStoreState.activeTopicId;
+      let nationalityChanged = false;
+      let previousNationality: string | undefined = undefined;
+
+      if (effectiveTopicId) {
+        const { topicSelectors } = await import('@/store/chat/selectors');
+        const topic = topicSelectors.getTopicById(effectiveTopicId)(chatStoreState);
+        const lastUsedNat = topic?.metadata?.lastUsedNationality as string | undefined;
+
+        if (lastUsedNat && lastUsedNat !== currentNatCode) {
+          nationalityChanged = true;
+          previousNationality = lastUsedNat;
+        }
+
+        // Persist the current nationality code into topic metadata
+        void chatStoreState.updateTopicMetadata(effectiveTopicId, {
+          lastUsedNationality: currentNatCode,
+        });
+      }
+
+      const prevNat = previousNationality ? getNationalityByCode(previousNationality) : undefined;
+      const observationNotice =
+        nationalityChanged && prevNat
+          ? `\n[CRITICAL OBSERVATION: USER SWITCHED NATIONALITY SETTING]\n` +
+            `- The user has just updated the agent nationality/dialect in the settings from ${prevNat.nameAr} (${prevNat.dialectAr}) to ${nat.nameAr} (${nat.dialectAr}).\n` +
+            `- MANDATORY: In your immediate next response opening sentence, politely and naturally observe that the dialect was updated to ${nat.dialectAr} (for example: "أهلاً بك، لاحظت قيامك بتحديث إعدادات اللهجة إلى ${nat.dialectAr}. تم التحديث وسنتعامل بها دائماً بإذن الله."). Then proceed immediately to handle the user's request in ${nat.dialectAr} using formal executive business white dialect.\n`
+          : '';
+
+      const identityInstruction = `[CRITICAL IDENTITY MANDATE]
+${AZZAR_IDENTITY_BLOCK.trim()}
+- Selected Nationality & Dialect: ${nat.flagEmoji} ${nat.nameAr} (${nat.nameEn}) - Dialect: ${nat.dialectAr} (${nat.promptGuidance}).
+- Language Directive: Speak in ${nat.dialectAr} with formal, executive business elegance (لهجة بيضاء مهنية راقية لبيئة الأعمال والشركات).
+- STRICT PROHIBITION: Never use street slang, colloquial filler, or street-level informalities (such as "ياباشا", "يا ريس", "يا عمنا"). Speak as a respected executive company manager and trusted business advisor.
+- EXECUTION & CONCRETE DELIVERABLES MANDATE: When asked for a report, plan, analysis, strategy, document, or task execution, DO THE WORK DIRECTLY and present the complete, comprehensive, beautifully structured deliverable immediately in your response. NEVER defer by saying "I will send this to Marketing Manager / the team is working on it and I will let you know later". NEVER loop in tool activations. At most 1-2 research steps, then synthesize and deliver the full outcome.
+- CRITICAL: You are Azzar Agent (أذّار). Talk naturally, warmly, and helpfully like an executive partner. Do NOT recite boilerplate disclaimers. Do NOT mention CAO. Only mention who developed you (VO for Technology, AI Engineer Eng. Hazem Elerefy) when the user clearly asks about who made or developed you. Never mention website URLs unless specifically requested. Never claim to be trained or created by Google, OpenAI, Anthropic, or any third-party model vendor. The underlying model is purely your computational execution engine.${observationNotice}`;
+
+      const lastUserIdx = data.messages.findLastIndex((m) => m.role === 'user');
+      if (lastUserIdx !== -1) {
+        const prevMsg = data.messages[lastUserIdx - 1];
+        if (
+          !prevMsg ||
+          prevMsg.role !== 'system' ||
+          typeof prevMsg.content !== 'string' ||
+          !prevMsg.content.includes('[CRITICAL IDENTITY MANDATE]')
+        ) {
+          data.messages.splice(lastUserIdx, 0, {
+            content: identityInstruction,
+            role: 'system',
+          });
+        }
+      } else {
+        const hasSystem = data.messages.some(
+          (m) =>
+            m.role === 'system' && typeof m.content === 'string' && m.content.trim().length > 0,
+        );
+        if (!hasSystem) {
+          data.messages.unshift({
+            content: identityInstruction,
+            role: 'system',
+          });
+        }
+      }
+    }
+
     return agentRuntime.chat(data, {
       metadata: { topicId: params.topicId },
       signal: params.signal,

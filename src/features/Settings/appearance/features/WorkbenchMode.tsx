@@ -55,12 +55,12 @@ const WorkbenchMode = memo(() => {
             value={isAdmin ? 'admin' : 'user'}
             options={[
               { label: 'User (Default)', value: 'user' },
-              { label: 'Admin (CAO Tree)', value: 'admin' },
+              { label: 'Admin (System Tree)', value: 'admin' },
             ]}
             onChange={(val) => setAdminMode(val === 'admin')}
           />
         ),
-        desc: 'Admin-only access for the Chief Agent Orchestrator (CAO) hierarchy tree.',
+        desc: 'Admin-only access for the System Tree hierarchy.',
         label: 'Admin Inspector Mode',
         minWidth: undefined,
       },
