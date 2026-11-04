@@ -309,6 +309,36 @@ importers:
       '@azzar/builtin-tool-cloud-sandbox':
         specifier: workspace:*
         version: link:packages/builtin-tool-cloud-sandbox
+      '@azzar/builtin-tool-content-card':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-card
+      '@azzar/builtin-tool-content-chart':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-chart
+      '@azzar/builtin-tool-content-diagram':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-diagram
+      '@azzar/builtin-tool-content-docx':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-docx
+      '@azzar/builtin-tool-content-email':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-email
+      '@azzar/builtin-tool-content-image':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-image
+      '@azzar/builtin-tool-content-pdf':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-pdf
+      '@azzar/builtin-tool-content-pptx':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-pptx
+      '@azzar/builtin-tool-content-video':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-video
+      '@azzar/builtin-tool-content-xlsx':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-content-xlsx
       '@azzar/builtin-tool-creds':
         specifier: workspace:*
         version: link:packages/builtin-tool-creds
@@ -342,6 +372,9 @@ importers:
       '@azzar/builtin-tool-notebook':
         specifier: workspace:*
         version: link:packages/builtin-tool-notebook
+      '@azzar/builtin-tool-output-formatter':
+        specifier: workspace:*
+        version: link:packages/builtin-tool-output-formatter
       '@azzar/builtin-tool-page-agent':
         specifier: workspace:*
         version: link:packages/builtin-tool-page-agent
@@ -531,6 +564,9 @@ importers:
       '@azzar/tool-view-model':
         specifier: workspace:*
         version: link:packages/tool-view-model
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:packages/azzar-tools-core
       '@azzar/tts':
         specifier: workspace:*
         version: link:packages/azzar-tts
@@ -2481,6 +2517,8 @@ importers:
         specifier: workspace:*
         version: link:../types
 
+  packages/azzar-tools-core: {}
+
   packages/azzar-trpc:
     dependencies:
       '@azzar/const':
@@ -3253,6 +3291,66 @@ importers:
         specifier: workspace:*
         version: link:../types
 
+  packages/builtin-tool-content-card:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-chart:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-diagram:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-docx:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-email:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-image:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-pdf:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-pptx:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-video:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
+  packages/builtin-tool-content-xlsx:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
+
   packages/builtin-tool-creds:
     dependencies:
       '@azzar/shared-tool-ui':
@@ -3470,6 +3568,12 @@ importers:
       '@azzar/types':
         specifier: workspace:*
         version: link:../types
+
+  packages/builtin-tool-output-formatter:
+    dependencies:
+      '@azzar/tools-core':
+        specifier: workspace:*
+        version: link:../azzar-tools-core
 
   packages/builtin-tool-page-agent:
     dependencies:
@@ -3753,6 +3857,36 @@ importers:
       '@azzar/builtin-tool-cloud-sandbox':
         specifier: workspace:*
         version: link:../builtin-tool-cloud-sandbox
+      '@azzar/builtin-tool-content-card':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-card
+      '@azzar/builtin-tool-content-chart':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-chart
+      '@azzar/builtin-tool-content-diagram':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-diagram
+      '@azzar/builtin-tool-content-docx':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-docx
+      '@azzar/builtin-tool-content-email':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-email
+      '@azzar/builtin-tool-content-image':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-image
+      '@azzar/builtin-tool-content-pdf':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-pdf
+      '@azzar/builtin-tool-content-pptx':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-pptx
+      '@azzar/builtin-tool-content-video':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-video
+      '@azzar/builtin-tool-content-xlsx':
+        specifier: workspace:*
+        version: link:../builtin-tool-content-xlsx
       '@azzar/builtin-tool-creds':
         specifier: workspace:*
         version: link:../builtin-tool-creds
@@ -3786,6 +3920,9 @@ importers:
       '@azzar/builtin-tool-notebook':
         specifier: workspace:*
         version: link:../builtin-tool-notebook
+      '@azzar/builtin-tool-output-formatter':
+        specifier: workspace:*
+        version: link:../builtin-tool-output-formatter
       '@azzar/builtin-tool-page-agent':
         specifier: workspace:*
         version: link:../builtin-tool-page-agent
@@ -20069,8 +20206,8 @@ packages:
   oxc-resolver@11.24.2:
     resolution: {integrity: sha512-FY91FiDBj7ls5MsFS9jN3tjz2o0/zsdSsymlakySaBwVJZorHhkWyICLZMKxlu1R9vYo+sd3z1jwb4J8x7bNDw==}
 
-  oxlint-plugin-react-doctor@0.9.18:
-    resolution: {integrity: sha512-1mfeb/jzXnduWOZJxrvdJjvKT0pFNKrNFYcPO4ncpFAnfW41M0mLz/23lAFzHb0knNLYayEgIQ5DjI4ZfFe+DQ==}
+  oxlint-plugin-react-doctor@0.9.22:
+    resolution: {integrity: sha512-kf9MwCpK3YlAWYUyX5Zx7XYrdIbA/4lQD2QREIqC8DvmNb2I+wP8zyjL4NeGl2FO2EC1sLuYvW8ir4Ooq1Xd2A==}
     engines: {node: ^20.19.0 || >=22.13.0}
 
   oxlint@1.81.0:
@@ -20915,8 +21052,8 @@ packages:
   react-devtools-inline@4.4.0:
     resolution: {integrity: sha512-ES0GolSrKO8wsKbsEkVeiR/ZAaHQTY4zDh1UW8DImVmm8oaGLl3ijJDvSGe+qDRKPZdPRnDtWWnSvvrgxXdThQ==}
 
-  react-doctor@0.9.18:
-    resolution: {integrity: sha512-4Ach00KtfnfjTBGgr2PyPgHua85vT/UfPY5sR0bHgRAc/QSu0JInA0GHCL6a7WFGMeGUrxtGnI8oqZinG44BOA==}
+  react-doctor@0.9.22:
+    resolution: {integrity: sha512-SyZOIl61VMCZ3sN7v7Vr2zCsPlyy7nNnBshtIrl0B/X+uY+rL9MGfyNhTmp/FLXfuDKEv61Y6xMguya7vn1Ulg==}
     engines: {node: ^20.19.0 || >=22.13.0}
     hasBin: true
 
@@ -42331,7 +42468,7 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.24.2
       '@oxc-resolver/binding-win32-x64-msvc': 11.24.2
 
-  oxlint-plugin-react-doctor@0.9.18:
+  oxlint-plugin-react-doctor@0.9.22:
     dependencies:
       '@shaderfrog/glsl-parser': 7.0.1
       '@typescript-eslint/types': 8.72.0
@@ -43126,7 +43263,7 @@ snapshots:
     dependencies:
       es6-symbol: 3.1.4
 
-  react-doctor@0.9.18(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.218.0(@opentelemetry/api@1.9.1))(eslint@10.0.2(jiti@2.7.0)(supports-color@10.2.2))(react@19.2.7)(supports-color@10.2.2):
+  react-doctor@0.9.22(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.218.0(@opentelemetry/api@1.9.1))(eslint@10.0.2(jiti@2.7.0)(supports-color@10.2.2))(react@19.2.7)(supports-color@10.2.2):
     dependencies:
       '@astrojs/compiler': 4.0.0
       '@sentry/node': 10.76.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.218.0(@opentelemetry/api@1.9.1))(supports-color@10.2.2)
@@ -43141,7 +43278,7 @@ snapshots:
       oxc-parser: 0.148.0
       oxc-resolver: 11.24.2
       oxlint: 1.81.0
-      oxlint-plugin-react-doctor: 0.9.18
+      oxlint-plugin-react-doctor: 0.9.22
       playwright-core: 1.64.1
       prompts: 2.4.2
       typescript: 6.0.3
@@ -43339,7 +43476,7 @@ snapshots:
       preact: 10.29.8(preact-render-to-string@6.6.5)
       prompts: 2.4.2
       react: 19.2.7
-      react-doctor: 0.9.18(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.218.0(@opentelemetry/api@1.9.1))(eslint@10.0.2(jiti@2.7.0)(supports-color@10.2.2))(react@19.2.7)(supports-color@10.2.2)
+      react-doctor: 0.9.22(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/exporter-trace-otlp-http@0.218.0(@opentelemetry/api@1.9.1))(eslint@10.0.2(jiti@2.7.0)(supports-color@10.2.2))(react@19.2.7)(supports-color@10.2.2)
       react-dom: 19.2.7(react@19.2.7)
       react-grab: 0.2.0(react@19.2.7)
     optionalDependencies:

@@ -12,7 +12,10 @@ vi.mock('@/store/user', () => ({
 let mockTransitionMode = 'none';
 
 vi.mock('@/store/user/selectors', () => ({
-  userGeneralSettingsSelectors: { config: () => ({ transitionMode: mockTransitionMode }) },
+  userGeneralSettingsSelectors: {
+    config: () => ({ transitionMode: mockTransitionMode }),
+    outputFormatterEnabled: () => true,
+  },
 }));
 
 const remarkPluginFor = (tag: string) =>

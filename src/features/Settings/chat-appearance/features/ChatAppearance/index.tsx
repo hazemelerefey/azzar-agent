@@ -120,6 +120,25 @@ const ChatAppearance = memo(() => {
                 label: t('settingChatAppearance.linkIcon.title'),
                 minWidth: undefined,
               },
+              {
+                children: (
+                  <Flexbox horizontal align={'center'} gap={8}>
+                    {renderSaveHint('outputFormatterEnabled')}
+                    <Switch
+                      checked={general.outputFormatterEnabled ?? true}
+                      onChange={(checked) => handleChange('outputFormatterEnabled', checked)}
+                    />
+                  </Flexbox>
+                ),
+                desc: t('settingChatAppearance.outputFormatter.desc', {
+                  defaultValue:
+                    'Organize assistant output display for correct mixed Arabic/English text direction and formatting',
+                }),
+                label: t('settingChatAppearance.outputFormatter.title', {
+                  defaultValue: 'Organize output display (Arabic/English)',
+                }),
+                minWidth: undefined,
+              },
             ],
             title: t('settingChatAppearance.chatBehavior.title'),
           },

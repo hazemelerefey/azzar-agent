@@ -1,4 +1,4 @@
-import type { HighlighterProps, AzzarPrimaryColor, MermaidProps, NeutralColors } from '@azzar/ui';
+import type { AzzarPrimaryColor, HighlighterProps, MermaidProps, NeutralColors } from '@azzar/ui';
 
 import type { ResponseAnimationStyle } from '../../aiProvider';
 
@@ -38,6 +38,12 @@ export interface UserGeneralConfig {
   isLiteMode: boolean;
   mermaidTheme?: MermaidProps['theme'];
   neutralColor?: NeutralColors;
+  /**
+   * Whether to format assistant output text for correct mixed Arabic/English display:
+   * wrap Latin runs in bidi isolates and normalize spacing at render time.
+   * @default true
+   */
+  outputFormatterEnabled?: boolean;
   primaryColor?: AzzarPrimaryColor;
   responseLanguage?: string;
   telemetry: boolean;

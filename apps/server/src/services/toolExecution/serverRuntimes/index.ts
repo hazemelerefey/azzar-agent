@@ -19,11 +19,13 @@ import { agentSignalReviewRuntime } from './agentSignalReview';
 import { agentSignalSkillManagementRuntime } from './agentSignalSkillManagement';
 import { attachmentsRuntime } from './attachments';
 import { auvRuntime } from './auv';
+import { azzarAgentRuntime } from './azzarAgent';
 import { briefRuntime } from './brief';
 import { browserRuntime } from './browser';
 import { calculatorRuntime } from './calculator';
 import { canvasRuntime } from './canvas';
 import { cloudSandboxRuntime } from './cloudSandbox';
+import { contentToolRuntimes } from './contentTools';
 import { credsRuntime } from './creds';
 import { dashboardRuntime } from './dashboard';
 import { goalRuntime } from './goal';
@@ -33,7 +35,6 @@ import { groupAgentBuilderRuntime } from './groupAgentBuilder';
 import { groupManagementRuntime } from './groupManagement';
 import { imageGenerationRuntime } from './imageGeneration';
 import { knowledgeBaseRuntime } from './knowledgeBase';
-import { azzarAgentRuntime } from './azzarAgent';
 import { localSystemRuntime } from './localSystem';
 import { memoryRuntime } from './memory';
 import { messageRuntime } from './message';
@@ -74,6 +75,7 @@ registerRuntimes([
   webBrowsingRuntime,
   cloudSandboxRuntime,
   calculatorRuntime,
+  ...contentToolRuntimes,
   agentDocumentsRuntime,
   agentManagementRuntime,
   skillManagementRuntime,
