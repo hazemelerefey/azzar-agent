@@ -1,0 +1,20 @@
+/* AZZAR AI status colours. HAZEM's own colours, fixed for both themes.
+   Dark, exactly as he gave them: success #06FF02, warning #FFA600.
+   Light, the same hues darkened until they read: success #038001 keeps
+   the green hue at 119.1deg and passes 4.62:1 on the light background,
+   5.13:1 on white; warning #8C5B00 keeps the amber hue at 39.0deg and
+   passes 5.23:1 and 5.81:1. Danger and info stay GitHub Primer in both
+   themes. Dark success and warning are never touched again.
+   Override layer, linked after design-system.css and brand.css.
+   design-system.css is never edited. */
+:root{
+  --ds-success:#06FF02; --ds-warning:#FFA600; --ds-danger:#E5534B; --ds-info:#539BF5;
+}
+:root[data-theme=light]{
+  --ds-success:#038001; --ds-warning:#8C5B00; --ds-danger:#CF222E; --ds-info:#0969DA;
+}
+@media (prefers-color-scheme:light){
+:root[data-theme=auto]{
+  --ds-success:#038001; --ds-warning:#8C5B00; --ds-danger:#CF222E; --ds-info:#0969DA;
+}
+}

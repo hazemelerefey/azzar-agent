@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">AZZAR badge, blue tile, white mark</title>
+  <!-- AZZAR badge: solid tile, the F mark knocked out. The tile is #3F86E6 in both themes. -->
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="#3F86E6"/>
+  <g transform="translate(25.6 25.6) scale(0.8)"><circle cx="52" cy="172" r="19" fill="#F6F5F1"/>
+  <path fill="none" stroke="#F6F5F1" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" d="M80 176 C100 198 116 202 132 194 C156 184 166 162 166 134 L193 60 L220 134"/></g>
+</svg>

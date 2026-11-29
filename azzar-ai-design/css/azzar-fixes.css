@@ -1,0 +1,16 @@
+/* AZZAR fixes: small layout bug fixes on top of Pearl. design-system.css is never edited. */
+
+/* The round send button is a flex item in the composer bar. On a narrow screen the long
+   hint text squeezes it, and the default flex-shrink:1 lets it shrink sideways, which
+   turns the circle into an egg (measured 20.5 px wide, 46 px tall at 390 px). flex:none
+   keeps it a fixed circle, like the stop button. The hint text wraps instead. */
+.ds-btn--round { flex: none; }
+
+/* Pearl puts a coloured left border bar on alerts and on tool-card results
+   (border-inline-start: 3px solid, in the semantic colour). A coloured side line on a
+   card is a generic AI-slop pattern, and left border bars are banned. Remove it. The
+   alert keeps its icon in the semantic colour, its title and its 1px border, so it
+   still reads as an alert. The tool-card result keeps its background and its status
+   colour on its text. */
+.ds-alert { border-inline-start: 1px solid var(--ds-line); }
+.ds-tool-card__result { border-inline-start: 1px solid var(--ds-line); }

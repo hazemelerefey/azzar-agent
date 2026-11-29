@@ -1,0 +1,23 @@
+/* AZZAR AI edge: static, full perimeter. No loop, no motion.
+   HAZEM's decision 2026-11-29: the Pearl edge colours stay exactly as they
+   are, but the edge no longer circles and no longer covers only a part of
+   the border. It is a full, still border around the whole card, button,
+   composer and approval card.
+   How Pearl built it: --ds-edge is a conic gradient that is mostly the
+   faint base colour, with one bright arc from 240deg to 338deg, spun by
+   ds-spin animating --ds-a. This file replaces that gradient with the four
+   edge colours spread around the whole 360deg, and stops every spin on
+   edge pseudo-elements, including the hover speedups.
+   Override layer, linked after design-system.css and brand.css.
+   design-system.css is never edited. */
+:root{
+  --ds-edge:conic-gradient(from 0deg,var(--ds-edge-1) 0deg,var(--ds-edge-2) 90deg,var(--ds-edge-3) 180deg,var(--ds-edge-4) 270deg,var(--ds-edge-1) 360deg);
+}
+.ds-btn::before,.ds-composer::before,.ds-card::before,
+.ds-edge::before,.ds-panel::before,.ds-tool-card--approval::before,
+.ds-btn--stop::before,.ds-edge--glow::after,
+.ds-tabs [role=tab][aria-selected=true]::after,
+.ds-btn:hover::before,.ds-edge:hover::before,.ds-panel:hover::before,
+.ds-card:hover::before,.ds-card[aria-checked=true]::before{
+  animation:none !important;
+}
