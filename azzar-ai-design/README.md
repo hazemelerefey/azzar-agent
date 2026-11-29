@@ -16,6 +16,12 @@ Open index.html, then the 7 pages, plus the Arabic page.
 6. pages/06-members.html, Members and roles, PRD 12.1, FR2
 7. pages/07-settings.html, Settings, PRD 12.1, NFR11
 8. pages/ar-task-list.html, Task list in Arabic, RTL, PRD NFR11
+9. pages/ar-signup.html, Sign-up and sign-in in Arabic, RTL, PRD NFR11
+10. pages/ar-new-task.html, New Task in Arabic, RTL, PRD NFR11
+11. pages/ar-task-detail.html, Task detail in Arabic, RTL, PRD NFR11
+12. pages/ar-spend-limits.html, Spend limits in Arabic, RTL, PRD NFR11
+13. pages/ar-members.html, Members and roles in Arabic, RTL, PRD NFR11
+14. pages/ar-settings.html, Settings in Arabic, RTL, PRD NFR11
 
 ## Rules that hold on every page
 
@@ -31,4 +37,4 @@ Inter and Cairo woff2 files are binary and cannot go through the GitHub MCP snap
 
 ## What is not here
 
-The repo workbench UI is not rebuilt and not replaced. The agent is not built here. The full Arabic QA pass, brandbook, Azzar Studio identity, glow decision, JetBrains Mono self hosting, and the lint-tokens crash are open, see GATES.md.
+The repo workbench UI is not rebuilt and not replaced. The agent is not built here. The Arabic file and structure QA across all 7 pages is done, see GATES.md, Arabic QA 2026-11-29. Human fluent reviewer sign off, brandbook, Azzar Studio identity, glow decision, JetBrains Mono self hosting, and the lint-tokens crash are open, see GATES.md.
