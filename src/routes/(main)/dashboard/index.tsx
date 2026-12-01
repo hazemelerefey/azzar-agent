@@ -1,1 +1,1 @@
-export { default } from '@/features/Dashboard/List';
+export { default } from '@/features/AzzarDesign/Dashboard';
