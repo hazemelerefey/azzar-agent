@@ -1,0 +1,43 @@
+/* Approved azzar-00-home page-level styles, verbatim, scoped to .azzar-ds.
+   Skipped globals the app shell owns: :root box-sizing/safe-area, html,body height. */
+
+.azzar-ds .win{min-height:0;height:100%;overflow:auto}
+.azzar-ds .center{width:min(1040px,100%);margin:0 auto;padding:4px 32px 56px}
+.azzar-ds .who{display:flex;align-items:center;gap:10px;font:600 15px var(--ds-font);margin-bottom:26px}
+.azzar-ds .azzar-badge{width:20px;height:20px;flex:none;display:block}
+.azzar-ds .azzar-badge svg{width:100%;height:100%;display:block}
+.azzar-ds .azzar-badge--lg{width:30px;height:30px}
+.azzar-ds .azzar-wordmark{font-family:'Clash Display','Inter',sans-serif;font-weight:600;font-size:18px;letter-spacing:.01em;color:#F6F5F1}
+.azzar-ds .model{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.azzar-ds .model .ds-chip{color:var(--ds-muted)}
+.azzar-ds .model .ds-chip b{font-weight:500;color:var(--ds-text)}
+.azzar-ds .strip-wrap{margin-top:10px}
+.azzar-ds .ideas{margin-top:44px}
+.azzar-ds .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.azzar-ds .idea{padding:18px}
+.azzar-ds .idea .ds-card__media{height:112px;display:grid;place-items:center;margin-bottom:16px}
+.azzar-ds .ds-card__media svg{width:100%;height:100%}
+.azzar-ds .thread{display:grid;gap:14px;margin-bottom:18px}
+.azzar-ds .shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.azzar-ds .sec-view{display:grid;place-items:center;min-height:60vh}
+.azzar-ds .sec-box{width:min(460px,100%);text-align:center}
+.azzar-ds .sec-box .ds-card__media{height:190px;margin-bottom:22px;display:grid;place-items:center}
+.azzar-ds .srch{display:flex;align-items:center;gap:10px;padding:4px 8px 10px;border-bottom:1px solid var(--ds-line);margin-bottom:6px}
+.azzar-ds .srch input{flex:1;background:transparent;border:0;outline:0;color:var(--ds-text);font:16px var(--ds-font);padding:6px 0}
+.azzar-ds .menu-pad{padding:6px 10px 8px}
+.azzar-ds #navbtn{display:none}
+.azzar-ds .ds-nav-backdrop[hidden]{display:none}
+@media(max-width:820px){
+.azzar-ds #navbtn{display:inline-flex}
+.azzar-ds .ds-shell.is-mobile-nav-open .ds-side{display:flex;position:fixed;z-index:60;inset-block:8px;inset-inline-start:8px;width:min(300px,85vw);background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:16px;box-shadow:var(--ds-shadow-modal)}
+.azzar-ds .ds-nav-backdrop{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)}
+.azzar-ds .ds-composer__bar{flex-wrap:wrap}
+.azzar-ds .ds-composer__bar .model{min-width:0;flex:1 1 auto}
+.azzar-ds .ds-composer__bar .model .ds-chip{max-width:100%}
+.azzar-ds .ds-composer__bar .model .ds-chip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.azzar-ds #levelName{display:none}
+.azzar-ds #send{flex:none}
+.azzar-ds .ds-strip{flex-wrap:nowrap;overflow-x:auto}
+.azzar-ds .ds-strip .ds-chip{flex:none}
+}
