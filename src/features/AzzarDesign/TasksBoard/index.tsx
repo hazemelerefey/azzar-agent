@@ -1,12 +1,13 @@
 'use client';
 
+import '../azzar-ds.css';
+
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { TASKS, type DesignTask } from '../data';
+import { type DesignTask,TASKS } from '../data';
 import { dg, egp } from '../format';
 import { StChip, StFig } from '../St';
-import '../azzar-ds.css';
 
 const STAGE: Record<string, number> = {
   accepted: 6,
@@ -132,8 +133,8 @@ const AzzarTasksBoard = memo(() => {
             <a
               className="ds-btn"
               href="#"
-              onClick={(e) => e.preventDefault()}
               style={{ alignItems: 'center', display: 'inline-flex', height: 40, padding: '0 18px', textDecoration: 'none' }}
+              onClick={(e) => e.preventDefault()}
             >
               {t('mh.newTask')}
             </a>
@@ -181,18 +182,18 @@ const AzzarTasksBoard = memo(() => {
                 <div className="tb-dec-f">
                   {x.st === 'approval' ? (
                     <>
-                      <button className="ds-btn" onClick={() => act(x.id, true)} style={{ height: 36, padding: '0 16px' }} type="button">
+                      <button className="ds-btn" style={{ height: 36, padding: '0 16px' }} type="button" onClick={() => act(x.id, true)}>
                         {t('mh.approve')}
                       </button>
-                      <button className="ds-btn--ghost" onClick={() => act(x.id, false)} style={{ height: 36, padding: '0 16px' }} type="button">
+                      <button className="ds-btn--ghost" style={{ height: 36, padding: '0 16px' }} type="button" onClick={() => act(x.id, false)}>
                         {t('mh.reject')}
                       </button>
-                      <a className="ds-btn--ghost" href="#" onClick={(e) => e.preventDefault()} style={{ alignItems: 'center', display: 'inline-flex', height: 36, padding: '0 16px', textDecoration: 'none' }}>
+                      <a className="ds-btn--ghost" href="#" style={{ alignItems: 'center', display: 'inline-flex', height: 36, padding: '0 16px', textDecoration: 'none' }} onClick={(e) => e.preventDefault()}>
                         {t('tb.open')}
                       </a>
                     </>
                   ) : (
-                    <a className="ds-btn" href="#" onClick={(e) => e.preventDefault()} style={{ alignItems: 'center', display: 'inline-flex', height: 36, padding: '0 16px', textDecoration: 'none' }}>
+                    <a className="ds-btn" href="#" style={{ alignItems: 'center', display: 'inline-flex', height: 36, padding: '0 16px', textDecoration: 'none' }} onClick={(e) => e.preventDefault()}>
                       {t('tb.answer')}
                     </a>
                   )}
@@ -205,11 +206,11 @@ const AzzarTasksBoard = memo(() => {
               <input
                 aria-label={t('mh.create')}
                 className="ds-input"
-                onChange={(e) => setQuick(e.target.value)}
                 placeholder={t('mh.quickPh')}
                 value={quick}
+                onChange={(e) => setQuick(e.target.value)}
               />
-              <button className="ds-btn" onClick={() => fireToast(t('toast.demo'))} style={{ height: 38, padding: '0 16px' }} type="button">
+              <button className="ds-btn" style={{ height: 38, padding: '0 16px' }} type="button" onClick={() => fireToast(t('toast.demo'))}>
                 {t('mh.create')}
               </button>
             </div>
@@ -219,8 +220,8 @@ const AzzarTasksBoard = memo(() => {
                   aria-pressed={filter === f}
                   className="tb-chip"
                   key={f}
-                  onClick={() => setFilter(f)}
                   type="button"
+                  onClick={() => setFilter(f)}
                 >
                   {t(f === 'all' ? 'mh.all' : `mh.f.${f}`)}
                 </button>
