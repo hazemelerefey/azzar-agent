@@ -1,13 +1,20 @@
 'use client';
 
 import '../azzar-ds.css';
+import './ds-departments.css';
 
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { dg, egp } from '../format';
+import { dg } from '../format';
 import { StChip } from '../St';
+
+/** Approved page's nd(): Arabic-Indic digits only, decimal point untouched. */
+const nd = (v: string | number, ar: boolean): string => {
+  const s = String(v);
+  return ar ? s.replaceAll(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : s;
+};
 
 const SEALS: Record<string, ReactNode> = {
   "mkt": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
@@ -94,7 +101,7 @@ const AzzarDepartments = memo(() => {
         <div className="dp-mh">
           <span>{t('dp.spend')}</span>
           <b>
-            {dg(cost.toFixed(2), ar)} {t('dp.of')} {dg(limit, ar)} {ar ? 'ج.م' : 'EGP'}
+            {nd(cost.toFixed(2), ar)} {t('dp.of')} {nd(limit, ar)} {ar ? 'ج.م' : 'EGP'}
           </b>
         </div>
         <div className="dp-track">
@@ -103,8 +110,8 @@ const AzzarDepartments = memo(() => {
         </div>
         <div className="dp-foot">
           {over
-            ? `${t('dp.over')} ${egp(cost - limit, ar)}`
-            : `${egp(limit - cost, ar)} ${t('dp.left')}`}
+            ? `${t('dp.over')} ${nd((cost - limit).toFixed(2), ar)} ${ar ? 'ج.م' : 'EGP'}`
+            : `${nd((limit - cost).toFixed(2), ar)} ${ar ? 'ج.م' : 'EGP'} ${t('dp.left')}`}
         </div>
       </div>
     );
@@ -114,9 +121,8 @@ const AzzarDepartments = memo(() => {
   const totalLimit = UNITS.reduce((a, u) => a + u.limit, 0);
 
   return (
-    <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
-      <div className="ds-center ds-center--wide" style={{ margin: '0 auto', maxWidth: 1240, padding: '32px 24px 48px' }}>
-        <div className="dp">
+    <div className="ds-center ds-center--wide">
+      <div className="dp">
           <header className="dp-head">
             <div>
               <div className="dp-hrow">
@@ -125,7 +131,7 @@ const AzzarDepartments = memo(() => {
               <p className="dp-hint">{t('dp.hint')}</p>
             </div>
           </header>
-          <section className="dp-grid">
+          <section className="dp-grid" id="grid">
             {UNITS.map((u, i) => {
               const nm = pick(u.en, u.ar);
               if (i === 0) {
@@ -211,16 +217,16 @@ const AzzarDepartments = memo(() => {
                 {t('dp.totalH')}
               </div>
               <div className="dp-big">
-                {egp(totalCost, ar)}
+                {nd(totalCost.toFixed(2), ar)} {ar ? 'ج.م' : 'EGP'}
                 <small>
-                  {t('dp.of')} {dg(totalLimit, ar)} {ar ? 'ج.م' : 'EGP'} {t('dp.totalOf')}
+                  {t('dp.of')} {nd(totalLimit, ar)} {ar ? 'ج.م' : 'EGP'} {t('dp.totalOf')}
                 </small>
               </div>
               <div className="dp-foot">{t('dp.overN')}</div>
             </article>
           </section>
           <h2 className="dp-h2">{t('dp.off')}</h2>
-          <section className="dp-off">
+          <section className="dp-off" id="off">
             {OFF.map((o) => (
               <article className="dp-card" key={o.id}>
                 <div className="dp-id">
@@ -238,7 +244,6 @@ const AzzarDepartments = memo(() => {
               </article>
             ))}
           </section>
-        </div>
       </div>
     </div>
   );
