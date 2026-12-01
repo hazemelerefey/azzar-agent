@@ -66,7 +66,7 @@ export default {
   'br.date': 'Monday, 30 November 2026',
   'br.decide': 'Decide now',
   'br.done': 'Finished overnight',
-  'br.hi': 'Good morning, Hazem.',
+  'br.hi': 'Good morning, {{name}}.',
   'br.lede': '3 tasks finished overnight and 2 are running. Month spend so far:',
   'br.longest': 'Waiting longest',
   'br.need': '2 things need you.',
