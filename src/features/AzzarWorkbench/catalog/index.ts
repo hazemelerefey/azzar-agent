@@ -1,6 +1,11 @@
 import { MARKETING_AGENTS } from './agents/marketing';
 import { CORE_DEPARTMENT_SPECS, EXTRA_DEPARTMENT_SPECS, INDIVIDUAL_SPECS } from './coreSpecs';
-import type { AgentTemplate, DepartmentTemplate, MissionTemplate, ModelRequirements } from './types';
+import type {
+  AgentTemplate,
+  DepartmentTemplate,
+  MissionTemplate,
+  ModelRequirements,
+} from './types';
 
 export * from './types';
 
@@ -222,6 +227,6 @@ export const isAvailableAgent = (id: string): boolean =>
 
 export const AVATAR_ORCHESTRATOR_KEY = '00-azzar-orchestrator';
 
-/** Public URL of an approved avatar. Files ship under `public/azzar/avatars/`. */
+/** Public URL of an approved avatar. Files ship under `public/avatars/`. */
 export const avatarUrl = (key: string, dark: boolean): string =>
-  `/azzar/avatars/${dark ? 'dark' : 'light'}/${key}-${dark ? 'dark' : 'light'}.svg`;
+  `/avatars/${dark ? 'dark' : 'light'}/${key}-${dark ? 'dark' : 'light'}.svg`;

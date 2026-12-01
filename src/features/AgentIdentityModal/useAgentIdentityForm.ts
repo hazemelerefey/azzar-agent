@@ -1,4 +1,5 @@
 import { BUILTIN_AGENT_SLUGS } from '@azzar/builtin-agents';
+import { DEFAULT_AGENT_NATIONALITY } from '@azzar/const';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -16,12 +17,7 @@ interface UseAgentIdentityFormOptions {
 const BUILTIN_SLUGS: ReadonlySet<string> = new Set<string>(Object.values(BUILTIN_AGENT_SLUGS));
 
 /**
- * Drives the three identity fields of the agent form.
- *
- * `name` and `title` ride the ordinary meta patch; `slug` has its own validated
- * endpoint (see `updateAgentSlug`). The slug is committed FIRST so a rejected
- * one can keep the form open with its reason — saving the other two first would
- * leave them persisted behind a form the user still has to fix.
+ * Drives the identity fields of the agent form: name, title, nationality, slug.
  */
 export const useAgentIdentityForm = ({ agentId, onSaved }: UseAgentIdentityFormOptions) => {
   const { t } = useTranslation('setting');
@@ -31,9 +27,11 @@ export const useAgentIdentityForm = ({ agentId, onSaved }: UseAgentIdentityFormO
   const refreshAgentConfig = useAgentStore((s) => s.internal_refreshAgentConfig);
   const confirmAgentSlug = useAgentStore((s) => s.internal_confirmAgentSlug);
   const updateAgentMeta = useHomeStore((s) => s.updateAgentMeta);
+  const updateAgentConfigById = useAgentStore((s) => s.updateAgentConfigById);
 
   const [name, setName] = useState(meta.name || '');
   const [title, setTitle] = useState(meta.title || '');
+  const [nationality, setNationality] = useState(meta.nationality || DEFAULT_AGENT_NATIONALITY);
   const [nextSlug, setNextSlug] = useState(slug || '');
   const [error, setError] = useState<string | undefined>();
   const [saving, setSaving] = useState(false);
@@ -62,7 +60,16 @@ export const useAgentIdentityForm = ({ agentId, onSaved }: UseAgentIdentityFormO
         await refreshAgentConfig(agentId);
       }
 
-      await updateAgentMeta(agentId, { name: name.trim(), title: title.trim() });
+      await updateAgentMeta(agentId, {
+        name: name.trim(),
+        nationality,
+        title: title.trim(),
+      });
+      await updateAgentConfigById(agentId, {
+        chatConfig: {
+          nationality,
+        },
+      });
       onSaved();
     } catch {
       setError(t('settingAgent.identity.saveFailed'));
@@ -74,9 +81,11 @@ export const useAgentIdentityForm = ({ agentId, onSaved }: UseAgentIdentityFormO
   return {
     error,
     name,
+    nationality,
     save,
     saving,
     setName,
+    setNationality,
     setSlug: (value: string) => {
       setNextSlug(value);
       setError(undefined);

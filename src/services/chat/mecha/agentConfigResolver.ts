@@ -68,6 +68,9 @@ const collectSnapshot = (ctx: AgentConfigResolverContext): AgentConfigSnapshot =
     return undefined;
   })();
 
+  const nationalityChanged = (ctx as any).nationalityChanged ?? false;
+  const previousNationality = (ctx as any).previousNationality ?? undefined;
+
   return {
     agent,
     agentConfig: agentSelectors.getAgentConfigById(agentId)(agentStoreState),
@@ -88,6 +91,8 @@ const collectSnapshot = (ctx: AgentConfigResolverContext): AgentConfigSnapshot =
     isDev,
     memberModeOverride: userState.workspaceUserPreference.agentModeOverrides?.[agentId],
     memberModelOverride: userState.workspaceUserPreference.agentModelOverrides?.[agentId],
+    nationalityChanged,
+    previousNationality,
     slug: resolvedSlug,
     userLocale: userGeneralSettingsSelectors.currentResponseLanguage(userState),
   };

@@ -20,6 +20,10 @@ export const AzzarMetaDataSchema = z.object({
    * Only agents carry it; other metadata holders leave it empty.
    */
   name: z.string().optional(),
+  /**
+   * Agent nationality and dialect code (e.g. "EG", "SA", "AE", "US", "GB")
+   */
+  nationality: z.string().optional(),
 
   tags: z.array(z.string()).optional(),
   /**

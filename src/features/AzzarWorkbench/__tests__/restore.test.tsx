@@ -1,13 +1,21 @@
-import { describe, expect, it } from 'vitest';
+import { render } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import enOnboarding from '../../../../locales/en-US/onboarding.json';
 import enWelcome from '../../../../locales/en-US/welcome.json';
 import zhOnboarding from '../../../../locales/zh-CN/onboarding.json';
 import defaultOnboarding from '../../../../packages/azzar-locales/src/default/onboarding';
-import { AGENT_TEMPLATES, DEPARTMENT_TEMPLATES } from '../catalog';
+import { AGENT_TEMPLATES, DEPARTMENT_TEMPLATES, getAgentTemplate } from '../catalog';
 import { buildCaoTree, countNodes } from '../domain/cao';
 import { createWorkbenchStore } from '../domain/store';
 import { DICTIONARY_KEYS, dictionaryEntry } from '../ui/i18n';
+import { AgentAvatar } from '../ui/kit';
+
+vi.mock('@/hooks/useIsDark', () => ({ useIsDark: () => true }));
+vi.mock('@azzar/ui', () => ({
+  Flexbox: ({ children }: any) => <div>{children}</div>,
+  Icon: () => null,
+}));
 
 describe('Restored Workbench & CAO Tree Verification', () => {
   it('enforces Available vs Coming soon wording only (never Working)', () => {
@@ -133,5 +141,30 @@ describe('Restored Workbench & CAO Tree Verification', () => {
     );
     expect(JSON.stringify(zhOnboarding)).not.toMatch(/\bCAO\b|首席 Agent/);
     expect(enWelcome['slogan.title']).toBe('Your AZZAR business orchestrator');
+  });
+
+  it('renders avatars for enterprise managers, individual agents, and chief of staff', () => {
+    // Marketing manager has department avatar
+    const marketingMgr = getAgentTemplate('marketing-manager')!;
+    const { container: c1 } = render(<AgentAvatar agent={marketingMgr} size={40} />);
+    const img1 = c1.querySelector('img');
+    expect(img1).not.toBeNull();
+    expect(img1?.getAttribute('src')).toContain('03-marketing');
+
+    // Chief of staff has orchestrator avatar
+    const cos = getAgentTemplate('ind-chief-of-staff')!;
+    const { container: c2 } = render(<AgentAvatar agent={cos} size={40} />);
+    const img2 = c2.querySelector('img');
+    expect(img2).not.toBeNull();
+    expect(img2?.getAttribute('src')).toContain('00-azzar-orchestrator');
+
+    // Individual agent (planner) has monogram tile
+    const planner = getAgentTemplate('ind-planner')!;
+    const { container: c3 } = render(<AgentAvatar agent={planner} size={40} />);
+    expect(c3.textContent).toBe('P');
+
+    // String templateId resolution works
+    const { container: c4 } = render(<AgentAvatar agent="marketing-manager" size={40} />);
+    expect(c4.querySelector('img')?.getAttribute('src')).toContain('03-marketing');
   });
 });

@@ -74,7 +74,10 @@ export class AzzarOllamaAI implements AzzarRuntimeAI {
         model: payload.model,
         options: {
           frequency_penalty: payload.frequency_penalty,
-          num_ctx: 16384,
+          num_ctx:
+            (payload as any).num_ctx ||
+            (payload.max_tokens ? Math.max(65536, payload.max_tokens) : 65536),
+          num_predict: (payload as any).num_predict ?? payload.max_tokens ?? 16384,
           presence_penalty: payload.presence_penalty,
           temperature: payload.temperature !== undefined ? payload.temperature / 2 : undefined,
           top_p: payload.top_p,
@@ -118,6 +121,10 @@ export class AzzarOllamaAI implements AzzarRuntimeAI {
         format: tools ? undefined : schema!.schema,
         messages,
         model,
+        options: {
+          num_ctx: (payload as any).num_ctx ?? 65536,
+          num_predict: 16384,
+        },
         stream: false,
         // Ollama rejects `think: true` on models without thinking, so only ever turn it off.
         ...(thinking?.type === 'disabled' && { think: false }),
@@ -228,7 +235,13 @@ export class AzzarOllamaAI implements AzzarRuntimeAI {
             model.name.includes('gemma'));
 
         return {
-          contextWindowTokens: knownModel?.contextWindowTokens ?? 32_768,
+          contextWindowTokens:
+            knownModel?.contextWindowTokens ??
+            (model.name.includes('gemma') ||
+            model.name.includes('qwen') ||
+            model.name.includes('llama')
+              ? 131_072
+              : 32_768),
           displayName: knownModel?.displayName || model.name,
           enabled: isKnownOrLocal,
           functionCall: hasTools,

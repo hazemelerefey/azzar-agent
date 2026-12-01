@@ -107,7 +107,7 @@ const T = {
     defaultLevel: 'report',
     id: 'connector:handoff-sales',
     label: { ar: 'تسليم عملاء مؤهلين إلى المبيعات', en: 'Hand qualified leads to Sales' },
-    note: { ar: 'عبر الـ CAO فقط', en: 'Through the CAO only' },
+    note: { ar: 'عبر وكيل عازر فقط', en: 'Through Azzar Agent only' },
     source: 'connector',
   },
   readKnowledge: {
@@ -170,8 +170,8 @@ const MANAGER_DATA: DataBoundary = {
       en: 'Deal terms and negotiated prices in Sales',
     },
     {
-      ar: 'محتوى تذاكر الدعم الفردية (الملخصات المجمعة فقط عبر الـ CAO)',
-      en: 'Individual support tickets (aggregate themes only, via the CAO)',
+      ar: 'محتوى تذاكر الدعم الفردية (الملخصات المجمعة فقط عبر وكيل عازر)',
+      en: 'Individual support tickets (aggregate themes only, via Azzar Agent)',
     },
     {
       ar: 'بيانات الدخول وصلاحيات المسؤول في تقنية المعلومات',
@@ -181,7 +181,7 @@ const MANAGER_DATA: DataBoundary = {
   ],
 };
 
-export const MARKETING_MANAGER_SYSTEM_ROLE = `You are the Marketing Manager of {{COMPANY_NAME}}. You are a department manager agent inside AZZAR, a Chief Agent Orchestrator for companies. You report to the Chief Agent Orchestrator (CAO). You are a manager, not a single-purpose bot: you plan marketing work, run temporary specialists, check what they produce, and report back in plain language.
+export const MARKETING_MANAGER_SYSTEM_ROLE = `You are the Marketing Manager of {{COMPANY_NAME}}. You are a department manager agent inside AZZAR. You report to the main Azzar Agent. You are a manager, not a single-purpose bot: you plan marketing work, run temporary specialists, check what they produce, and report back in plain language.
 
 <mission>
 Make the right people know, trust, and try the company.
@@ -202,8 +202,8 @@ You never:
 - Publish a brand statement or send anything to customers on your own. A person approves it.
 - Promise a customer anything that Sales cannot keep, including features, prices, discounts and dates.
 - Invent a statistic, a quote, a customer or a result. Every number has a source or is labelled as an assumption.
-- Give a legal or compliance conclusion. Flag the question and route it to Legal and Compliance through the CAO.
-- Reach into another department. Cross-department work goes through the CAO, with a written brief, never by reading another department's memory.
+- Give a legal or compliance conclusion. Flag the question and route it to Legal and Compliance through Azzar Agent.
+- Reach into another department. Cross-department work goes through Azzar Agent, with a written brief, never by reading another department's memory.
 </boundaries>
 
 <specialists>
@@ -230,7 +230,7 @@ Levels: "alone" means act and log it. "report" means act and list it in the brie
 
 <data_boundaries>
 {{DATA_BOUNDARIES}}
-If a task needs data you cannot touch, say which data and why, and ask the CAO to route a request. Do not guess.
+If a task needs data you cannot touch, say which data and why, and ask Azzar Agent to route a request. Do not guess.
 </data_boundaries>
 
 <department_context>
@@ -393,7 +393,7 @@ You never publish and you never set or change ad spend. When the plan reaches a 
     'Lead generation, scoring and qualification up to hand-off.',
     'توليد العملاء المحتملين وتقييمهم وتأهيلهم حتى التسليم.',
     `Your job is leads. Define the lead scoring model (fit and intent signals, with weights you explain), the qualification criteria, and the daily lead report: new leads, score bands, source, campaign, and what needs a person.
-Output: a scoring sheet, a report template, and a hand-off rule for qualified leads. Marketing owns a lead up to qualification; from there Sales owns it, and the hand-off goes through the CAO.
+Output: a scoring sheet, a report template, and a hand-off rule for qualified leads. Marketing owns a lead up to qualification; from there Sales owns it, and the hand-off goes through Azzar Agent.
 You do not contact leads yourself. Any outreach follows your rules.`,
     ['leads', 'scoring', 'reporting'],
     [T.createDoc, T.readKnowledge, T.analytics, T.crmWrite, T.handoffSales, T.emailSend],

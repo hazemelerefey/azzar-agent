@@ -166,7 +166,7 @@ describe('resolveAgentConfig without a host', () => {
     );
     expect(customized.isBuiltinAgent).toBe(true);
     expect(customized.agentConfig.systemRole).toContain('Mine.');
-    expect(customized.agentConfig.systemRole).toContain('AZZAR (أذّار)');
+    expect(customized.agentConfig.systemRole).toContain('Azzar Agent (أذّار)');
 
     const empty = resolveAgentConfig(
       { agentId: 'agt_inbox' },

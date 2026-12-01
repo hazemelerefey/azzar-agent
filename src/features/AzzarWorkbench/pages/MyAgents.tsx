@@ -4,12 +4,14 @@ import { type FC } from 'react';
 import { Link } from 'react-router';
 
 import { getAgentTemplate, getDepartmentTemplate } from '../catalog';
+import { useChatWithAgent } from '../hooks/useChatWithAgent';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { useAzzarT } from '../ui/i18n';
-import { Btn, Card, Empty, Header, Marker, Page, styles } from '../ui/kit';
+import { AgentAvatar, Btn, Card, Empty, Header, Marker, Page, styles } from '../ui/kit';
 
 const MyAgents: FC = () => {
   const { bi, t } = useAzzarT();
+  const { chatWithAgent } = useChatWithAgent();
   const mode = useWorkbench((s) => s.mode);
   const installs = useWorkbench((s) => s.installs);
   const departments = useWorkbench((s) => s.departments);
@@ -44,20 +46,7 @@ const MyAgents: FC = () => {
               <Flexbox gap={12}>
                 <Flexbox horizontal align="center" justify="space-between">
                   <Flexbox horizontal align="center" gap={10}>
-                    <div
-                      style={{
-                        alignItems: 'center',
-                        backgroundColor: 'var(--ant-color-fill-secondary)',
-                        borderRadius: 8,
-                        color: 'var(--ant-color-primary)',
-                        display: 'flex',
-                        height: 36,
-                        justifyContent: 'center',
-                        width: 36,
-                      }}
-                    >
-                      <Icon icon={Bot} size={18} />
-                    </div>
+                    <AgentAvatar agent={tpl} size={36} />
                     <strong style={{ fontSize: 15 }}>{bi(tpl.name)}</strong>
                   </Flexbox>
                   <Marker label="available" />
@@ -131,6 +120,10 @@ const MyAgents: FC = () => {
                         </option>
                       ))}
                   </select>
+                  <Btn primary onClick={() => void chatWithAgent(inst.templateId)}>
+                    <Icon icon={Bot} size="small" />
+                    <span>{t('chat')}</span>
+                  </Btn>
                   <Btn onClick={() => uninstall(inst.templateId)}>
                     <Icon icon={Trash2} size="small" />
                     <span>{t('uninstall')}</span>

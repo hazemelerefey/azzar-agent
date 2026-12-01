@@ -2,6 +2,7 @@
   "name": "@azzar/builtin-tools",
   "version": "1.0.0",
   "private": true,
+  "description": "Registry of built-in tools for AZZAR agents",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -21,7 +22,6 @@
   },
   "main": "./src/index.ts",
   "dependencies": {
-    "@icons-pack/react-simple-icons": "^13.13.0",
     "@azzar/builtin-tool-acceptance-evidence": "workspace:*",
     "@azzar/builtin-tool-activator": "workspace:*",
     "@azzar/builtin-tool-agent-builder": "workspace:*",
@@ -30,11 +30,22 @@
     "@azzar/builtin-tool-agent-signal": "workspace:*",
     "@azzar/builtin-tool-attachments": "workspace:*",
     "@azzar/builtin-tool-auv": "workspace:*",
+    "@azzar/builtin-tool-azzar-agent": "workspace:*",
     "@azzar/builtin-tool-brief": "workspace:*",
     "@azzar/builtin-tool-browser": "workspace:*",
     "@azzar/builtin-tool-canvas": "workspace:*",
     "@azzar/builtin-tool-claude-code": "workspace:*",
     "@azzar/builtin-tool-cloud-sandbox": "workspace:*",
+    "@azzar/builtin-tool-content-card": "workspace:*",
+    "@azzar/builtin-tool-content-chart": "workspace:*",
+    "@azzar/builtin-tool-content-diagram": "workspace:*",
+    "@azzar/builtin-tool-content-docx": "workspace:*",
+    "@azzar/builtin-tool-content-email": "workspace:*",
+    "@azzar/builtin-tool-content-image": "workspace:*",
+    "@azzar/builtin-tool-content-pdf": "workspace:*",
+    "@azzar/builtin-tool-content-pptx": "workspace:*",
+    "@azzar/builtin-tool-content-video": "workspace:*",
+    "@azzar/builtin-tool-content-xlsx": "workspace:*",
     "@azzar/builtin-tool-creds": "workspace:*",
     "@azzar/builtin-tool-dashboard": "workspace:*",
     "@azzar/builtin-tool-goal": "workspace:*",
@@ -42,11 +53,11 @@
     "@azzar/builtin-tool-group-management": "workspace:*",
     "@azzar/builtin-tool-image-generation": "workspace:*",
     "@azzar/builtin-tool-knowledge-base": "workspace:*",
-    "@azzar/builtin-tool-azzar-agent": "workspace:*",
     "@azzar/builtin-tool-local-system": "workspace:*",
     "@azzar/builtin-tool-memory": "workspace:*",
     "@azzar/builtin-tool-message": "workspace:*",
     "@azzar/builtin-tool-notebook": "workspace:*",
+    "@azzar/builtin-tool-output-formatter": "workspace:*",
     "@azzar/builtin-tool-page-agent": "workspace:*",
     "@azzar/builtin-tool-remote-device": "workspace:*",
     "@azzar/builtin-tool-self-iteration": "workspace:*",
@@ -60,7 +71,8 @@
     "@azzar/builtin-tool-web-browsing": "workspace:*",
     "@azzar/builtin-tool-web-onboarding": "workspace:*",
     "@azzar/const": "workspace:*",
-    "@azzar/icons": "workspace:*"
+    "@azzar/icons": "workspace:*",
+    "@icons-pack/react-simple-icons": "^13.13.0"
   },
   "devDependencies": {
     "@azzar/types": "workspace:*",
@@ -71,6 +83,5 @@
     "lucide-react": "*",
     "react": "*",
     "react-i18next": "*"
-  },
-  "description": "Registry of built-in tools for AZZAR agents"
+  }
 }

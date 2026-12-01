@@ -1,6 +1,6 @@
 'use client';
 
-import { isDesktop } from '@azzar/const';
+import { AGENT_NATIONALITIES, DEFAULT_AGENT_NATIONALITY, isDesktop } from '@azzar/const';
 import {
   isHeterogeneousProviderBindingSupported,
   isRemoteHeterogeneousType,
@@ -8,7 +8,7 @@ import {
 } from '@azzar/heterogeneous-agents';
 import type { HeterogeneousApiConfig, HeterogeneousAuthMode } from '@azzar/types';
 import type { TabsItem } from '@azzar/ui';
-import { Alert, Button, createStaticStyles, cssVar, Flexbox, Tabs } from '@azzar/ui';
+import { Alert, Button, createStaticStyles, cssVar, Flexbox, Select, Tabs } from '@azzar/ui';
 import isEqual from 'fast-deep-equal';
 import { ChevronDown, Wrench } from 'lucide-react';
 import React, { memo } from 'react';
@@ -65,6 +65,8 @@ const ProfileEditor = memo(() => {
   const { allowed: canEdit } = usePermission('edit_own_content');
   const agentId = useAgentStore((s) => s.activeAgentId || '');
   const config = useAgentStore(agentSelectors.getAgentConfigById(agentId), isEqual);
+  const meta = useAgentStore(agentSelectors.getAgentMetaById(agentId), isEqual);
+  const updateAgentMetaById = useAgentStore((s) => s.updateAgentMetaById);
   const { isShared } = useAgentShareSupported(agentId);
   const chatModels = useEnabledChatModels();
   const enabledList =
@@ -315,6 +317,27 @@ const ProfileEditor = memo(() => {
                     provider={config.provider}
                   />
                 )}
+                <Select
+                  disabled={!canEdit}
+                  style={{ minWidth: 200 }}
+                  value={
+                    config?.chatConfig?.nationality ||
+                    meta?.nationality ||
+                    DEFAULT_AGENT_NATIONALITY
+                  }
+                  options={AGENT_NATIONALITIES.map((n) => ({
+                    label: `${n.flagEmoji} ${n.nameAr} (${n.dialectAr})`,
+                    value: n.code,
+                  }))}
+                  onChange={async (value) => {
+                    if (canEdit) {
+                      await updateAgentConfigById(agentId, {
+                        chatConfig: { nationality: value as string },
+                      });
+                      await updateAgentMetaById(agentId, { nationality: value as string });
+                    }
+                  }}
+                />
               </Flexbox>
               <AgentTool />
             </Flexbox>

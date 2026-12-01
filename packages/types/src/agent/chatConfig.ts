@@ -116,9 +116,6 @@ export interface AzzarAgentChatConfig extends AgentMemoryChatConfig, AgentSelfIt
    */
   historyCount?: number;
   hy3ReasoningEffort?: 'no_think' | 'low' | 'high';
-  /**
-   * Image aspect ratio for image generation models
-   */
   imageAspectRatio?: string;
   /**
    * Image aspect ratio for Nano Banana 2 (supports extra-wide 1:4, 4:1, 1:8, 8:1)
@@ -134,6 +131,13 @@ export interface AzzarAgentChatConfig extends AgentMemoryChatConfig, AgentSelfIt
   imageResolution2?: '512' | '1K' | '2K' | '4K';
   inputTemplate?: string;
   kimiK3ReasoningEffort?: 'low' | 'high' | 'max';
+  /**
+   * Image aspect ratio for image generation models
+   */
+  /**
+   * Agent nationality and dialect code (e.g. "EG", "SA", "AE", "US", "GB")
+   */
+  nationality?: string;
   /**
    * Effort level for Claude Opus 4.7 and later (adds xhigh tier between high and max)
    */
@@ -284,6 +288,7 @@ export const AgentChatConfigSchema = z
     ring2_6ReasoningEffort: z.enum(['high', 'xhigh']).optional(),
     historyCount: z.number().optional(),
     imageAspectRatio: z.string().optional(),
+    nationality: z.string().optional(),
     imageAspectRatio2: z.string().optional(),
     imageResolution: z.enum(['1K', '2K', '4K']).optional(),
     imageResolution2: z.enum(['512', '1K', '2K', '4K']).optional(),

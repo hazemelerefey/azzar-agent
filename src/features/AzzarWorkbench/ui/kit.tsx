@@ -4,8 +4,17 @@ import { type CSSProperties, type FC, type ReactNode } from 'react';
 
 import { useIsDark } from '@/hooks/useIsDark';
 
-import { avatarUrl, type Bi, type DepartmentTemplate } from '../catalog';
+import {
+  type AgentTemplate,
+  AVATAR_ORCHESTRATOR_KEY,
+  avatarUrl,
+  type Bi,
+  type DepartmentTemplate,
+  getAgentTemplate,
+  getDepartmentTemplate,
+} from '../catalog';
 import { type AzzarKey, useAzzarT } from './i18n';
+import { WorkbenchNav } from './WorkbenchNav';
 
 const BORDER = '1px solid var(--ant-color-border-secondary, #23262d)';
 const PRIMARY = 'var(--ant-color-primary)';
@@ -140,9 +149,10 @@ export const styles = {
   },
 } satisfies Record<string, CSSProperties>;
 
-export const Page: FC<{ children: ReactNode; maxWidth?: number }> = ({
+export const Page: FC<{ children: ReactNode; maxWidth?: number; noNav?: boolean }> = ({
   children,
   maxWidth = 1120,
+  noNav = false,
 }) => {
   const { dir } = useAzzarT();
   return (
@@ -157,6 +167,7 @@ export const Page: FC<{ children: ReactNode; maxWidth?: number }> = ({
           width: '100%',
         }}
       >
+        {!noNav && <WorkbenchNav />}
         {children}
       </Flexbox>
     </div>
@@ -301,7 +312,7 @@ export const DeptAvatar: FC<{ department: DepartmentTemplate; size?: number }> =
         alt=""
         height={size}
         src={avatarUrl(department.avatarKey, dark)}
-        style={{ borderRadius: 8, flex: 'none' }}
+        style={{ borderRadius: 8, flex: 'none', objectFit: 'contain' }}
         width={size}
       />
     );
@@ -314,6 +325,100 @@ export const DeptAvatar: FC<{ department: DepartmentTemplate; size?: number }> =
         alignItems: 'center',
         border: '1px solid var(--ant-color-border-secondary, #23262d)',
         borderRadius: 8,
+        display: 'flex',
+        flex: 'none',
+        fontSize: size * 0.45,
+        fontWeight: 700,
+        height: size,
+        justifyContent: 'center',
+        width: size,
+      }}
+    >
+      {letter.toUpperCase()}
+    </div>
+  );
+};
+
+/**
+ * Approved avatar for an agent (accepts template or templateId string):
+ * - Uses department avatar if agent belongs to a department with an approved avatar
+ * - Uses orchestrator avatar for Chief of Staff
+ * - Uses department monogram if agent belongs to an extra/custom department
+ * - Uses styled agent monogram tile for individual agents
+ */
+export const AgentAvatar: FC<{ agent: AgentTemplate | string; size?: number }> = ({
+  agent,
+  size = 40,
+}) => {
+  const tpl = typeof agent === 'string' ? getAgentTemplate(agent) : agent;
+  const dark = useIsDark();
+  const { bi } = useAzzarT();
+
+  if (!tpl) {
+    const letter = typeof agent === 'string' && agent.length > 0 ? agent[0].toUpperCase() : '?';
+    return (
+      <div
+        aria-hidden
+        style={{
+          alignItems: 'center',
+          background: 'var(--ant-color-fill-secondary)',
+          border: '1px solid var(--ant-color-border-secondary, #23262d)',
+          borderRadius: 8,
+          color: 'var(--ant-color-primary)',
+          display: 'flex',
+          flex: 'none',
+          fontSize: size * 0.45,
+          fontWeight: 700,
+          height: size,
+          justifyContent: 'center',
+          width: size,
+        }}
+      >
+        {letter}
+      </div>
+    );
+  }
+
+  const dept = tpl.departmentId ? getDepartmentTemplate(tpl.departmentId) : undefined;
+
+  if (dept?.avatarKey) {
+    return (
+      <img
+        alt={bi(tpl.name)}
+        height={size}
+        src={avatarUrl(dept.avatarKey, dark)}
+        style={{ borderRadius: 8, flex: 'none', objectFit: 'contain' }}
+        width={size}
+      />
+    );
+  }
+
+  if (dept) {
+    return <DeptAvatar department={dept} size={size} />;
+  }
+
+  if (tpl.id === 'ind-chief-of-staff') {
+    return (
+      <img
+        alt={bi(tpl.name)}
+        height={size}
+        src={avatarUrl(AVATAR_ORCHESTRATOR_KEY, dark)}
+        style={{ borderRadius: 8, flex: 'none', objectFit: 'contain' }}
+        width={size}
+      />
+    );
+  }
+
+  const letter = [...bi(tpl.name)][0] ?? '?';
+  return (
+    <div
+      aria-hidden
+      style={{
+        alignItems: 'center',
+        background: 'var(--ant-color-fill-secondary)',
+        border: '1px solid var(--ant-color-border-secondary, #23262d)',
+        borderRadius: 8,
+        color: 'var(--ant-color-primary)',
         display: 'flex',
         flex: 'none',
         fontSize: size * 0.45,

@@ -122,6 +122,10 @@ export interface AgentConfigSnapshot {
   memberModelOverride?: AgentModelOverride | null;
   /** Workspace member's own mode pick, when one applies. */
   memberModeOverride?: AzzarAgentChatConfig['enableAgentMode'];
+  /** Whether the nationality setting was recently updated by the user */
+  nationalityChanged?: boolean;
+  /** The previous nationality code if changed */
+  previousNationality?: string;
   /**
    * The agent's slug, which identifies a builtin agent — and, together with
    * `agent.virtual` and `agent.workspaceId`, a COLLABORATIVE one whose members
@@ -531,6 +535,13 @@ export const resolveAgentConfig = (
     // user gave it, not the hardcoded product default.
     agentName: agent?.name ?? undefined,
     agentTitle: agent?.title ?? undefined,
+    nationality:
+      (agent as any)?.nationality ??
+      (agent as any)?.meta?.nationality ??
+      chatConfig?.nationality ??
+      undefined,
+    nationalityChanged: snapshot.nationalityChanged,
+    previousNationality: snapshot.previousNationality,
     documentContent,
     groupSupervisorContext,
     isDev: snapshot.isDev ?? false,

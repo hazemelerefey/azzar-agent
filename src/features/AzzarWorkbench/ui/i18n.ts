@@ -38,7 +38,7 @@ const dict = {
   navAgents: { ar: 'وكلائي', en: 'My Agents' },
   navProjects: { ar: 'المشاريع', en: 'Projects' },
   navDepartments: { ar: 'الأقسام', en: 'Departments' },
-  navCao: { ar: 'شجرة المدير التنفيذي', en: 'CAO tree' },
+  navCao: { ar: 'شجرة النظام', en: 'System Tree' },
   navBriefing: { ar: 'الملخص', en: 'Briefing' },
   navClassic: { ar: 'الصفحة الرئيسية الكلاسيكية', en: 'Classic home' },
 
@@ -50,8 +50,8 @@ const dict = {
   },
   modeCompany: { ar: 'شركة', en: 'Company' },
   modeCompanyDesc: {
-    ar: 'أقسام ومشاريع ووكلاء ومدير تنفيذي للوكلاء يرتب العمل بينها.',
-    en: 'Departments, projects, agents and a Chief Agent Orchestrator that coordinates them.',
+    ar: 'أقسام ومشاريع ووكلاء ونظام ذكي يرتب العمل بينها.',
+    en: 'Departments, projects, agents and a system coordinator that coordinates them.',
   },
   modeIndividual: { ar: 'فرد', en: 'Individual' },
   modeIndividualDesc: {
@@ -370,8 +370,8 @@ const dict = {
   default: { ar: 'الافتراضي', en: 'default' },
   personalRules: { ar: 'قواعدي الشخصية', en: 'My rules' },
 
-  // CAO
-  caoTitle: { ar: 'شجرة المدير التنفيذي للوكلاء', en: 'Chief Agent Orchestrator tree' },
+  // System Tree
+  caoTitle: { ar: 'شجرة النظام', en: 'System Tree' },
   caoSubtitle: {
     ar: 'الشركة والأقسام والمشاريع والوكلاء والمهام في مكان واحد، مع تجميع التكلفة والمخاطر.',
     en: 'Company, departments, projects, agents and missions in one place, with cost and risk rolled up.',
@@ -401,6 +401,10 @@ const dict = {
   markSeen: { ar: 'تم الاطلاع', en: 'Mark as seen' },
   newSinceLast: { ar: 'جديد منذ آخر زيارة', en: 'New since your last visit' },
   decisionsCount: { ar: 'قرارات بانتظارك', en: 'decisions waiting' },
+  chat: { ar: 'محادثة', en: 'Chat' },
+  chatWithCao: { ar: 'تحدث مع وكيل عازر', en: 'Chat with Azzar Agent' },
+  chatWithManager: { ar: 'تحدث مع المدير', en: 'Chat with Manager' },
+  classicChat: { ar: 'المحادثة العامة', en: 'Classic Chat' },
 } satisfies Record<string, Bi>;
 
 export type AzzarKey = keyof typeof dict;

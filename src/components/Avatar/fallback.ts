@@ -44,8 +44,13 @@ const usableBackground = (background?: string): string | undefined => {
 const REMOTE_AVATAR = /^(?:https?:|\/|data:|blob:|file:|app:)/;
 
 /** The avatar URL we have to probe, if the avatar is one at all. */
-export const remoteAvatarSrc = (avatar: unknown): string | undefined =>
-  typeof avatar === 'string' && REMOTE_AVATAR.test(avatar) ? avatar : undefined;
+export const remoteAvatarSrc = (avatar: unknown): string | undefined => {
+  if (typeof avatar !== 'string' || !REMOTE_AVATAR.test(avatar)) return undefined;
+  if (avatar.startsWith('/azzar/avatars/')) {
+    return avatar.replace('/azzar/avatars/', '/avatars/');
+  }
+  return avatar;
+};
 
 interface ResolveAvatarParams<T> {
   avatar?: T;

@@ -17,29 +17,33 @@ import {
 } from '@azzar/builtin-tool-agent-signal';
 import { AttachmentsManifest } from '@azzar/builtin-tool-attachments';
 import { AuvManifest } from '@azzar/builtin-tool-auv';
+import { AzzarAgentManifest, resolveAzzarAgentManifest } from '@azzar/builtin-tool-azzar-agent';
 import { BriefManifest } from '@azzar/builtin-tool-brief';
 import { BrowserManifest } from '@azzar/builtin-tool-browser';
 import { CalculatorManifest } from '@azzar/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@azzar/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@azzar/builtin-tool-cloud-sandbox';
+import { ContentCardManifest } from '@azzar/builtin-tool-content-card/manifest';
+import { ContentChartManifest } from '@azzar/builtin-tool-content-chart/manifest';
+import { ContentDiagramManifest } from '@azzar/builtin-tool-content-diagram/manifest';
+import { ContentDocxManifest } from '@azzar/builtin-tool-content-docx/manifest';
+import { ContentEmailManifest } from '@azzar/builtin-tool-content-email/manifest';
+import { ContentImageManifest } from '@azzar/builtin-tool-content-image/manifest';
+import { ContentPdfManifest } from '@azzar/builtin-tool-content-pdf/manifest';
+import { ContentPptxManifest } from '@azzar/builtin-tool-content-pptx/manifest';
+import { ContentVideoManifest } from '@azzar/builtin-tool-content-video/manifest';
+import { ContentXlsxManifest } from '@azzar/builtin-tool-content-xlsx/manifest';
 import { CredsManifest } from '@azzar/builtin-tool-creds';
 import { DashboardManifest } from '@azzar/builtin-tool-dashboard';
-import {
-  GoalManifest,
-  GoalReportManifest,
-  GoalSupervisorManifest,
-} from '@azzar/builtin-tool-goal';
+import { GoalManifest, GoalReportManifest, GoalSupervisorManifest } from '@azzar/builtin-tool-goal';
 import { GroupAgentBuilderManifest } from '@azzar/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@azzar/builtin-tool-group-management';
 import { ImageGenerationManifest } from '@azzar/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@azzar/builtin-tool-knowledge-base';
-import { AzzarAgentManifest, resolveAzzarAgentManifest } from '@azzar/builtin-tool-azzar-agent';
-import {
-  LocalSystemManifest,
-  resolveLocalSystemManifest,
-} from '@azzar/builtin-tool-local-system';
+import { LocalSystemManifest, resolveLocalSystemManifest } from '@azzar/builtin-tool-local-system';
 import { MemoryManifest, resolveMemoryRestrictedManifest } from '@azzar/builtin-tool-memory';
 import { MessageManifest, resolveMessageManifest } from '@azzar/builtin-tool-message';
+import { OutputFormatterManifest } from '@azzar/builtin-tool-output-formatter/manifest';
 import { PageAgentManifest } from '@azzar/builtin-tool-page-agent';
 import { RemoteDeviceManifest } from '@azzar/builtin-tool-remote-device';
 import { selfFeedbackIntentManifest } from '@azzar/builtin-tool-self-iteration';
@@ -506,6 +510,61 @@ const builtinToolRegistry: AzzarBuiltinTool[] = [
     type: 'builtin',
   },
   {
+    identifier: OutputFormatterManifest.identifier,
+    manifest: OutputFormatterManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentPptxManifest.identifier,
+    manifest: ContentPptxManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentDocxManifest.identifier,
+    manifest: ContentDocxManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentXlsxManifest.identifier,
+    manifest: ContentXlsxManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentPdfManifest.identifier,
+    manifest: ContentPdfManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentDiagramManifest.identifier,
+    manifest: ContentDiagramManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentCardManifest.identifier,
+    manifest: ContentCardManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentChartManifest.identifier,
+    manifest: ContentChartManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentEmailManifest.identifier,
+    manifest: ContentEmailManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentImageManifest.identifier,
+    manifest: ContentImageManifest,
+    type: 'builtin',
+  },
+  {
+    identifier: ContentVideoManifest.identifier,
+    manifest: ContentVideoManifest,
+    type: 'builtin',
+  },
+  {
     identifier: MessageManifest.identifier,
     manifest: MessageManifest,
     // Context-aware: drops APIs the current IM platform can't fulfil (e.g.
@@ -645,3 +704,17 @@ export const isBuiltinToolIdentifier = (identifier: string): boolean =>
  */
 export const isAgentShareAllowedBuiltinIdentifier = (identifier: string): boolean =>
   !isBuiltinToolIdentifier(identifier) || AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has(identifier);
+
+export {
+  ContentCardManifest,
+  ContentChartManifest,
+  ContentDiagramManifest,
+  ContentDocxManifest,
+  ContentEmailManifest,
+  ContentImageManifest,
+  ContentPdfManifest,
+  ContentPptxManifest,
+  ContentVideoManifest,
+  ContentXlsxManifest,
+  OutputFormatterManifest,
+};

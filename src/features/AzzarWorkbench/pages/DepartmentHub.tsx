@@ -1,12 +1,16 @@
+import { Flexbox, Icon } from '@azzar/ui';
+import { Bot } from 'lucide-react';
 import { type FC, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { AGENT_TEMPLATES, getAgentTemplate, getDepartmentTemplate } from '../catalog';
 import { recommendForDepartment } from '../domain/matcher';
 import { visibleMemory } from '../domain/memory';
+import { useChatWithAgent } from '../hooks/useChatWithAgent';
 import { useWorkbench } from '../hooks/useWorkbench';
 import { type AzzarKey, useAzzarT } from '../ui/i18n';
 import {
+  AgentAvatar,
   BiList,
   Btn,
   Card,
@@ -35,6 +39,7 @@ const LAYER_KEY: Record<string, AzzarKey> = {
 const DepartmentHub: FC = () => {
   const { id = '' } = useParams();
   const { bi, t } = useAzzarT();
+  const { chatWithAgent } = useChatWithAgent();
   const [tab, setTab] = useState('overview');
   const isCustom = id === 'custom' || id.startsWith('custom-');
   const template = getDepartmentTemplate(isCustom ? 'custom' : id);
@@ -81,9 +86,19 @@ const DepartmentHub: FC = () => {
   return (
     <Page>
       <Header
-        actions={<Marker label={available ? 'available' : 'comingSoon'} />}
         subtitle={bi(template.mission)}
         title={bi(dept.customName ?? template.name)}
+        actions={
+          <Flexbox horizontal align="center" gap={8}>
+            {available && template.managerId && (
+              <Btn primary onClick={() => void chatWithAgent(template.managerId!)}>
+                <Icon icon={Bot} size="small" />
+                <span>{t('chatWithManager')}</span>
+              </Btn>
+            )}
+            <Marker label={available ? 'available' : 'comingSoon'} />
+          </Flexbox>
+        }
       />
       <div style={{ alignItems: 'center', display: 'flex', gap: 10 }}>
         <DeptAvatar department={template} size={48} />
@@ -125,18 +140,23 @@ const DepartmentHub: FC = () => {
           {recs.map((r) => (
             <Card key={r.agent.id}>
               <div style={{ ...styles.row, justifyContent: 'space-between' }}>
-                <strong>{bi(r.agent.name)}</strong>
+                <Flexbox horizontal align="center" gap={10}>
+                  <AgentAvatar agent={r.agent} size={32} />
+                  <strong>{bi(r.agent.name)}</strong>
+                </Flexbox>
                 <Marker label={r.agent.availability === 'available' ? 'available' : 'comingSoon'} />
               </div>
               <span style={styles.muted}>{t('recommendedWhy')}</span>
               <BiList items={r.reasons.map((x) => x.does)} />
-              {r.agent.kind === 'manager' && r.agent.availability === 'available' && !r.installed && (
-                <div>
-                  <Btn primary onClick={() => install(r.agent.id, { departmentId: id })}>
-                    {t('install')}
-                  </Btn>
-                </div>
-              )}
+              {r.agent.kind === 'manager' &&
+                r.agent.availability === 'available' &&
+                !r.installed && (
+                  <div>
+                    <Btn primary onClick={() => install(r.agent.id, { departmentId: id })}>
+                      {t('install')}
+                    </Btn>
+                  </div>
+                )}
               {r.installed && <Marker label="installed" />}
             </Card>
           ))}
@@ -144,15 +164,17 @@ const DepartmentHub: FC = () => {
           {assigned.length === 0 ? (
             <Empty>{t('nowhere')}</Empty>
           ) : (
-            assigned.map((i) => (
-              <Card key={i.templateId}>
-                <strong>
-                  {bi(
-                    getAgentTemplate(i.templateId)?.name ?? { ar: i.templateId, en: i.templateId },
-                  )}
-                </strong>
-              </Card>
-            ))
+            assigned.map((i) => {
+              const agent = getAgentTemplate(i.templateId);
+              return (
+                <Card key={i.templateId}>
+                  <Flexbox horizontal align="center" gap={10}>
+                    {agent && <AgentAvatar agent={agent} size={32} />}
+                    <strong>{bi(agent?.name ?? { ar: i.templateId, en: i.templateId })}</strong>
+                  </Flexbox>
+                </Card>
+              );
+            })
           )}
         </>
       )}

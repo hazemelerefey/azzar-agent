@@ -17,7 +17,7 @@ export const WORKBENCH_ASSISTANTS: Record<
   }
 > = {
   'marketing-manager': {
-    avatar: '🎯',
+    avatar: '/azzar/avatars/dark/03-marketing-dark.svg',
     category: AssistantCategory.Marketing,
     description: {
       ar: 'أبحاث السوق، الهوية، مسودات الحملات، وتسجيل العملاء المحتملين للإطلاق. يستأذن دائماً قبل النشر؛ الإنفاق الإعلاني محظور دون موافقة.',
@@ -35,7 +35,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'hr-manager': {
-    avatar: '👥',
+    avatar: '/azzar/avatars/dark/01-human-resources-dark.svg',
     category: AssistantCategory.Career,
     description: {
       ar: 'التوظيف، الإعداد، تقييم الأداء، وتنسيق تدريب الفريق وتطوير المهارات.',
@@ -53,7 +53,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'sales-manager': {
-    avatar: '💼',
+    avatar: '/azzar/avatars/dark/04-sales-dark.svg',
     category: AssistantCategory.Career,
     description: {
       ar: 'خط أنابيب المبيعات، تأهيل الصفقات، استراتيجيات الإغلاق، وتوقعات الإيرادات.',
@@ -71,7 +71,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'finance-manager': {
-    avatar: '📊',
+    avatar: '/azzar/avatars/dark/02-accounting-finance-dark.svg',
     category: AssistantCategory.Office,
     description: {
       ar: 'تحليل الميزانية، التدفق النقدي، الرقابة المالية، وتوقعات التكاليف.',
@@ -89,7 +89,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'operations-manager': {
-    avatar: '⚙️',
+    avatar: '/azzar/avatars/dark/05-operations-dark.svg',
     category: AssistantCategory.Office,
     description: {
       ar: 'كفاءة سير العمل، تتبع المشاريع، توثيق الإجراءات التشغيلية القياسية.',
@@ -107,7 +107,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'support-manager': {
-    avatar: '🎧',
+    avatar: '/azzar/avatars/dark/06-customer-support-dark.svg',
     category: AssistantCategory.General,
     description: {
       ar: 'رضا العملاء، تصعيد التذاكر، قاعدة المعرفة، ومقاييس سرعة الحل.',
@@ -125,7 +125,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'legal-manager': {
-    avatar: '⚖️',
+    avatar: '/azzar/avatars/dark/07-legal-compliance-dark.svg',
     category: AssistantCategory.Office,
     description: {
       ar: 'مراجعة العقود، الامتثال التنظيمي، إدارة المخاطر، وسياسات الخصوصية.',
@@ -143,7 +143,7 @@ export const WORKBENCH_ASSISTANTS: Record<
     },
   },
   'it-manager': {
-    avatar: '💻',
+    avatar: '/azzar/avatars/dark/08-information-technology-dark.svg',
     category: AssistantCategory.Programming,
     description: {
       ar: 'أمن البنية التحتية، إدارة الوصول، استقرار الأنظمة، واستجابة الحوادث.',

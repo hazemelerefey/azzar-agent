@@ -1,0 +1,17 @@
+{
+  "name": "@azzar/builtin-tool-content-image",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client/index.ts",
+    "./executionRuntime": "./src/ExecutionRuntime/index.ts",
+    "./executor": "./src/executor/index.ts",
+    "./manifest": "./src/manifest.ts"
+  },
+  "main": "./src/index.ts",
+  "dependencies": {
+    "@azzar/tools-core": "workspace:*"
+  }
+}

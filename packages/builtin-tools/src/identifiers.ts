@@ -11,25 +11,32 @@ import {
 } from '@azzar/builtin-tool-agent-signal';
 import { AttachmentsManifest } from '@azzar/builtin-tool-attachments';
 import { AuvManifest } from '@azzar/builtin-tool-auv';
+import { AzzarAgentManifest } from '@azzar/builtin-tool-azzar-agent';
 import { BrowserManifest } from '@azzar/builtin-tool-browser';
 import { CalculatorManifest } from '@azzar/builtin-tool-calculator/manifest';
 import { CanvasManifest } from '@azzar/builtin-tool-canvas';
 import { CloudSandboxManifest } from '@azzar/builtin-tool-cloud-sandbox';
+import { ContentCardManifest } from '@azzar/builtin-tool-content-card/manifest';
+import { ContentChartManifest } from '@azzar/builtin-tool-content-chart/manifest';
+import { ContentDiagramManifest } from '@azzar/builtin-tool-content-diagram/manifest';
+import { ContentDocxManifest } from '@azzar/builtin-tool-content-docx/manifest';
+import { ContentEmailManifest } from '@azzar/builtin-tool-content-email/manifest';
+import { ContentImageManifest } from '@azzar/builtin-tool-content-image/manifest';
+import { ContentPdfManifest } from '@azzar/builtin-tool-content-pdf/manifest';
+import { ContentPptxManifest } from '@azzar/builtin-tool-content-pptx/manifest';
+import { ContentVideoManifest } from '@azzar/builtin-tool-content-video/manifest';
+import { ContentXlsxManifest } from '@azzar/builtin-tool-content-xlsx/manifest';
 import { CredsManifest } from '@azzar/builtin-tool-creds';
 import { DashboardManifest } from '@azzar/builtin-tool-dashboard';
-import {
-  GoalManifest,
-  GoalReportManifest,
-  GoalSupervisorManifest,
-} from '@azzar/builtin-tool-goal';
+import { GoalManifest, GoalReportManifest, GoalSupervisorManifest } from '@azzar/builtin-tool-goal';
 import { GroupAgentBuilderManifest } from '@azzar/builtin-tool-group-agent-builder';
 import { GroupManagementManifest } from '@azzar/builtin-tool-group-management';
 import { ImageGenerationManifest } from '@azzar/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@azzar/builtin-tool-knowledge-base';
-import { AzzarAgentManifest } from '@azzar/builtin-tool-azzar-agent';
 import { LocalSystemManifest } from '@azzar/builtin-tool-local-system';
 import { MemoryManifest } from '@azzar/builtin-tool-memory';
 import { NotebookManifest } from '@azzar/builtin-tool-notebook';
+import { OutputFormatterManifest } from '@azzar/builtin-tool-output-formatter/manifest';
 import { PageAgentManifest } from '@azzar/builtin-tool-page-agent';
 import { selfFeedbackIntentManifest } from '@azzar/builtin-tool-self-iteration';
 import { SkillStoreManifest } from '@azzar/builtin-tool-skill-store';
@@ -78,4 +85,15 @@ export const builtinToolIdentifiers: string[] = [
   AzzarAgentManifest.identifier,
   WebOnboardingManifest.identifier,
   VerifyToolManifest.identifier,
+  OutputFormatterManifest.identifier,
+  ContentPptxManifest.identifier,
+  ContentDocxManifest.identifier,
+  ContentXlsxManifest.identifier,
+  ContentPdfManifest.identifier,
+  ContentDiagramManifest.identifier,
+  ContentCardManifest.identifier,
+  ContentChartManifest.identifier,
+  ContentEmailManifest.identifier,
+  ContentImageManifest.identifier,
+  ContentVideoManifest.identifier,
 ];

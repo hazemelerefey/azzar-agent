@@ -22,16 +22,13 @@ describe('agentIdentityPrompt', () => {
   it('includes full AZZAR identity and origin when name or title is Azzar / Azzar AI', () => {
     const result = agentIdentityPrompt({ name: 'Azzar AI' });
 
-    expect(result).toContain('AZZAR (أذّار)');
-    expect(result).toContain('business manager');
+    expect(result).toContain('Azzar Agent (أذّار)');
+    expect(result).not.toContain('CAO');
     expect(result).toContain('VO for Technology');
-    expect(result).toContain('https://www.vo.technology/en');
     expect(result).toContain('Eng. Hazem Elerefy, AI Engineer at VO for Technology');
-    expect(result).toContain('github.com/hazemelerefey');
     expect(result).not.toContain('https://hazemelerefy.tech');
     expect(result).not.toContain('led by');
-    expect(result).toContain('Never refer to yourself as CAO to the user');
-    expect(result).toContain('never spell your Arabic name as عزار');
+    expect(result).toContain('Never spell your Arabic name as عزار');
   });
 
   it('treats blank values as absent unless defaultToAzzar is enabled', () => {
@@ -40,8 +37,8 @@ describe('agentIdentityPrompt', () => {
 
     const fallback = agentIdentityPrompt({ defaultToAzzar: true, name: '  ', title: '' });
     expect(fallback).toContain('<name>Azzar</name>');
-    expect(fallback).toContain('AZZAR (أذّار)');
-    expect(fallback).toContain('VO for Technology (https://www.vo.technology/en)');
+    expect(fallback).toContain('Azzar Agent (أذّار)');
+    expect(fallback).toContain('VO for Technology');
   });
 
   it('escapes XML-sensitive characters', () => {

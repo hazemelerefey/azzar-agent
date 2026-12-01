@@ -25,6 +25,13 @@ import {
 } from '@azzar/builtin-tool-agent-management/client';
 import { AuvIdentifier, AuvInspectors } from '@azzar/builtin-tool-auv/client';
 import {
+  AzzarAgentInspectors,
+  AzzarAgentInterventions,
+  AzzarAgentManifest,
+  AzzarAgentRenders,
+  AzzarAgentStreamings,
+} from '@azzar/builtin-tool-azzar-agent/client';
+import {
   BrowserInspectors,
   BrowserManifest,
   BrowserRenders,
@@ -85,13 +92,6 @@ import {
   KnowledgeBaseRenders,
 } from '@azzar/builtin-tool-knowledge-base/client';
 import {
-  AzzarAgentInspectors,
-  AzzarAgentInterventions,
-  AzzarAgentManifest,
-  AzzarAgentRenders,
-  AzzarAgentStreamings,
-} from '@azzar/builtin-tool-azzar-agent/client';
-import {
   LocalSystemApiName,
   LocalSystemIdentifier,
   LocalSystemInspectors,
@@ -136,11 +136,7 @@ import {
   SkillStoreManifest,
   SkillStoreRenders,
 } from '@azzar/builtin-tool-skill-store/client';
-import {
-  SkillsInspectors,
-  SkillsManifest,
-  SkillsRenders,
-} from '@azzar/builtin-tool-skills/client';
+import { SkillsInspectors, SkillsManifest, SkillsRenders } from '@azzar/builtin-tool-skills/client';
 import {
   TaskInspectors,
   TaskInterventions,
@@ -361,7 +357,10 @@ export const registerBuiltinToolSurfaces = (): void => {
     [MessageManifest.identifier]: MessageInspectors as Record<string, BuiltinInspector>,
     [PageAgentManifest.identifier]: PageAgentInspectors as Record<string, BuiltinInspector>,
     [RemoteDeviceManifest.identifier]: RemoteDeviceInspectors as Record<string, BuiltinInspector>,
-    [AzzarActivatorManifest.identifier]: AzzarActivatorInspectors as Record<string, BuiltinInspector>,
+    [AzzarActivatorManifest.identifier]: AzzarActivatorInspectors as Record<
+      string,
+      BuiltinInspector
+    >,
     [selfFeedbackIntentManifest.identifier]: SelfFeedbackIntentInspectors as Record<
       string,
       BuiltinInspector
@@ -482,6 +481,9 @@ export const registerBuiltinToolSurfaces = (): void => {
       [WebBrowsingManifest.identifier]: WebBrowsingPortalTitle as BuiltinPortalTitle,
     },
   });
+
+  // Content tools (Output Formatter, PPTX, DOCX, XLSX, PDF, Diagram, Card, Chart, Email, Image, Video)
+  // follow the Calculator pattern (manifest + execution runtime, no custom client surface registration required).
 
   builtinToolSurfacesRegistered = true;
 };

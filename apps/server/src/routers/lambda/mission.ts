@@ -33,75 +33,9 @@ import type {
   MissionReceipt,
 } from '@/server/services/missionEngine/types';
 
-const missionProcedure = publicProcedure.use(serverDatabase);
+import { autoProvisionAgentOnInstall, ensureWorkbenchAgent, NODE_META } from './missionAgentHelper';
 
-const NODE_META: Record<
-  string,
-  {
-    agentId: string;
-    kind: 'plan' | 'work' | 'check' | 'approval' | 'report';
-    parentId: string | null;
-    title: { ar: string; en: string };
-  }
-> = {
-  N1: {
-    agentId: 'marketing-research',
-    kind: 'work',
-    parentId: null,
-    title: { ar: 'N1 · بحث السوق والمنافسين (Research)', en: 'N1 · Market & Competitor Research' },
-  },
-  N2: {
-    agentId: 'marketing-brand',
-    kind: 'work',
-    parentId: null,
-    title: { ar: 'N2 · تدقيق الهوية التجارية (Brand Audit)', en: 'N2 · Brand & Voice Audit' },
-  },
-  N3: {
-    agentId: 'marketing-campaigns',
-    kind: 'work',
-    parentId: 'N1',
-    title: {
-      ar: 'N3 · مسودة الحملة الإعلانية بالعامية المصرية',
-      en: 'N3 · Campaign Draft (Egyptian Arabic + EN)',
-    },
-  },
-  N4: {
-    agentId: 'marketing-leads',
-    kind: 'work',
-    parentId: 'N3',
-    title: {
-      ar: 'N4 · قائمة العملاء المحتملين التجريبية (SAMPLE)',
-      en: 'N4 · Sample Leads List (SAMPLE)',
-    },
-  },
-  N5: {
-    agentId: 'marketing-manager',
-    kind: 'check',
-    parentId: 'N4',
-    title: {
-      ar: 'N5 · فحص حواجز الأمان ومراجعة مدير التسويق',
-      en: 'N5 · Deterministic Guardrail & Manager Check',
-    },
-  },
-  N6: {
-    agentId: 'marketing-manager',
-    kind: 'approval',
-    parentId: 'N5',
-    title: {
-      ar: 'N6 · بوابة موافقة الإنسان (Approval Gate)',
-      en: 'N6 · Human Approval Gate (Single-Consume)',
-    },
-  },
-  N7: {
-    agentId: 'marketing-manager',
-    kind: 'report',
-    parentId: 'N6',
-    title: {
-      ar: 'N7 · كتابة الموجز النهائي وإيصال التحقق',
-      en: 'N7 · Final Brief Artifact & Verification Receipt',
-    },
-  },
-};
+const missionProcedure = publicProcedure.use(serverDatabase);
 
 function summarizeNodeOutput(nodeId: string, output: any): { ar: string; en: string } | undefined {
   if (!output) return undefined;
@@ -540,24 +474,32 @@ async function resolveOrgContext(
 }
 
 async function resolveServerAdmin(ctx: any): Promise<boolean> {
+  if (ctx?.isAdmin === false) return false;
   if (ctx?.isAdmin === true) return true;
   const adminIdsEnv = (process.env.AZZAR_ADMIN_USER_IDS || '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+  const adminEmailsEnv = (process.env.AZZAR_ADMIN_EMAILS || 'elerefy@gmail.com')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+
   if (ctx?.userId && adminIdsEnv.includes(ctx.userId)) {
     return true;
   }
   if (ctx?.userId && ctx?.serverDB) {
     try {
       const rows = await ctx.serverDB
-        .select({ role: users.role })
+        .select({ email: users.email, role: users.role })
         .from(users)
         .where(eq(users.id, ctx.userId))
         .limit(1);
-      if (rows[0]?.role === 'admin') return true;
+      const user = rows[0];
+      if (user?.role === 'admin') return true;
+      if (user?.email && adminEmailsEnv.includes(user.email.toLowerCase())) return true;
     } catch {
-      // Fallback if users table query fails
+      // Ignore DB query errors
     }
   }
   return false;
@@ -1036,7 +978,24 @@ export const missionRouter = router({
         status: 'active',
         templateId: input.templateId,
       });
+
+      await autoProvisionAgentOnInstall({
+        serverDB: ctx.serverDB,
+        template,
+        userId: ctx.userId,
+      });
+
       return mapDbInstall(row);
+    }),
+
+  ensureAgent: missionProcedure
+    .input(z.object({ templateId: z.string().min(1) }))
+    .mutation(async ({ input, ctx }) => {
+      return ensureWorkbenchAgent({
+        serverDB: ctx.serverDB,
+        templateId: input.templateId,
+        userId: ctx.userId,
+      });
     }),
 
   list: missionProcedure
