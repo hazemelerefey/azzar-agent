@@ -272,6 +272,8 @@ export default {
   'goHome': 'Go to Home',
   'gohome': 'Go to Home',
   'h1': 'Log in to AZZAR',
+  'nt.h1': 'Notifications and activity',
+  'nt.sub': 'One tray for decisions, deliveries and warnings. Items stay until you act on them.',
   'h1a': 'Name your workspace',
   'h1b': 'Give AZZAR your first task',
   'h1c': 'You are set',
