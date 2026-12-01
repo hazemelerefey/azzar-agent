@@ -37,10 +37,6 @@ const AUTH: [string, string][][] = [
 
 const PAUSED_COST = 120;
 
-/** Approved convD for integer percentages: digits only, the % stays ASCII. */
-const nd = (v: number | string, ar: boolean) =>
-  ar ? String(v).replaceAll(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]) : String(v);
-
 const AzzarSpendLimits = memo(() => {
   const { t, i18n } = useTranslation('design');
   const ar = i18n.language.startsWith('ar');
@@ -115,8 +111,8 @@ const AzzarSpendLimits = memo(() => {
           <div className="sp-stat-c sp-stat-c--pct">
             <span className="sp-k">{t('sp.pct')}</span>
             <span className="sp-v" id="vPct">
-              {nd(pct, ar)}
-              <i>%</i>
+              {dg(pct, ar)}
+              <i>{ar ? '٪' : '%'}</i>
             </span>
           </div>
         </section>
@@ -153,7 +149,7 @@ const AzzarSpendLimits = memo(() => {
             )}
           </div>
           <div className="sp-scale">
-            <span>0</span>
+            <span>{dg(0, ar)}</span>
             <span id="scaleCap">{dg(cap.toFixed(2), ar)}</span>
           </div>
           <div className="sp-seg-list" id="segs">
@@ -162,14 +158,14 @@ const AzzarSpendLimits = memo(() => {
                 <b style={{ background: i % 2 ? 'var(--ds-text-2)' : 'var(--ds-text)' }} />
                 <span>{pick([u.en, u.ar])}</span>
                 <span className="sp-amt">{egp(u.cost, ar)}</span>
-                <span className="sp-pct">{nd(cap > 0 ? Math.round((u.cost / cap) * 100) : 0, ar)}%</span>
+                <span className="sp-pct">{dg(`${cap > 0 ? Math.round((u.cost / cap) * 100) : 0}%`, ar)}</span>
               </div>
             ))}
             <div className="sp-seg is-rem">
               <b />
               <span>{t('sp.remaining')}</span>
               <span className="sp-amt">{egp(Math.max(left, 0), ar)}</span>
-              <span className="sp-pct">{nd(cap > 0 ? Math.round((Math.max(left, 0) / cap) * 100) : 0, ar)}%</span>
+              <span className="sp-pct">{dg(`${cap > 0 ? Math.round((Math.max(left, 0) / cap) * 100) : 0}%`, ar)}</span>
             </div>
           </div>
         </section>
@@ -224,7 +220,9 @@ const AzzarSpendLimits = memo(() => {
             </section>
             <section className="sp-dec" id="dec">
               <div className="sp-dec-h">
-                <StFig id="approval" size={16} />
+                <span id="decFig">
+                  <StFig id="approval" size={16} />
+                </span>
                 <span>{t('sp.pausedT')}</span>
                 {asked ? <span className="sp-dec-badge">{t('sp.asked')}</span> : null}
               </div>
