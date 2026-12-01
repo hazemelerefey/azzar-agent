@@ -80,7 +80,20 @@ const AzzarHome = memo(() => {
     <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
       <div className="center" id="home" style={{ margin: '0 auto', maxWidth: 860, padding: '64px 24px 48px' }}>
         <div className="who">
-          <span className="azzar-badge azzar-badge--lg" />
+          <span className="azzar-badge azzar-badge--lg">
+            <svg aria-label="AZZAR" role="img" viewBox="0 0 256 256">
+              <circle className="azz-av-bg" cx="128" cy="128" r="112" />
+              <path
+                className="azz-av-st"
+                d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="26"
+              />
+              <circle className="azz-av-dot" cx="52" cy="172" r="17" />
+            </svg>
+          </span>
           <span className="azzar-wordmark">AZZAR</span>
         </div>
         <h1 className="ds-display" style={{ marginBottom: 26 }}>
