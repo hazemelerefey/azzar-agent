@@ -756,3 +756,31 @@
 .lc-chips{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .stm-crawl{animation:lcrot 2.4s linear infinite;transform-origin:center}
 @keyframes lcrot{to{transform:rotate(360deg)}}
+
+/* auth and wizard pages (onboarding, first-run, auth set) */
+.au-page{min-height:100vh;display:grid;place-items:center;align-content:center;gap:26px;padding:56px 20px 64px;background:var(--ds-bg);position:relative}
+.au-card{width:min(460px,100%);background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-r-xl);padding:30px 30px 26px}
+.au-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.au-brand .azzar-badge--lg{width:30px;height:30px}
+.au-brand .azzar-badge--lg svg{width:100%;height:100%;display:block}
+.au-link{color:var(--ds-text);font:500 12.5px var(--ds-font);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ds-line-strong);cursor:pointer;background:none;border:0;padding:0;display:inline-block}
+.au-link:hover{color:var(--ds-text)}
+.au-btn{width:100%}
+.wz-steps{display:flex;gap:8px;margin-bottom:24px}
+.wz-step{flex:1;display:grid;gap:7px}
+.wz-step i{display:block;height:3px;border-radius:2px;background:var(--ds-line-strong)}
+.wz-step span{font:500 11px var(--ds-font);color:var(--ds-muted)}
+.wz-step.done i{background:var(--ds-text)}
+.wz-step.on i{background:var(--ds-text)}
+.wz-step.on span{color:var(--ds-text)}
+.wz-h1{font:650 22px/1.25 var(--ds-font);color:var(--ds-text);margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wz-sub{font:400 13.5px/1.6 var(--ds-font);color:var(--ds-muted);margin:0 0 20px}
+.wz-field{margin-bottom:18px}
+.wz-field .ds-input,.wz-field .ds-textarea{max-width:none;width:100%}
+.wz-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wz-foot{display:flex;gap:10px;margin-top:6px}
+.wz-foot .ds-btn{flex:1}
+.wz-back{flex:none!important;width:96px}
+.wz-skip{display:block;margin:14px auto 0;text-align:center}
+.wz-done{display:grid;justify-items:center;gap:10px;text-align:center;padding:8px 0 4px}
+@media (max-width:560px){.au-card{padding:24px 20px 20px}}
