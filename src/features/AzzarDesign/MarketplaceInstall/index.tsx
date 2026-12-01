@@ -1,6 +1,7 @@
 'use client';
 
 import '../azzar-ds.css';
+import './ds-marketplace-install.css';
 
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
