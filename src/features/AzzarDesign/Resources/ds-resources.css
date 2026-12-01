@@ -1,0 +1,37 @@
+/* scoped from approved azzar page css */
+.azzar-ds [dir=rtl] .stm{transform:scaleX(-1)}
+@keyframes sl-crawl-a{to{stroke-dashoffset:-7.18}}
+.azzar-ds .pg-num{font:600 13.5px var(--ds-font);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ds-text)}
+.azzar-ds .pg-value{font:650 26px/1.15 var(--ds-font);letter-spacing:-.02em;color:var(--ds-text)}
+.azzar-ds .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.azzar-ds .bento2{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.azzar-ds .sq-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.azzar-ds .sq-card{background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);padding:16px;display:grid;gap:10px;justify-items:start;align-content:start;min-height:120px;min-width:0}
+.azzar-ds .bar{height:6px;border-radius:3px;background:var(--ds-field);overflow:hidden;flex:1;min-width:60px}
+.azzar-ds .bar span{display:block;height:100%;border-radius:3px}
+.azzar-ds .gridfix>*{min-width:0;max-width:100%}
+.azzar-ds [dir=rtl] .bk-ic{transform:scaleX(-1)}
+@media(max-width:900px){.azzar-ds .bento,.azzar-ds .bento2{grid-template-columns:1fr}.azzar-ds .span2{grid-column:auto!important}.azzar-ds .spanr2{grid-row:auto!important}}
+.azzar-ds .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:14px}
+.azzar-ds .fl-card{position:relative;display:grid;grid-template-rows:auto 1fr;min-width:0;overflow:hidden;background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);cursor:pointer;transition:border-color .12s,background .12s}
+.azzar-ds .fl-card:hover{border-color:var(--ds-line-strong);background:var(--ds-field)}
+.azzar-ds .fl-card:focus-visible{outline:2px solid var(--ds-text);outline-offset:2px}
+.azzar-ds .fl-card::after{content:"";position:absolute;top:0;inset-inline-end:0;width:22px;height:22px;background:var(--ds-bg);clip-path:polygon(100% 0,0 0,100% 100%);box-shadow:0 0 0 1px var(--ds-line);pointer-events:none}
+.azzar-ds [dir=rtl] .fl-card::after{transform:scaleX(-1)}
+.azzar-ds .fl-art{display:grid;place-items:center;padding:15px 0 9px;background:transparent;border-bottom:1px solid var(--ds-line);--paper:color-mix(in srgb,var(--ds-text) 9%,var(--ds-surface));--paper-2:color-mix(in srgb,var(--ds-text) 5%,var(--ds-surface));--edge:color-mix(in srgb,var(--ds-text) 40%,transparent);--ink:color-mix(in srgb,var(--ds-text) 64%,transparent)}
+.azzar-ds .fl-art svg{width:104px;height:104px;display:block}
+.azzar-ds .fl-body{padding:2px 14px 13px;display:grid;gap:8px;align-content:start;min-width:0}
+.azzar-ds .fl-name{font:650 14px/1.35 var(--ds-font);letter-spacing:-.01em;color:var(--ds-text);margin:0;overflow-wrap:anywhere}
+.azzar-ds .fl-desc{font:500 12.5px/1.55 var(--ds-font);color:var(--ds-text-2);margin:0}
+.azzar-ds .fl-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:0;padding:10px 0 0;border-top:1px solid var(--ds-line)}
+.azzar-ds .fl-specs div{min-width:0}
+.azzar-ds .fl-specs dt{font:600 10.5px var(--ds-font);letter-spacing:.03em;text-transform:uppercase;color:var(--ds-text-2)}
+.azzar-ds .fl-specs dd{margin:2px 0 0;font:600 12.5px var(--ds-font);color:var(--ds-text);overflow-wrap:anywhere}
+.azzar-ds .fl-foot{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--ds-line);flex-wrap:wrap}
+.azzar-ds .fl-dept{font:600 11.5px var(--ds-font);color:var(--ds-text);border:1px solid var(--ds-line-strong);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.azzar-ds </style><style>
+[dir=rtl] .ds-grp svg{transform:scaleX(-1)}
+.azzar-ds [dir=rtl] .ds-topbar [data-i18n-aria="nav.lang"]{font-family:'Cairo',var(--ds-font)}
+.azzar-ds :root{--ds-edge:conic-gradient(from 0deg,var(--ds-edge-1) 0deg,var(--ds-edge-2) 90deg,var(--ds-edge-3) 180deg,var(--ds-edge-4) 270deg,var(--ds-edge-1) 360deg);--ds-text-2:color-mix(in srgb,var(--ds-text) 72%,transparent)}
+.azzar-ds .ds-btn::before,.azzar-ds .ds-composer::before,.azzar-ds .ds-card::before,.azzar-ds .ds-edge::before,.azzar-ds .ds-panel::before,.azzar-ds .ds-tool-card--approval::before,.azzar-ds .ds-btn--stop::before,.azzar-ds .ds-edge--glow::after,.azzar-ds .ds-tabs [role=tab][aria-selected=true]::after,.azzar-ds .ds-btn:hover::before,.azzar-ds .ds-edge:hover::before,.azzar-ds .ds-panel:hover::before,.azzar-ds .ds-card:hover::before,.azzar-ds .ds-card[aria-checked=true]::before{animation:none !important}
+.azzar-ds #rsf .chip{padding:6px 13px}
