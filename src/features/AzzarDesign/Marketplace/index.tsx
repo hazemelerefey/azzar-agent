@@ -2,7 +2,7 @@
 
 import '../azzar-ds.css';
 
-import { memo, useMemo, useState } from 'react';
+import { Fragment, memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const CheckIcon = () => (
@@ -195,7 +195,7 @@ const cardsJsx = [
             <span className="pg-panel-t">{t('mk.cat')}</span>
             <span className="pg-cap">{t('mk.count')}</span>
           </div>
-          <section className="mk-grid">{visibleIdx.map(({ i }) => cardsJsx[i])}</section>
+          <section className="mk-grid">{visibleIdx.map(({ c, i }) => <Fragment key={c.nameKey}>{cardsJsx[i]}</Fragment>)}</section>
         </div>
       </div>
       <div className={`ds-toast${toast ? ' show' : ''}`} role="status">
