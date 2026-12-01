@@ -13,6 +13,7 @@ import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
 import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
 import { isDesktop } from '@/const/version';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
+import AzzarShell from '@/features/AzzarDesign/Shell';
 import DesktopLayoutContainer from '@/features/DesktopLayoutContainer';
 import AuthRequiredModal from '@/features/Electron/AuthRequiredModal';
 import HotkeyHelperPanel from '@/features/HotkeyHelperPanel';
@@ -56,15 +57,21 @@ const Layout: FC = () => {
             height={showCloudPromotion ? `calc(100% - ${BANNER_HEIGHT}px)` : '100%'}
             width={'100%'}
           >
-            <NavPanelShell />
-            <DesktopLayoutContainer>
-              <DesktopHomeLayout>
-                <DesktopHome />
-              </DesktopHomeLayout>
-              <Suspense fallback={<RouteSegmentSkeleton />}>
-                <Outlet />
-              </Suspense>
-            </DesktopLayoutContainer>
+            {/* Legacy nav stays mounted but hidden so its state, hotkeys and
+                side effects keep working; the approved shell is the visible nav. */}
+            <div style={{ display: 'none' }}>
+              <NavPanelShell />
+            </div>
+            <AzzarShell>
+              <DesktopLayoutContainer>
+                <DesktopHomeLayout>
+                  <DesktopHome />
+                </DesktopHomeLayout>
+                <Suspense fallback={<RouteSegmentSkeleton />}>
+                  <Outlet />
+                </Suspense>
+              </DesktopLayoutContainer>
+            </AzzarShell>
           </Flexbox>
         </DndContextWrapper>
         <Suspense fallback={null}>
