@@ -1,11 +1,12 @@
 'use client';
 
+import '../azzar-ds.css';
+
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { dg } from '../format';
 import { StChip, StFig } from '../St';
-import '../azzar-ds.css';
 
 /** Fixture content from the approved task detail page. TODO(wire). */
 const STEPS: [string, string][] = [
@@ -155,13 +156,13 @@ const AzzarTaskDetail = memo(() => {
                       <textarea
                         className="ds-textarea td-ta"
                         dir={i === 2 ? 'ltr' : 'rtl'}
+                        rows={5}
+                        value={d}
                         onChange={(e) => {
                           const v = e.target.value;
                           setDrafts((prev) => prev.map((x, j) => (j === i ? v : x)));
                           setEdited((prev) => prev.map((x, j) => (j === i ? true : x)));
                         }}
-                        rows={5}
-                        value={d}
                       />
                     </article>
                   ))}
@@ -218,31 +219,31 @@ const AzzarTaskDetail = memo(() => {
                       <p className="td-dec-p">{t('tp.pauseB')}</p>
                       <textarea
                         className="ds-textarea"
-                        onChange={(e) => setAnswer(e.target.value)}
                         placeholder={t('tp.answerPh')}
                         rows={2}
                         style={{ width: '100%' }}
                         value={answer}
+                        onChange={(e) => setAnswer(e.target.value)}
                       />
                       <div className="td-btns">
                         <button
                           className="ds-btn"
+                          style={{ height: 38, padding: '0 18px' }}
+                          type="button"
                           onClick={() => {
                             if (!answer.trim()) return;
                             setPaused(false);
                             setState('progress');
                             fireToast(t('tp.resumedMsg'));
                           }}
-                          style={{ height: 38, padding: '0 18px' }}
-                          type="button"
                         >
                           {t('tp.sendResume')}
                         </button>
                         <button
                           className="ds-btn--ghost"
-                          onClick={() => setPaused(false)}
                           style={{ height: 38, padding: '0 18px' }}
                           type="button"
+                          onClick={() => setPaused(false)}
                         >
                           {t('tp.keepPaused')}
                         </button>
@@ -276,20 +277,20 @@ const AzzarTaskDetail = memo(() => {
                       <div className="td-btns">
                         <button
                           className="ds-btn"
+                          style={{ height: 40, padding: '0 20px' }}
+                          type="button"
                           onClick={() => {
                             setState('progress');
                             fireToast(t('mh.approvedMsg'));
                           }}
-                          style={{ height: 40, padding: '0 20px' }}
-                          type="button"
                         >
                           {t('tp.approve')}
                         </button>
                         <button
                           className="ds-btn--ghost"
-                          onClick={() => setRejecting((v) => !v)}
                           style={{ height: 40, padding: '0 20px' }}
                           type="button"
+                          onClick={() => setRejecting((v) => !v)}
                         >
                           {t('tp.reject')}
                         </button>
@@ -298,16 +299,18 @@ const AzzarTaskDetail = memo(() => {
                         <div style={{ display: 'grid', gap: 10 }}>
                           <textarea
                             className="ds-textarea"
-                            onChange={(e) => setReason(e.target.value)}
                             placeholder={t('tp.reasonPh')}
                             rows={2}
                             style={{ width: '100%' }}
                             value={reason}
+                            onChange={(e) => setReason(e.target.value)}
                           />
                           {reasonErr ? <div className="td-err">{t('tp.reasonErr')}</div> : null}
                           <div className="td-btns">
                             <button
                               className="ds-btn"
+                              style={{ background: 'var(--ds-danger)', height: 36, padding: '0 16px' }}
+                              type="button"
                               onClick={() => {
                                 if (!reason.trim()) {
                                   setReasonErr(true);
@@ -317,16 +320,14 @@ const AzzarTaskDetail = memo(() => {
                                 setRejecting(false);
                                 fireToast(t('mh.rejectedMsg'));
                               }}
-                              style={{ background: 'var(--ds-danger)', height: 36, padding: '0 16px' }}
-                              type="button"
                             >
                               {t('tp.confirmReject')}
                             </button>
                             <button
                               className="ds-btn--ghost"
-                              onClick={() => setRejecting(false)}
                               style={{ height: 36, padding: '0 16px' }}
                               type="button"
+                              onClick={() => setRejecting(false)}
                             >
                               {t('tp.cancel')}
                             </button>
@@ -375,9 +376,9 @@ const AzzarTaskDetail = memo(() => {
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <button
               className="ds-btn--ghost"
-              onClick={() => setPaused((v) => !v)}
               style={{ fontSize: 12.5, height: 34 }}
               type="button"
+              onClick={() => setPaused((v) => !v)}
             >
               {t('tp.pauseToggle')}
             </button>
