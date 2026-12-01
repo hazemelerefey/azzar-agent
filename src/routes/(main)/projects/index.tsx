@@ -1,1 +1,3 @@
-export { default } from '@/features/Projects/List';
+import AzzarProjects from '@/features/AzzarDesign/Projects';
+
+export default AzzarProjects;
