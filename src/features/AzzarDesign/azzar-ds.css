@@ -967,3 +967,15 @@
 .st-fv b{font:650 13.5px var(--ds-font);color:var(--ds-text)}
 .st-fv i{font:400 10.5px var(--ds-font);color:var(--ds-muted);font-style:normal}
 .st-note{font:400 12px/1.6 var(--ds-font);color:var(--ds-muted);margin:10px 0 0}
+
+/* first run setup checklist on home (page 23) */
+.fr-setup{border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);background:var(--ds-surface);padding:18px 22px 12px}
+.fr-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fr-prog{font:600 11.5px var(--ds-font);color:var(--ds-muted);flex:none}
+.fr-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ds-line)}
+.fr-row .i{width:18px;height:18px;flex:none;color:var(--ds-muted)}
+.fr-row.done .i{color:var(--ds-success)}
+.fr-tx{flex:1;display:grid;gap:2px;min-width:0}
+.fr-tx b{font:600 13px var(--ds-font);color:var(--ds-text)}
+.fr-tx span{font:400 12px/1.5 var(--ds-font);color:var(--ds-muted)}
+.fr-act{flex:none;height:36px;padding:0 14px;font-size:12.5px}
