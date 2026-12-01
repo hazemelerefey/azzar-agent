@@ -1,0 +1,27 @@
+:root{
+  --ds-bg:#000; --ds-surface:#0b0c0f; --ds-surface-2:#050607; --ds-field:#08090b; --ds-glass:rgba(7,8,10,.82);
+  --ds-line:rgba(255,255,255,.09); --ds-line-strong:rgba(255,255,255,.24);
+  --ds-text:#f3f1ea; --ds-muted:#a9afb9;
+  --ds-accent:#efece4; --ds-accent-rgb:239,236,228; --ds-on-accent:#0a0a0a;
+  --ds-edge-1:#bfe0ff; --ds-edge-2:#e9cfff; --ds-edge-3:#ffe6c2; --ds-edge-4:#fff;
+  --ds-success:#6ee7a8; --ds-warning:#f2c14e; --ds-danger:#ff6b6b;
+  --ds-font:'Inter','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif; --ds-mono:'JetBrains Mono',ui-monospace,monospace;
+  --ds-r-sm:8px; --ds-r-md:12px; --ds-r-lg:16px; --ds-r-xl:24px;
+  --ds-s-1:4px; --ds-s-2:8px; --ds-s-3:12px; --ds-s-4:16px; --ds-s-5:20px; --ds-s-6:24px; --ds-s-7:32px; --ds-s-8:48px;
+  --ds-edge:conic-gradient(from var(--ds-a),var(--ds-edge-base) 0deg,var(--ds-edge-base) 190deg,var(--ds-edge-1) 240deg,var(--ds-edge-2) 280deg,var(--ds-edge-3) 315deg,var(--ds-edge-4) 338deg,var(--ds-edge-base) 360deg);
+  --ds-shadow-color:#000;
+  --ds-surface-3:#0a0b0e; --ds-surface-deep:#030405;
+  --ds-fs-2xs:10px; --ds-fs-xs:12px; --ds-fs-sm:13px; --ds-fs-md:14px; --ds-fs-base:15px; --ds-fs-lg:16px; --ds-fs-xl:18px; --ds-fs-2xl:22px; --ds-fs-3xl:28px; --ds-fs-4xl:38px;
+  --ds-shadow-menu:0 20px 50px -12px var(--ds-shadow-color); --ds-shadow-pop:0 24px 60px -16px var(--ds-shadow-color); --ds-shadow-modal:0 40px 100px -20px var(--ds-shadow-color); --ds-shadow-window:0 60px 140px -30px var(--ds-shadow-color); --ds-shadow-glow:0 14px 44px -12px rgba(var(--ds-accent-rgb),.4);
+  --ds-z-sticky:10; --ds-z-menu:30; --ds-z-modal:50; --ds-z-toast:60; --ds-z-tooltip:70;
+  --ds-t-press:.15s; --ds-t-hover:.2s; --ds-t-slow:.3s; --ds-ease:cubic-bezier(.2,.7,.2,1);
+  --ds-bp-md:1080px; --ds-bp-sm:820px;
+  --ds-viz-1:var(--ds-edge-1); --ds-viz-2:var(--ds-edge-2); --ds-viz-3:var(--ds-edge-3); --ds-viz-4:var(--ds-success); --ds-viz-5:var(--ds-warning); --ds-viz-6:var(--ds-muted);
+  --ds-info:#8ab4ff;
+  --ds-ink-rgb:255,255,255; --ds-shade-rgb:0,0,0;
+  --ds-line-control:rgba(255,255,255,.4); --ds-edge-base:rgba(255,255,255,.07);
+  --ds-scrim:rgba(0,0,0,.6); --ds-scrim-strong:rgba(0,0,0,.7); --ds-menu-bg:rgba(10,11,14,.96);
+  --ds-sheen:rgba(255,255,255,.12); --ds-stripe:rgba(255,255,255,.055); --ds-ill-cut:var(--ds-field);
+  --ds-grain-blend:screen; --ds-grain-opacity:.08; --ds-aurora-1:30%; --ds-aurora-2:24%; --ds-aurora-3:19%;
+  --ds-code-bg:#06070a; --ds-code-head:#0d0f13; --ds-code-fg:#e8e6df; --ds-code-comment:#8f98a8; --ds-code-kw:#d2b4ff; --ds-code-str:#9ee3b4; --ds-code-num:#ffc99a; --ds-code-fn:#9fc8ff; --ds-code-tag:#ff9fb0;
+  color-scheme:dark}
