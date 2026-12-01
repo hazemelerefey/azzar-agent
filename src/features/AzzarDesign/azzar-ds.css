@@ -754,3 +754,5 @@
 .lc-full-a{display:flex;gap:14px;align-items:center;margin-top:6px}
 .lc-link{all:unset;font:500 12.5px var(--ds-font);color:var(--ds-text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ds-line-strong);cursor:pointer}
 .lc-chips{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.stm-crawl{animation:lcrot 2.4s linear infinite;transform-origin:center}
+@keyframes lcrot{to{transform:rotate(360deg)}}
