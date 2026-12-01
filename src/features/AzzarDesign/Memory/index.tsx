@@ -1,6 +1,7 @@
 'use client';
 
 import '../azzar-ds.css';
+import './ds-memory.css';
 
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,48 +17,6 @@ const ITEMS: { kind: Kind; n: number }[] = [
   { kind: 'dec', n: 5 },
 ];
 
-const svgProps = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  strokeWidth: 2,
-  viewBox: '0 0 24 24',
-};
-
-const IconSearch = () => (
-  <svg aria-hidden {...svgProps} style={{ color: 'var(--ds-text-2)', flex: 'none', height: 14, width: 14 }}>
-    <circle cx="11" cy="11" r="7" />
-    <path d="M20 20l-3.5-3.5" />
-  </svg>
-);
-const IconLink = () => (
-  <svg aria-hidden {...svgProps} style={{ color: 'var(--ds-text-2)', flex: 'none', height: 13, width: 13 }}>
-    <path d="M10 14a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1L11 5.9" />
-    <path d="M14 10a5 5 0 0 0-7.1 0l-2.1 2.1a5 5 0 0 0 7.1 7.1L13 18.1" />
-  </svg>
-);
-const IconChevron = () => (
-  <svg aria-hidden {...svgProps} style={{ height: 13, width: 13 }}>
-    <path d="M9 6l6 6-6 6" />
-  </svg>
-);
-const IconMessage = () => (
-  <svg aria-hidden {...svgProps} style={{ color: 'var(--ds-text-2)', flex: 'none', height: 14, width: 14 }}>
-    <path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z" />
-  </svg>
-);
-const IconCheck = () => (
-  <svg aria-hidden {...svgProps} style={{ color: 'var(--ds-text-2)', flex: 'none', height: 14, width: 14 }}>
-    <path d="M4.5 12.5l5 5 10-11" />
-  </svg>
-);
-const IconFile = () => (
-  <svg aria-hidden {...svgProps} style={{ color: 'var(--ds-text-2)', flex: 'none', height: 14, width: 14 }}>
-    <path d="M6 2h8l4 4v16H6z" />
-    <path d="M14 2v4h4" />
-  </svg>
-);
 
 const AzzarMemory = memo(() => {
   const { t } = useTranslation('design');
@@ -67,7 +26,7 @@ const AzzarMemory = memo(() => {
 
   const fire = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 2200);
+    setTimeout(() => setToast(''), 1800);
   };
 
   const visible = useMemo(() => {
@@ -88,14 +47,14 @@ const AzzarMemory = memo(() => {
   ];
 
   return (
-    <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
-      <div
-        className="ds-center ds-center--wide"
-        style={{ display: 'grid', gap: 18, margin: '0 auto', maxWidth: 1240, padding: '32px 24px 48px' }}
-      >
+    <>
+      <div className="ds-center ds-center--wide">
+        <div style={{ display: 'grid', gap: 18 }}>
         <div className="ds-page-head">
           <div className="grow">
-            <h1 className="ds-h1">{t('mm.title')} </h1>
+            <h1 className="ds-h1">
+              <span>{t('mm.title')}</span>{' '}
+            </h1>
             <p className="pg-meta" style={{ margin: '6px 0 0' }}>
               {t('mm.sub')}
             </p>
@@ -113,32 +72,32 @@ const AzzarMemory = memo(() => {
               <span className="pg-meta">{t('mm.src6')}</span>
             </div>
           </div>
-          <button className="mm-hero-act" onClick={() => fire(t('mm.ctoast'))} type="button">
+          <button className="mm-hero-act" type="button" onClick={() => fire(t('mm.ctoast'))}>
             <span>{t('mm.correct')}</span>
-            <IconChevron />
+            <svg className="i" style={{ height: 13, width: 13 }}><use href="#i-chevron-right" /></svg>
           </button>
         </section>
         <div className="mm-grid">
           <div className="stack" style={{ gap: 12, minWidth: 0 }}>
             <div className="mm-toolbar">
-              <div className="rowline" style={{ gap: 8 }}>
+              <div className="rowline" id="mmf" style={{ gap: 8 }}>
                 {chips.map((c) => (
                   <button
                     className={`chip${filter === c.key ? ' on' : ''}`}
                     key={c.key}
-                    onClick={() => setFilter(c.key)}
                     type="button"
+                    onClick={() => setFilter(c.key)}
                   >
                     <span>{c.label}</span>
                   </button>
                 ))}
               </div>
               <div className="mm-search">
-                <IconSearch />
-                <input onChange={(e) => setQ(e.target.value)} placeholder={t('mm.search')} value={q} />
+                <svg className="i" style={{ color: 'var(--ds-text-2)', flex: 'none', height: 14, width: 14 }}><use href="#i-search" /></svg>
+                <input id="mq" placeholder={t('mm.search')} value={q} onChange={(e) => setQ(e.target.value)} />
               </div>
             </div>
-            <div className="mm-list">
+            <div className="mm-list" id="mmg">
               {visible.map((it) => (
                 <article className="mm-card" data-k={it.kind} key={it.n}>
                   <div className="rowline" style={{ flexWrap: 'nowrap', justifyContent: 'space-between' }}>
@@ -152,13 +111,13 @@ const AzzarMemory = memo(() => {
                   <div className="mm-state">{t(`mm.i${it.n}`)}</div>
                   <p className="mm-why">{t(`mm.w${it.n}`)}</p>
                   <div className="mm-foot">
-                    <IconLink />
+                    <svg className="i" style={{ color: 'var(--ds-text-2)', flex: 'none', height: 13, width: 13 }}><use href="#i-link" /></svg>
                     <span className="pg-cap">{t(`mm.src${it.n}`)}</span>
                     <button
                       className="ds-btn--ghost"
-                      onClick={() => fire(t('mm.toast'))}
                       style={{ fontSize: 12, height: 28, marginInlineStart: 'auto', padding: '0 11px' }}
                       type="button"
+                      onClick={() => fire(t('mm.toast'))}
                     >
                       <span>{t('mm.forget')}</span>
                     </button>
@@ -166,7 +125,7 @@ const AzzarMemory = memo(() => {
                 </article>
               ))}
             </div>
-            {visible.length === 0 ? <p className="pg-meta">{t('mm.none')}</p> : null}
+            {visible.length === 0 ? <p className="pg-meta" id="mmnone">{t('mm.none')}</p> : null}
           </div>
           <div className="stack">
             <section className="ds-panel">
@@ -191,9 +150,11 @@ const AzzarMemory = memo(() => {
                 <span className="pg-panel-t">{t('mm.keepT')}</span>
               </div>
               <div className="gridfix" style={{ gap: 9 }}>
-                {[IconMessage, IconCheck, IconFile].map((Ic, i) => (
-                  <div className="rowline" key={i} style={{ flexWrap: 'nowrap', gap: 9 }}>
-                    <Ic />
+                {['i-message', 'i-check', 'i-file'].map((ic, i) => (
+                  <div className="rowline" key={ic} style={{ flexWrap: 'nowrap', gap: 9 }}>
+                    <svg className="i" style={{ color: 'var(--ds-text-2)', flex: 'none', height: 14, width: 14 }}>
+                      <use href={`#${ic}`} />
+                    </svg>
                     <span className="pg-meta">{t(`mm.keep${i + 1}`)}</span>
                   </div>
                 ))}
@@ -209,11 +170,36 @@ const AzzarMemory = memo(() => {
             </section>
           </div>
         </div>
+        </div>
       </div>
-      <div className={`ds-toast${toast ? ' show' : ''}`} role="status">
+      <div className={`ds-toast${toast ? ' show' : ''}`} id="toast" role="status">
         {toast}
       </div>
-    </div>
+      <svg aria-hidden="true" style={{ display: 'none' }}>
+        <defs>
+          <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </symbol>
+          <symbol id="i-link" viewBox="0 0 24 24">
+            <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" />
+          </symbol>
+          <symbol id="i-chevron-right" viewBox="0 0 24 24">
+            <path d="M9 6l6 6-6 6" />
+          </symbol>
+          <symbol id="i-message" viewBox="0 0 24 24">
+            <path d="M4 5h16v11H9l-5 4z" />
+          </symbol>
+          <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M5 12l5 5 9-10" />
+          </symbol>
+          <symbol id="i-file" viewBox="0 0 24 24">
+            <path d="M7 3h7l5 5v13H7z" />
+            <path d="M14 3v5h5M10 13h6M10 17h6" />
+          </symbol>
+        </defs>
+      </svg>
+    </>
   );
 });
 

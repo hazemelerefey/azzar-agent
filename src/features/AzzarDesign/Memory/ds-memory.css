@@ -1,0 +1,20 @@
+/* Approved memory page styles (azzar-05-memory.html), scoped to the DS subtree. */
+.azzar-ds .mm-hero{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);padding:18px 20px}
+.azzar-ds .mm-hero-state{font:650 20px/1.35 var(--ds-font);letter-spacing:-.015em;color:var(--ds-text);margin:6px 0 0}
+.azzar-ds .mm-hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0}
+.azzar-ds .mm-hero-act{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px 0;cursor:pointer;font:600 13px var(--ds-font);color:var(--ds-text-2)}
+.azzar-ds .mm-hero-act:hover{color:var(--ds-text)}
+[dir=rtl] .azzar-ds .mm-hero-act svg{transform:scaleX(-1)}
+.azzar-ds .mm-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.azzar-ds .mm-list{display:grid;gap:12px;min-width:0}
+.azzar-ds .mm-card{background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);padding:15px 16px;display:grid;gap:9px;min-width:0}
+.azzar-ds .mm-card:hover{border-color:var(--ds-line-strong)}
+.azzar-ds .mm-kind{color:var(--ds-text-2);border-color:var(--ds-line-strong);padding:3px 9px;background:transparent}
+.azzar-ds .mm-state{font:650 14.5px/1.5 var(--ds-font);color:var(--ds-text);letter-spacing:-.005em}
+.azzar-ds .mm-why{font:500 13px/1.6 var(--ds-font);color:var(--ds-text-2);margin:0}
+.azzar-ds .mm-foot{display:flex;align-items:center;gap:8px;min-width:0;padding-top:10px;border-top:1px solid var(--ds-line);flex-wrap:wrap}
+.azzar-ds .mm-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.azzar-ds .mm-search{display:flex;align-items:center;gap:9px;padding:0 12px;height:36px;border:1px solid var(--ds-line-strong);border-radius:999px;background:var(--ds-field);min-width:200px;flex:1;max-width:300px}
+.azzar-ds .mm-search input{background:none;border:0;outline:0;color:inherit;font:500 13px var(--ds-font);width:100%}
+.azzar-ds .uline{display:flex;align-items:baseline;gap:10px;min-width:0}
+@media(max-width:900px){.azzar-ds .mm-grid{grid-template-columns:1fr}}

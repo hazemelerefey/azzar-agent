@@ -66,6 +66,7 @@ change brand.json. */
 .azzar-ds .ds-textarea{min-height:84px;resize:vertical}
 .azzar-ds .ds-input:hover,.azzar-ds .ds-textarea:hover,.azzar-ds .ds-select:hover{border-color:rgba(var(--ds-ink-rgb),.7)}
 .azzar-ds .ds-input:focus,.azzar-ds .ds-textarea:focus,.azzar-ds .ds-select:focus{border-color:rgba(var(--ds-accent-rgb),.6);box-shadow:0 0 0 4px rgba(var(--ds-accent-rgb),.08)}
+.azzar-ds ::placeholder{color:var(--ds-muted);opacity:1}
 .azzar-ds .ds-app ::placeholder,.azzar-ds .ds-input::placeholder,.azzar-ds .ds-textarea::placeholder{color:var(--ds-muted);opacity:1}
 .azzar-ds .ds-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;background:var(--ds-field);border:1px solid var(--ds-line);border-radius:var(--ds-r-md)}
 .azzar-ds .ds-seg button{all:unset;cursor:pointer;text-align:center;padding:9px 6px;border-radius:9px;font:500 var(--ds-fs-md) var(--ds-font);color:var(--ds-muted);transition:color var(--ds-t-hover)}
@@ -1251,3 +1252,17 @@ html,body{height:100%;margin:0}
 .wf-hint{margin:0;font:600 12.5px/1.4 var(--ds-font);color:var(--ds-muted)}
 .wf-world.focus .pp:not(.hl){opacity:.5}
 .wf-world.peek .pp:not(.hl){opacity:.75}
+
+/* Approved shared page primitives (base stylesheet), scoped. */
+.azzar-ds .pg-cap{font:600 12.5px var(--ds-font);letter-spacing:.02em;color:var(--ds-text-2)}
+.azzar-ds .pg-meta{font:500 13px/1.6 var(--ds-font);color:var(--ds-text-2)}
+.azzar-ds .pg-strong{font:600 14px var(--ds-font);color:var(--ds-text)}
+.azzar-ds .pg-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.azzar-ds .pg-panel-t{font:650 15.5px var(--ds-font);letter-spacing:-.01em;color:var(--ds-text)}
+.azzar-ds .stack{display:grid;gap:16px}
+.azzar-ds .gridfix{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.azzar-ds .rowline{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.azzar-ds .f-chip{font:600 11px var(--ds-font);letter-spacing:.04em;text-transform:uppercase;color:var(--ds-text-2);border:1px solid var(--ds-line-strong);border-radius:6px;padding:2px 7px;flex:none}
+.azzar-ds .chip{font:600 12.5px var(--ds-font);color:var(--ds-text-2);background:transparent;border:1px solid var(--ds-line-strong);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap;line-height:1.2}
+.azzar-ds .chip:hover{color:var(--ds-text);border-color:var(--ds-text-2)}
+.azzar-ds .chip.on{color:var(--ds-text);background:var(--ds-field);border-color:var(--ds-text-2)}

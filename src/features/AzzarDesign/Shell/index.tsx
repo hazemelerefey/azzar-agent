@@ -271,11 +271,11 @@ const AzzarShell = memo<{ children: ReactNode }>(({ children }) => {
             ) : null}
           </div>
           <nav aria-label="Utility" className="ds-nav ds-side__foot">
-            <Link to="/memory">
+            <Link to="/memory" {...(navCurrent('/memory') ? { 'aria-current': 'page' } : {})}>
               <Icon n="brain" />
               <span className="lbl">{pick(L.memory)}</span>
             </Link>
-            <Link to="/help">
+            <Link to="/help" {...(navCurrent('/help') ? { 'aria-current': 'page' } : {})}>
               <Icon n="help" />
               <span className="lbl">{pick(L.help)}</span>
             </Link>
