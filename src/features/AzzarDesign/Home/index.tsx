@@ -6,7 +6,8 @@ import { memo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import EmptySuggestions from '@/features/Home/EmptySuggestions';
-import InputArea from '@/features/Home/InputArea';
+
+import DsComposer from './DsComposer';
 import { NewModelShortcuts } from '@/features/Home/NewModelShortcuts';
 import { type HomeMode } from '@/features/Home/types';
 import { useUserStore } from '@/store/user';
@@ -55,7 +56,7 @@ const AzzarHome = memo(() => {
           {t('home.hero', { name })}
         </h1>
         <div className="ds-composer" ref={composerRef} style={{ padding: 8 }}>
-          <InputArea
+          <DsComposer
             inputValue={inputValue}
             mode={mode}
             onInputValueChange={setInputValue}
