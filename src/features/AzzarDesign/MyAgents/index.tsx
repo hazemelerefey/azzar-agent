@@ -1,40 +1,47 @@
 'use client';
 
 import '../azzar-ds.css';
+import './ds-myagents.css';
 
-import { memo, type ReactNode, useState } from 'react';
+import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { dg, egp } from '../format';
+import { dg } from '../format';
 import { StChip } from '../St';
 
+/** Approved page's nd(): Arabic-Indic digits only, decimal point untouched. */
+const nd = (v: string | number, ar: boolean): string => {
+  const s = String(v);
+  return ar ? s.replaceAll(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : s;
+};
+
 const SEALS: Record<string, ReactNode> = {
-  "m_growth-marketing": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_campaigns": <><path d="M9.5 22c0-7 5-11 11.5-12"/><path d="M24.8 12.2l1.6 1.6M26.2 9.5h2.2M24.8 6.8l1.6-1.6"/><circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_lead-generation": <><path d="M9.5 22c0-7 5-11 11.5-12"/><circle cx="12" cy="20" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/><circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_research": <><circle cx="14.5" cy="14" r="4.5" /> <path d="M18 17.5l3.5 3.5" /> <circle cx="23.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_brand": <><path d="M10 21c1.5-5 4-8 7-9M14 21c1.5-4 3.5-6.5 6-7.5" /> <circle cx="22.5" cy="10" r="1.9" fill="currentColor" stroke="none" /></>,
-  "m_revenue-sales": <><path d="M9.5 22l6-6 3.5 2.5 6.5-8.5" /> <circle cx="25.5" cy="10" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_revenue": <><path d="M10 21.5l5-5 3 2 5-6"/><path d="M18 10.5h5v5"/><circle cx="23" cy="22.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_pipeline": <><path d="M10.5 9.5h11l-4.2 5v4.8l-2.6 1.7v-6.5z"/><circle cx="16" cy="23" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_lead-conversion": <><path d="M10 21.5l5-5 3 2 5-6"/><circle cx="15" cy="16.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_deal-closing": <><path d="M10 21.5l5-5 3 2 5-6" /> <path d="M20 12.5h3v3" /> <circle cx="10" cy="21.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "m_money-finance": <><circle cx="15.5" cy="16" r="6.5" /> <path d="M15.5 12.5v7M13 14h5M13 18h5" /> <circle cx="24" cy="9" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_bookkeeping": <><path d="M12 9.5h10M12 22h10M12 9.5V22"/><path d="M16 13.5h4M16 17.5h4"/><circle cx="18" cy="11.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_forecasting": <><path d="M10 21l4-4 2.6 1.8 3.4-3.8"/><path d="M20 15l2.8-3.4 1.2 4" opacity=".6"/><circle cx="23.8" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_budgeting": <><path d="M10 22V12M14.5 22v-6M19 22v-9" /> <path d="M9.5 9.5h11" opacity=".35" /> <circle cx="22.5" cy="10" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_payroll": <><circle cx="14.5" cy="16" r="6.5"/><path d="M11 16l2.4 2.4 4-4.2"/><circle cx="23" cy="10" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_tax": <><circle cx="14" cy="16" r="6.5"/><path d="M14 16V9.5M14 16l5.6 3.2"/><circle cx="23" cy="10" r="1.9" fill="currentColor" stroke="none"/></>,
-  "m_customer-support": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z" /> <circle cx="22" cy="9" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_satisfaction": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M13.6 16.2c.8 1 1.9 1.6 2.9 1.6s2.1-.6 2.9-1.6"/><circle cx="22" cy="9" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_troubleshooting": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M13.2 12.5l4.6 4.6M17.8 12.5l-4.6 4.6"/><circle cx="22" cy="9" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_retention": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M16 17.6c-2.5-1.7-3.1-2.9-3.1-4 0-1 0.8-1.7 1.6-1.7 0.6 0 1.2 0.4 1.5 1 0.3-0.6 0.9-1 1.5-1 0.8 0 1.6 0.7 1.6 1.7 0 1.1-0.6 2.3-3.1 4z"/><circle cx="22" cy="9" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_helpdesk": <><path d="M11 18v-3a5 5 0 0110 0v3" /> <path d="M11 18h2v3h-2zM19 18h2v3h-2z" /> <circle cx="23.5" cy="9" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_questions": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M14.2 13.6c.1-1.2 1-1.9 2.1-1.9 1.1 0 2 .7 2 1.7 0 1.2-1 1.6-2 2.1v.7"/><circle cx="16.3" cy="17" r="0.6" fill="currentColor" stroke="none"/><circle cx="22" cy="9" r="1.9" fill="currentColor" stroke="none"/></>,
+  "m_growth-marketing": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_campaigns": <><path d="M9.5 22c0-7 5-11 11.5-12"/><path d="M24.8 12.2l1.6 1.6M26.2 9.5h2.2M24.8 6.8l1.6-1.6"/><circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_lead-generation": <><path d="M9.5 22c0-7 5-11 11.5-12"/><circle cx="12" cy="20" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/><circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_research": <><circle cx="14.5" cy="14" r="4.5" /> <path d="M18 17.5l3.5 3.5" /> <circle cx="23.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_brand": <><path d="M10 21c1.5-5 4-8 7-9M14 21c1.5-4 3.5-6.5 6-7.5" /> <circle cx="22.5" cy="10" fill="currentColor" r="1.9" stroke="none" /></>,
+  "m_revenue-sales": <><path d="M9.5 22l6-6 3.5 2.5 6.5-8.5" /> <circle cx="25.5" cy="10" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_revenue": <><path d="M10 21.5l5-5 3 2 5-6"/><path d="M18 10.5h5v5"/><circle cx="23" cy="22.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_pipeline": <><path d="M10.5 9.5h11l-4.2 5v4.8l-2.6 1.7v-6.5z"/><circle cx="16" cy="23" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_lead-conversion": <><path d="M10 21.5l5-5 3 2 5-6"/><circle cx="15" cy="16.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_deal-closing": <><path d="M10 21.5l5-5 3 2 5-6" /> <path d="M20 12.5h3v3" /> <circle cx="10" cy="21.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "m_money-finance": <><circle cx="15.5" cy="16" r="6.5" /> <path d="M15.5 12.5v7M13 14h5M13 18h5" /> <circle cx="24" cy="9" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_bookkeeping": <><path d="M12 9.5h10M12 22h10M12 9.5V22"/><path d="M16 13.5h4M16 17.5h4"/><circle cx="18" cy="11.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_forecasting": <><path d="M10 21l4-4 2.6 1.8 3.4-3.8"/><path d="M20 15l2.8-3.4 1.2 4" opacity=".6"/><circle cx="23.8" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_budgeting": <><path d="M10 22V12M14.5 22v-6M19 22v-9" /> <path d="M9.5 9.5h11" opacity=".35" /> <circle cx="22.5" cy="10" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_payroll": <><circle cx="14.5" cy="16" r="6.5"/><path d="M11 16l2.4 2.4 4-4.2"/><circle cx="23" cy="10" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_tax": <><circle cx="14" cy="16" r="6.5"/><path d="M14 16V9.5M14 16l5.6 3.2"/><circle cx="23" cy="10" fill="currentColor" r="1.9" stroke="none"/></>,
+  "m_customer-support": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z" /> <circle cx="22" cy="9" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_satisfaction": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M13.6 16.2c.8 1 1.9 1.6 2.9 1.6s2.1-.6 2.9-1.6"/><circle cx="22" cy="9" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_troubleshooting": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M13.2 12.5l4.6 4.6M17.8 12.5l-4.6 4.6"/><circle cx="22" cy="9" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_retention": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M16 17.6c-2.5-1.7-3.1-2.9-3.1-4 0-1 0.8-1.7 1.6-1.7 0.6 0 1.2 0.4 1.5 1 0.3-0.6 0.9-1 1.5-1 0.8 0 1.6 0.7 1.6 1.7 0 1.1-0.6 2.3-3.1 4z"/><circle cx="22" cy="9" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_helpdesk": <><path d="M11 18v-3a5 5 0 0110 0v3" /> <path d="M11 18h2v3h-2zM19 18h2v3h-2z" /> <circle cx="23.5" cy="9" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_questions": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z"/><path d="M14.2 13.6c.1-1.2 1-1.9 2.1-1.9 1.1 0 2 .7 2 1.7 0 1.2-1 1.6-2 2.1v.7"/><circle cx="16.3" cy="17" fill="currentColor" r="0.6" stroke="none"/><circle cx="22" cy="9" fill="currentColor" r="1.9" stroke="none"/></>,
   "m_protection-legal": <><path d="M16 9.5l6 2v4.8c0 3.6-2.6 5.7-6 6.7-3.4-1-6-3.1-6-6.7v-4.8z" /> <path d="M13.5 15.5l1.8 1.8 3.5-3.4" /></>,
-  "m_people-hr": <><path d="M10.5 21.5c0-3 2.2-5 5.5-5s5.5 2 5.5 5" /> <path d="M13 11.5h6" /> <circle cx="21.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "m_technology-it": <><path d="M16 9.5v5.5M16 15l-4.5 3.5M16 15l4.5 3.5" /> <path d="M9.5 12.5h13" opacity=".35" /> <circle cx="11.5" cy="21.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "m_execution-operations": <><path d="M9.5 12h6l-3 4h6l-3 4h6" /> <circle cx="25" cy="22" r="1.9" fill="currentColor" stroke="none" /></>,
+  "m_people-hr": <><path d="M10.5 21.5c0-3 2.2-5 5.5-5s5.5 2 5.5 5" /> <path d="M13 11.5h6" /> <circle cx="21.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "m_technology-it": <><path d="M16 9.5v5.5M16 15l-4.5 3.5M16 15l4.5 3.5" /> <path d="M9.5 12.5h13" opacity=".35" /> <circle cx="11.5" cy="21.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "m_execution-operations": <><path d="M9.5 12h6l-3 4h6l-3 4h6" /> <circle cx="25" cy="22" fill="currentColor" r="1.9" stroke="none" /></>,
 };
 
 const Pearl = () => (
@@ -450,11 +457,14 @@ const AzzarMyAgents = memo(() => {
   const pick = (pair: readonly [string, string]) => (ar ? pair[1] : pair[0]);
   const [filt, setFilt] = useState<Filter>('all');
   const [toast, setToast] = useState('');
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  const fire = (msg: string) => {
+  const fire = useCallback((msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 2200);
-  };
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setToast(''), 1800);
+  }, []);
 
   const agents: { st: string }[] = [];
   for (const d of DEPTS) {
@@ -483,7 +493,7 @@ const AzzarMyAgents = memo(() => {
           if (show(s.st)) {
             n += 1;
             cards.push(
-              <article className="ma-card" key={s.f} onClick={() => fire(t('ag.opens'))}>
+              <article className="ma-card" data-open="1" key={s.f} onClick={() => fire(t('ag.opens'))}>
                 <div className="ma-card-top">
                   <Seal id={`s_${s.f}`} />
                   <StChip id={s.st} size={15} />
@@ -517,10 +527,10 @@ const AzzarMyAgents = memo(() => {
       const ib = d.specs.filter((s) => 'st' in s && s.st).length + 1;
       return (
         <section className="ma-fam" key={d.id}>
-          <article className="ma-mgr" onClick={() => fire(t('ag.opens'))}>
+          <article className="ma-mgr" data-open="1" onClick={() => fire(t('ag.opens'))}>
             <div className="ma-dep">{pick([d.en, d.ar])}</div>
             <div className="ma-mgr-top">
-              <Seal id={`m_${d.mgr}`} mgr variant="lg" />
+              <Seal mgr id={`m_${d.mgr}`} variant="lg" />
               <div>
                 <div className="ma-nm">{pick(d.mname)}</div>
                 <div className="ma-sub">{t('ag.manager')}</div>
@@ -549,58 +559,54 @@ const AzzarMyAgents = memo(() => {
     .filter(Boolean);
 
   return (
-    <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
-      <div className="ds-center ds-center--wide" style={{ margin: '0 auto', maxWidth: 1240, padding: '32px 24px 48px' }}>
+    <>
+      <div className="ds-center ds-center--wide">
         <div className="ma">
           <header className="ma-head">
             <div className="ma-head-l">
               <h1 className="ma-title">{t('ag.title')}</h1>
             </div>
-            <button className="ds-btn" onClick={() => fire(t('ag.gated'))} style={{ height: 40, padding: '0 18px' }} type="button">
-              <svg
-                aria-hidden
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth={2}
-                style={{ height: 15, width: 15 }}
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 5v14M5 12h14" />
+            <button className="ds-btn" id="addagent" style={{ height: 40, padding: '0 18px' }} type="button" onClick={() => fire(t('ag.gated'))}>
+              <svg className="i" style={{ height: 15, width: 15 }}>
+                <use href="#i-plus" />
               </svg>
               <span>{t('ag.add')}</span>
             </button>
           </header>
           <section className="ma-top">
             <article className="ma-orc">
-              <div className="ma-pearl">
+              <div className="ma-pearl" id="pearl">
                 <Pearl />
               </div>
               <div className="ma-orc-b">
                 <div className="ma-orc-h">
                   <b className="ma-orc-n">AZZAR</b>
                   <span className="ma-role">{t('ag.orc')}</span>
-                  <StChip id="progress" size={16} />
+                  <span id="orcst">
+                    <StChip id="progress" size={16} />
+                  </span>
                 </div>
                 <p className="ma-orc-p">{t('ag.orchB')}</p>
                 <p className="ma-orc-now">{t('ag.orcNow')}</p>
-                <div className="ma-orc-k">
+                <div className="ma-orc-k" id="orck">
                   <div className="ma-k">
-                    <b>{dg(14, ar)}</b>
+                    <b>{nd(14, ar)}</b>
                     <span>{t('ag.routed')}</span>
                   </div>
                   <div className="ma-k">
-                    <b>{egp(12.6, ar)}</b>
+                    <b>
+                      {nd('12.60', ar)} {ar ? 'ج.م' : 'EGP'}
+                    </b>
                     <span>{t('ag.cost')}</span>
                   </div>
                   <div className="ma-k">
-                    <b>{dg(2, ar)}</b>
+                    <b>{nd(2, ar)}</b>
                     <span>{t('ag.waiting')}</span>
                   </div>
                 </div>
               </div>
             </article>
-            <div className="ma-tally">
+            <div className="ma-tally" id="tally">
               <div className="ma-tile">
                 <span>{t('ag.t.inst')}</span>
                 <b>
@@ -622,22 +628,23 @@ const AzzarMyAgents = memo(() => {
               </div>
             </div>
           </section>
-          <div className="ma-filters" role="group">
+          <div className="ma-filters" id="filters" role="group">
             {(['all', 'work', 'need'] as Filter[]).map((f) => (
-              <button aria-pressed={filt === f} className="ma-chip" key={f} onClick={() => setFilt(f)} type="button">
+              <button aria-pressed={filt === f} className="ma-chip" data-f={f} key={f} type="button" onClick={() => setFilt(f)}>
                 {t(`ag.f.${f}`)} <b>{dg(count(f), ar)}</b>
               </button>
             ))}
           </div>
-          <div className="ma-fams">{fams.length > 0 ? fams : <p className="ma-empty">{t('ag.none')}</p>}</div>
-          {filt === 'all' ? (
-            <section>
-              <h2 className="ma-resth">{t('ag.rest')}</h2>
+          <div className="ma-fams" id="fams">{fams.length > 0 ? fams : <p className="ma-empty">{t('ag.none')}</p>}</div>
+          <section id="rest">
+            {filt === 'all' ? (
+              <>
+                <h2 className="ma-resth">{t('ag.rest')}</h2>
               <div className="ma-restgrid">
                 {DEPTS.filter((d) => !d.inst).map((d) => (
                   <article className="ma-card slot" key={d.id}>
                     <div className="ma-card-top">
-                      <Seal id={`m_${d.mgr}`} mgr variant="slot" />
+                      <Seal mgr id={`m_${d.mgr}`} variant="slot" />
                     </div>
                     <div>
                       <div className="ma-nm">{pick(d.mname)}</div>
@@ -649,14 +656,22 @@ const AzzarMyAgents = memo(() => {
                   </article>
                 ))}
               </div>
-            </section>
-          ) : null}
+              </>
+            ) : null}
+          </section>
         </div>
       </div>
-      <div className={`ds-toast${toast ? ' show' : ''}`} role="status">
+      <div className={`ds-toast${toast ? ' show' : ''}`} id="toast" role="status">
         {toast}
       </div>
-    </div>
+      <svg aria-hidden="true" style={{ display: 'none' }}>
+        <defs>
+          <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+          </symbol>
+        </defs>
+      </svg>
+    </>
   );
 });
 
