@@ -1,5 +1,7 @@
 'use client';
 
+import '@/features/AzzarDesign/azzar-ds.css';
+
 import { HotkeyScopeEnum } from '@azzar/const/hotkeys';
 import { cx, Flexbox } from '@azzar/ui';
 import { type FC } from 'react';
@@ -50,7 +52,7 @@ const Layout: FC = () => {
         <DndContextWrapper>
           <Flexbox
             horizontal
-            className={cx(isPWA ? styles.mainContainerPWA : styles.mainContainer)}
+            className={cx('azzar-ds', 'azzar-ds-shell', isPWA ? styles.mainContainerPWA : styles.mainContainer)}
             height={showCloudPromotion ? `calc(100% - ${BANNER_HEIGHT}px)` : '100%'}
             width={'100%'}
           >
