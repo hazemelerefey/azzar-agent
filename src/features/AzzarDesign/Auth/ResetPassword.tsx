@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { AuBrand, CircleCheck } from './shared';
 
@@ -44,11 +44,11 @@ const AzzarResetPassword = memo(() => {
             </label>
             <input autoComplete="email" className="ds-input" id="em" placeholder={pick(L.emailPh)} type="email" />
           </div>
-          <button className="ds-btn au-btn" onClick={() => setSent(true)} type="button">
+          <button className="ds-btn au-btn" type="button" onClick={() => setSent(true)}>
             <span>{pick(L.send)}</span>
           </button>
           <p className="au-foot">
-            <Link className="au-link" href="/login">
+            <Link className="au-link" to="/login">
               {pick(L.back)}
             </Link>
           </p>
@@ -70,7 +70,7 @@ const AzzarResetPassword = memo(() => {
                   <button className="au-link" type="button">
                     {pick(L.resend)}
                   </button>
-                  <button className="au-link" onClick={() => setSent(false)} type="button">
+                  <button className="au-link" type="button" onClick={() => setSent(false)}>
                     {pick(L.change)}
                   </button>
                 </div>

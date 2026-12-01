@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 /** Page strings from the approved static page (short keys collide across pages, so kept local). TODO(wire). */
 const L = {
@@ -77,7 +77,7 @@ const AzzarOnboarding = memo(() => {
                 <label className="ds-label" htmlFor="ws">
                   {pick(L.wsname)}
                 </label>
-                <input className="ds-input" id="ws" onChange={(e) => setWs(e.target.value)} type="text" value={ws} />
+                <input className="ds-input" id="ws" type="text" value={ws} onChange={(e) => setWs(e.target.value)} />
               </div>
             </div>
           ) : null}
@@ -91,14 +91,14 @@ const AzzarOnboarding = memo(() => {
                 <textarea
                   className="ds-textarea"
                   id="ft"
-                  onChange={(e) => setTask(e.target.value)}
                   placeholder={pick(L.taskPh)}
                   rows={3}
                   value={task}
+                  onChange={(e) => setTask(e.target.value)}
                 />
                 <div className="wz-chips">
                   {[L.chip1, L.chip2, L.chip3].map((c) => (
-                    <button className="ds-chip ds-chip--quiet" key={c[0]} onClick={() => setTask(pick(c))} type="button">
+                    <button className="ds-chip ds-chip--quiet" key={c[0]} type="button" onClick={() => setTask(pick(c))}>
                       {pick(c)}
                     </button>
                   ))}
@@ -125,7 +125,7 @@ const AzzarOnboarding = memo(() => {
                 <span>{pick(L.h1c)}</span>
               </h1>
               <p className="wz-sub">{pick(L.subc)}</p>
-              <Link className="ds-btn au-btn" href="/home" style={{ textDecoration: 'none', width: '100%' }}>
+              <Link className="ds-btn au-btn" style={{ textDecoration: 'none', width: '100%' }} to="/home">
                 {pick(L.gohome)}
               </Link>
             </div>
@@ -133,17 +133,17 @@ const AzzarOnboarding = memo(() => {
           {step < 3 ? (
             <div className="wz-foot">
               {step > 1 ? (
-                <button className="ds-btn ds-btn--quiet wz-back" onClick={() => setStep((s) => s - 1)} type="button">
+                <button className="ds-btn ds-btn--quiet wz-back" type="button" onClick={() => setStep((s) => s - 1)}>
                   {pick(L.back)}
                 </button>
               ) : null}
-              <button className="ds-btn" onClick={() => setStep((s) => Math.min(3, s + 1))} type="button">
+              <button className="ds-btn" type="button" onClick={() => setStep((s) => Math.min(3, s + 1))}>
                 <span>{pick(L.cont)}</span>
               </button>
             </div>
           ) : null}
           {step < 3 ? (
-            <Link className="au-link wz-skip" href="/home">
+            <Link className="au-link wz-skip" to="/home">
               {pick(L.skip)}
             </Link>
           ) : null}

@@ -2,19 +2,19 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { dg, egp } from '../format';
 import { StChip } from '../St';
 
 const SEALS: Record<string, ReactNode> = {
-  "mgr": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "camp": <><path d="M9.5 22c0-7 5-11 11.5-12"/><path d="M24.8 12.2l1.6 1.6M26.2 9.5h2.2M24.8 6.8l1.6-1.6"/><circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "lead": <><path d="M9.5 22c0-7 5-11 11.5-12"/><circle cx="12" cy="20" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/><circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "res": <><circle cx="14.5" cy="14" r="4.5" /> <path d="M18 17.5l3.5 3.5" /> <circle cx="23.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "brand": <><path d="M10 21c1.5-5 4-8 7-9M14 21c1.5-4 3.5-6.5 6-7.5" /> <circle cx="22.5" cy="10" r="1.9" fill="currentColor" stroke="none" /></>,
+  "mgr": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "camp": <><path d="M9.5 22c0-7 5-11 11.5-12"/><path d="M24.8 12.2l1.6 1.6M26.2 9.5h2.2M24.8 6.8l1.6-1.6"/><circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "lead": <><path d="M9.5 22c0-7 5-11 11.5-12"/><circle cx="12" cy="20" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/><circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "res": <><circle cx="14.5" cy="14" r="4.5" /> <path d="M18 17.5l3.5 3.5" /> <circle cx="23.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "brand": <><path d="M10 21c1.5-5 4-8 7-9M14 21c1.5-4 3.5-6.5 6-7.5" /> <circle cx="22.5" cy="10" fill="currentColor" r="1.9" stroke="none" /></>,
 };
 
 const Seal = ({ id, mgr, variant }: { id: string; mgr?: boolean; variant?: string }) => (
@@ -75,7 +75,7 @@ const AzzarDepartmentDetail = memo(() => {
     <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
       <div className="ds-center ds-center--wide" style={{ margin: '0 auto', maxWidth: 1240, padding: '32px 24px 48px' }}>
         <div className="dd">
-          <Link className="dd-back" href="/departments">
+          <Link className="dd-back" to="/departments">
             <svg
               aria-hidden
               fill="none"
@@ -92,7 +92,7 @@ const AzzarDepartmentDetail = memo(() => {
           </Link>
           <header className="dd-head">
             <div className="dd-id">
-              <Seal id="mgr" mgr />
+              <Seal mgr id="mgr" />
               <div>
                 <div className="dd-hrow">
                   <h1 className="dd-title">{ar ? 'التسويق' : 'Marketing'}</h1>
@@ -106,7 +106,7 @@ const AzzarDepartmentDetail = memo(() => {
           </header>
           <section className="dd-top">
             <article className="dd-card dd-mgr">
-              <Seal id="mgr" mgr variant="lg" />
+              <Seal mgr id="mgr" variant="lg" />
               <div>
                 <div className="dd-cap">{t('dd.mgr')}</div>
                 <div className="dd-nm">{ar ? 'مدير التسويق' : 'Marketing Manager'}</div>

@@ -2,26 +2,26 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { dg, egp } from '../format';
 import { StChip } from '../St';
 
 const SEALS: Record<string, ReactNode> = {
-  "mkt": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "sales": <><path d="M9.5 22l6-6 3.5 2.5 6.5-8.5" /> <circle cx="25.5" cy="10" r="1.9" fill="currentColor" stroke="none" /></>,
-  "fin": <><circle cx="15.5" cy="16" r="6.5" /> <path d="M15.5 12.5v7M13 14h5M13 18h5" /> <circle cx="24" cy="9" r="1.9" fill="currentColor" stroke="none" /></>,
-  "sup": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z" /> <circle cx="22" cy="9" r="1.9" fill="currentColor" stroke="none" /></>,
+  "mkt": <><path d="M9.5 22c0-7 5-11 11.5-12" /> <circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "sales": <><path d="M9.5 22l6-6 3.5 2.5 6.5-8.5" /> <circle cx="25.5" cy="10" fill="currentColor" r="1.9" stroke="none" /></>,
+  "fin": <><circle cx="15.5" cy="16" r="6.5" /> <path d="M15.5 12.5v7M13 14h5M13 18h5" /> <circle cx="24" cy="9" fill="currentColor" r="1.9" stroke="none" /></>,
+  "sup": <><path d="M10 11h12v7.5h-7l-4.5 3.2v-3.2H10z" /> <circle cx="22" cy="9" fill="currentColor" r="1.9" stroke="none" /></>,
   "legal": <><path d="M16 9.5l6 2v4.8c0 3.6-2.6 5.7-6 6.7-3.4-1-6-3.1-6-6.7v-4.8z" /> <path d="M13.5 15.5l1.8 1.8 3.5-3.4" /></>,
-  "hr": <><path d="M10.5 21.5c0-3 2.2-5 5.5-5s5.5 2 5.5 5" /> <path d="M13 11.5h6" /> <circle cx="21.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "it": <><path d="M16 9.5v5.5M16 15l-4.5 3.5M16 15l4.5 3.5" /> <path d="M9.5 12.5h13" opacity=".35" /> <circle cx="11.5" cy="21.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "ops": <><path d="M9.5 12h6l-3 4h6l-3 4h6" /> <circle cx="25" cy="22" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_campaigns": <><path d="M9.5 22c0-7 5-11 11.5-12"/><path d="M24.8 12.2l1.6 1.6M26.2 9.5h2.2M24.8 6.8l1.6-1.6"/><circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_lead-generation": <><path d="M9.5 22c0-7 5-11 11.5-12"/><circle cx="12" cy="20" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/><circle cx="22.5" cy="9.5" r="1.9" fill="currentColor" stroke="none"/></>,
-  "s_research": <><circle cx="14.5" cy="14" r="4.5" /> <path d="M18 17.5l3.5 3.5" /> <circle cx="23.5" cy="9.5" r="1.9" fill="currentColor" stroke="none" /></>,
-  "s_brand": <><path d="M10 21c1.5-5 4-8 7-9M14 21c1.5-4 3.5-6.5 6-7.5" /> <circle cx="22.5" cy="10" r="1.9" fill="currentColor" stroke="none" /></>,
+  "hr": <><path d="M10.5 21.5c0-3 2.2-5 5.5-5s5.5 2 5.5 5" /> <path d="M13 11.5h6" /> <circle cx="21.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "it": <><path d="M16 9.5v5.5M16 15l-4.5 3.5M16 15l4.5 3.5" /> <path d="M9.5 12.5h13" opacity=".35" /> <circle cx="11.5" cy="21.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "ops": <><path d="M9.5 12h6l-3 4h6l-3 4h6" /> <circle cx="25" cy="22" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_campaigns": <><path d="M9.5 22c0-7 5-11 11.5-12"/><path d="M24.8 12.2l1.6 1.6M26.2 9.5h2.2M24.8 6.8l1.6-1.6"/><circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_lead-generation": <><path d="M9.5 22c0-7 5-11 11.5-12"/><circle cx="12" cy="20" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/><circle cx="22.5" cy="9.5" fill="currentColor" r="1.9" stroke="none"/></>,
+  "s_research": <><circle cx="14.5" cy="14" r="4.5" /> <path d="M18 17.5l3.5 3.5" /> <circle cx="23.5" cy="9.5" fill="currentColor" r="1.9" stroke="none" /></>,
+  "s_brand": <><path d="M10 21c1.5-5 4-8 7-9M14 21c1.5-4 3.5-6.5 6-7.5" /> <circle cx="22.5" cy="10" fill="currentColor" r="1.9" stroke="none" /></>,
 };
 
 const Seal = ({ id, mgr, variant }: { id: string; mgr?: boolean; variant?: string }) => (
@@ -133,7 +133,7 @@ const AzzarDepartments = memo(() => {
                   <article className="dp-card dp-feat" key={u.id}>
                     <div className="dp-top">
                       <div className="dp-id">
-                        <Seal id={u.id} mgr variant="lg" />
+                        <Seal mgr id={u.id} variant="lg" />
                         <div>
                           <div className="dp-nm">{nm}</div>
                           <div className="dp-sub">
@@ -179,17 +179,17 @@ const AzzarDepartments = memo(() => {
                         {u.team?.map((k) => <Seal id={k} key={k} mgr={k === 'mkt'} variant="sm" />)}
                       </div>
                     </div>
-                    <Link className="dp-open" href="/department">
+                    <Link className="dp-open" to="/department">
                       {t('dp.open')}
                     </Link>
                   </article>
                 );
               }
               return (
-                <Link className="dp-card" href="/department" key={u.id}>
+                <Link className="dp-card" key={u.id} to="/department">
                   <div className="dp-top">
                     <div className="dp-id">
-                      <Seal id={u.id} mgr />
+                      <Seal mgr id={u.id} />
                       <div>
                         <div className="dp-nm">{nm}</div>
                         <div className="dp-sub">{t('dp.noowner')}</div>
@@ -224,7 +224,7 @@ const AzzarDepartments = memo(() => {
             {OFF.map((o) => (
               <article className="dp-card" key={o.id}>
                 <div className="dp-id">
-                  <Seal id={o.id} mgr variant="slot" />
+                  <Seal mgr id={o.id} variant="slot" />
                   <div>
                     <div className="dp-nm">{pick(o.en, o.ar)}</div>
                     <div className="dp-sub">

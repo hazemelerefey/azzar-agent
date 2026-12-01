@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { TASKS, UNITS } from '../data';
 import { dg, egp } from '../format';
@@ -52,7 +52,7 @@ const AzzarAgentDetail = memo(() => {
     <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
       <div className="st-page ds-grain ds-aurora">
         <div className="st-wrap">
-          <Link className="ad-back" href="/my-agents">
+          <Link className="ad-back" to="/my-agents">
             <svg
               fill="none"
               stroke="currentColor"
@@ -139,9 +139,9 @@ const AzzarAgentDetail = memo(() => {
               </div>
               <button
                 className="ds-btn ds-btn--quiet"
-                onClick={() => setPaused((p) => !p)}
                 style={{ width: '100%' }}
                 type="button"
+                onClick={() => setPaused((p) => !p)}
               >
                 <span>{pick(paused ? L.resume : L.pause)}</span>
               </button>

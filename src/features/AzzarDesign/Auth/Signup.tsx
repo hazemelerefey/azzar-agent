@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { AuBrand, Eye } from './shared';
 
@@ -75,16 +75,16 @@ const AzzarSignup = memo(() => {
                 autoComplete="new-password"
                 className="ds-input"
                 id="pw"
-                onChange={(e) => setPw(e.target.value)}
                 placeholder={pick(L.passPh)}
                 type={showPw ? 'text' : 'password'}
                 value={pw}
+                onChange={(e) => setPw(e.target.value)}
               />
               <button
                 aria-label={pick(showPw ? L.hide : L.show)}
                 className="au-eye"
-                onClick={() => setShowPw((v) => !v)}
                 type="button"
+                onClick={() => setShowPw((v) => !v)}
               >
                 <Eye />
               </button>
@@ -99,10 +99,10 @@ const AzzarSignup = memo(() => {
           <div className="au-field">
             <label className="ds-label">{pick(L.type)}</label>
             <div aria-label="Account type" className="au-seg" role="group">
-              <button aria-pressed={!biz} className="au-seg-b" onClick={() => setBiz(false)} type="button">
+              <button aria-pressed={!biz} className="au-seg-b" type="button" onClick={() => setBiz(false)}>
                 {pick(L.personal)}
               </button>
-              <button aria-pressed={biz} className="au-seg-b" onClick={() => setBiz(true)} type="button">
+              <button aria-pressed={biz} className="au-seg-b" type="button" onClick={() => setBiz(true)}>
                 {pick(L.business)}
               </button>
             </div>
@@ -116,7 +116,7 @@ const AzzarSignup = memo(() => {
           </p>
           <p className="au-foot">
             <span>{pick(L.have)}</span>{' '}
-            <Link className="au-link" href="/login">
+            <Link className="au-link" to="/login">
               {pick(L.login)}
             </Link>
           </p>

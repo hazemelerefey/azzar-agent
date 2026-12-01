@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 /** Page strings from the approved static page (short keys collide across pages, so kept local). TODO(wire). */
 const L = {
@@ -176,9 +176,9 @@ const AzzarMarketplaceInstall = memo(() => {
               <button
                 className="ds-btn"
                 disabled={installing || installed}
-                onClick={() => setModal(true)}
                 style={{ width: '100%' }}
                 type="button"
+                onClick={() => setModal(true)}
               >
                 <span>{pick(installed ? L.installed : installing ? L.installing : L.install)}</span>
               </button>
@@ -195,9 +195,9 @@ const AzzarMarketplaceInstall = memo(() => {
               <button
                 className="ds-btn ds-btn--quiet"
                 disabled={requested}
-                onClick={() => setRequested(true)}
                 style={{ height: 38, padding: '0 16px', width: 'auto' }}
                 type="button"
+                onClick={() => setRequested(true)}
               >
                 <span>{pick(L.request)}</span>
               </button>
@@ -205,8 +205,8 @@ const AzzarMarketplaceInstall = memo(() => {
             <div className="st-card">
               <div className="st-cap">{pick(L.capI)}</div>
               <button
-                className="ds-btn"
                 disabled
+                className="ds-btn"
                 style={{ alignItems: 'center', display: 'inline-flex', gap: 8, height: 38, padding: '0 16px', width: 'auto' }}
                 type="button"
               >
@@ -244,10 +244,10 @@ const AzzarMarketplaceInstall = memo(() => {
             <span className="mk-md">{pick(L.revD)}</span>
             <Perms pick={pick} />
             <div className="mk-mactions">
-              <button className="ds-btn" onClick={confirmInstall} style={{ flex: 1 }} type="button">
+              <button className="ds-btn" style={{ flex: 1 }} type="button" onClick={confirmInstall}>
                 <span>{pick(L.confirm)}</span>
               </button>
-              <button className="lc-link" onClick={() => setModal(false)} type="button">
+              <button className="lc-link" type="button" onClick={() => setModal(false)}>
                 {pick(L.cancel)}
               </button>
             </div>
@@ -255,7 +255,7 @@ const AzzarMarketplaceInstall = memo(() => {
         </div>
       ) : null}
       <span hidden>
-        <Link href="/marketplace">{pick(L.back)}</Link>
+        <Link to="/marketplace">{pick(L.back)}</Link>
       </span>
     </div>
   );

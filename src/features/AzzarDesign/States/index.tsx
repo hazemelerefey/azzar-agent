@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { StChip } from '../St';
 
@@ -180,8 +180,8 @@ const AzzarStates = memo(() => {
             <div className="st-card">
               <div className="st-cap">{pick(L.capBtn)}</div>
               <button
-                className="ds-btn"
                 disabled
+                className="ds-btn"
                 style={{ alignItems: 'center', display: 'inline-flex', gap: 8, height: 40, padding: '0 18px', width: 'auto' }}
                 type="button"
               >
@@ -233,7 +233,7 @@ const AzzarStates = memo(() => {
               <label className="ds-label" htmlFor="k">
                 {pick(L.apikey)}
               </label>
-              <input className="ds-input lc-bad" id="k" placeholder={pick(L.keyPh)} readOnly value="sk-9f2c-invalid" />
+              <input readOnly className="ds-input lc-bad" id="k" placeholder={pick(L.keyPh)} value="sk-9f2c-invalid" />
               <p className="lc-err">
                 <CircleInfo />
                 <span>{pick(L.keyErr)}</span>
@@ -258,7 +258,7 @@ const AzzarStates = memo(() => {
             </div>
             <div className="st-card">
               <div className="st-cap">{pick(L.capToast)}</div>
-              <button className="ds-btn ds-btn--quiet" onClick={() => setToast((v) => !v)} type="button">
+              <button className="ds-btn ds-btn--quiet" type="button" onClick={() => setToast((v) => !v)}>
                 {pick(L.showToast)}
               </button>
               <div className={`lc-toast${toast ? ' on' : ''}`} role="status">
@@ -291,7 +291,7 @@ const AzzarStates = memo(() => {
                 <b>{pick(L.nf)}</b>
                 <span>{pick(L.nfD)}</span>
                 <span className="lc-full-a">
-                  <Link className="ds-btn ds-btn--quiet lc-mini" href="/home">
+                  <Link className="ds-btn ds-btn--quiet lc-mini" to="/home">
                     {pick(L.goHome)}
                   </Link>
                 </span>

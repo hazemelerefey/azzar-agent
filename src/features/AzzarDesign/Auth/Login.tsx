@@ -2,9 +2,9 @@
 
 import '../azzar-ds.css';
 
-import Link from 'next/link';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { AuBrand, CircleInfo, Eye } from './shared';
 
@@ -75,8 +75,8 @@ const AzzarLogin = memo(() => {
               <button
                 aria-label={pick(showPw ? L.hide : L.show)}
                 className="au-eye"
-                onClick={() => setShowPw((v) => !v)}
                 type="button"
+                onClick={() => setShowPw((v) => !v)}
               >
                 <Eye />
               </button>
@@ -84,16 +84,16 @@ const AzzarLogin = memo(() => {
           </div>
           <div className="au-row">
             <span />
-            <Link className="au-link" href="/reset-password">
+            <Link className="au-link" to="/reset-password">
               {pick(L.forgot)}
             </Link>
           </div>
-          <button className="ds-btn au-btn" onClick={() => setFailed(true)} type="button">
+          <button className="ds-btn au-btn" type="button" onClick={() => setFailed(true)}>
             <span>{pick(L.login)}</span>
           </button>
           <p className="au-foot">
             <span>{pick(L.noAcc)}</span>{' '}
-            <Link className="au-link" href="/signup">
+            <Link className="au-link" to="/signup">
               {pick(L.create)}
             </Link>
           </p>
@@ -108,7 +108,7 @@ const AzzarLogin = memo(() => {
           </div>
           <div className="au-state">
             <div className="au-state-cap">{pick(L.loadCap)}</div>
-            <button className="ds-btn au-btn" disabled type="button">
+            <button disabled className="ds-btn au-btn" type="button">
               <span>{pick(L.checking)}</span>
             </button>
           </div>
