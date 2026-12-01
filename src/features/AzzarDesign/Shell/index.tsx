@@ -166,7 +166,9 @@ const AzzarShell = memo<{ children: ReactNode }>(({ children }) => {
   // Approved behavior: the current view's nav item carries aria-current=page.
   const { pathname } = useLocation();
   const navCurrent = (to: string) =>
-    pathname === to || (to === '/home' && (pathname === '/shell-home' || pathname === '/shell-composer'));
+    pathname === to ||
+    pathname === `/shell-${to.slice(1)}` ||
+    (to === '/home' && pathname === '/shell-composer');
 
   return (
     // height:100vh, not 100%: the approved page relies on its html,body
