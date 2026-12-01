@@ -8,6 +8,7 @@ import color from './color';
 import common from './common';
 import components from './components';
 import dashboard from './dashboard';
+import design from './design';
 import desktopOnboarding from './desktop-onboarding';
 import device from './device';
 import discover from './discover';
@@ -66,6 +67,7 @@ const resources = {
   components,
   dashboard,
   'desktop-onboarding': desktopOnboarding,
+  design,
   device,
   discover,
   editor,

@@ -2,7 +2,7 @@ import { ScrollArea } from '@azzar/ui';
 import { type FC } from 'react';
 
 import HomePageTracker from '@/components/Analytics/HomePageTracker';
-import HomeContent from '@/features/Home';
+import HomeContent from '@/features/AzzarDesign/Home';
 import { useHomeMinimalLayout } from '@/features/Home/CustomizeModal/useHomeCustomization';
 import HomeNavHeader from '@/features/Home/HomeNavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
