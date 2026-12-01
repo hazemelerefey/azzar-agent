@@ -192,7 +192,7 @@
 .azzar-ds .wf-world[data-lod="1"] .pr,.azzar-ds .wf-world[data-lod="2"] .pr{min-height:46px}
 @media (max-width:900px){.azzar-ds .wf-bar{grid-template-columns:1fr;grid-template-areas:'tools' 'leg'}.azzar-ds .wf-mm{display:none}}
 .azzar-ds .t-output .wf-in{padding-bottom:0}
-[dir=rtl] .azzar-ds *{letter-spacing:0!important}
+[dir=rtl] .azzar-ds .wf-page *{letter-spacing:0!important}
 [dir=rtl] .azzar-ds .tg,[dir=rtl] .azzar-ds .wf-cap,[dir=rtl] .azzar-ds .wf-leg *,[dir=rtl] .azzar-ds .pvt button{font-family:Inter,Cairo,'IBM Plex Sans Arabic',sans-serif!important}
 [dir=rtl] .azzar-ds .tg,[dir=rtl] .azzar-ds .wf-cap,.azzar-ds .wf-node[dir=rtl] .tg{letter-spacing:0!important;text-transform:none!important}
 .azzar-ds .t-output .pvbox{display:grid;gap:10px;padding:10px 18px 8px}

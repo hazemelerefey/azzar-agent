@@ -170,7 +170,7 @@ const AzzarShell = memo<{ children: ReactNode }>(({ children }) => {
     pathname === `/shell-${to.slice(1)}` ||
     (to === '/home' && pathname === '/shell-composer') ||
     // Approved task detail keeps the Tasks nav item current.
-    (to === '/tasks' && (pathname.startsWith('/task') || pathname.startsWith('/shell-task') || pathname.startsWith('/shell-workflow')));
+    (to === '/tasks' && (pathname.startsWith('/task') || pathname.startsWith('/shell-task') || pathname.startsWith('/shell-workflow') || pathname.startsWith('/shell-newtask')));
 
   return (
     // height:100vh, not 100%: the approved page relies on its html,body
