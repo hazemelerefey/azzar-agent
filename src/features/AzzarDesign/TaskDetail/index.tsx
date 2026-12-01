@@ -1,9 +1,11 @@
 'use client';
 
 import '../azzar-ds.css';
+import './ds-taskdetail.css';
 
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { dg } from '../format';
 import { StChip, StFig } from '../St';
@@ -62,6 +64,22 @@ const DRAFT_META = [
   { day: 'tp.dThu', lang: 'tp.draftCap2' },
 ];
 
+/** Approved AZZAR provenance mark (td-ai-mark). */
+const AiMark = () => (
+  <svg aria-hidden className="td-ai-mark" viewBox="0 0 256 256">
+    <circle cx="128" cy="128" fill="#EFECE4" r="112" />
+    <path
+      d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168"
+      fill="none"
+      stroke="#0a0a0a"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="26"
+    />
+    <circle cx="52" cy="172" fill="#0a0a0a" r="17" />
+  </svg>
+);
+
 const AzzarTaskDetail = memo(() => {
   const { t, i18n } = useTranslation('design');
   const ar = i18n.language.startsWith('ar');
@@ -69,6 +87,8 @@ const AzzarTaskDetail = memo(() => {
 
   const [state, setState] = useState('approval');
   const [paused, setPaused] = useState(false);
+  const [doneSteps, setDoneSteps] = useState(4);
+  const [auditExtra, setAuditExtra] = useState<[string, string][]>([]);
   const [drafts, setDrafts] = useState(DRAFTS_INIT);
   const [edited, setEdited] = useState([false, false, false]);
   const [rejecting, setRejecting] = useState(false);
@@ -80,20 +100,33 @@ const AzzarTaskDetail = memo(() => {
     setToast(msg);
     setTimeout(() => setToast(''), 1800);
   };
-  const doneSteps = 4;
 
   return (
-    <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
-      <div className="ds-center ds-center--wide" style={{ margin: '0 auto', maxWidth: 1240, padding: '32px 24px 48px' }}>
+    <>
+      <div className="ds-center ds-center--wide">
         <div className="td-page">
-          <a className="td-back" href="/tasks">
-            {t('tp.back')}
-          </a>
+          <Link className="td-back" to="/tasks">
+            <svg
+              className="i bk-ic"
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              style={{ height: 13, width: 13 }}
+              viewBox="0 0 24 24"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            <span>{t('tp.back')}</span>
+          </Link>
           <header className="td-head">
             <div className="td-head-main">
               <div className="td-title-row">
                 <h1 className="td-title">{t('task.name')}</h1>
-                <StChip id={state} />
+                <span id="stc">
+                  <StChip id={state} />
+                </span>
               </div>
               <div className="td-facts">
                 <div className="td-fact">
@@ -118,12 +151,12 @@ const AzzarTaskDetail = memo(() => {
             </div>
           </header>
           <section aria-label="stages" className="td-rail">
-            <div className="td-rail-in">
+            <div className="td-rail-in" id="rail">
               {STEPS.map((st, i) => (
                 <div className={`td-st ${i < doneSteps ? 'done' : i === doneSteps ? 'on' : ''}`} key={i}>
                   <div className="td-bar" />
                   <div className="td-st-l">
-                    <span className="td-st-i">{dg(i + 1, ar)}</span>
+                    <span className="td-st-i">{i + 1}</span>
                     <span className="td-st-n">{pick(st)}</span>
                   </div>
                 </div>
@@ -131,7 +164,10 @@ const AzzarTaskDetail = memo(() => {
             </div>
           </section>
           <div className="td-ai">
-            <span className="td-ai-tag">{t('tp.aiTag')}</span>
+            <span className="td-ai-tag">
+              <AiMark />
+              <span>{t('tp.aiTag')}</span>
+            </span>
             <span className="td-ai-t">{t('tp.aiB')}</span>
           </div>
           <div className="td-grid">
@@ -147,7 +183,10 @@ const AzzarTaskDetail = memo(() => {
                       <div className="td-draft-h">
                         <span className="td-draft-n">{t(`tp.d${i + 1}label`)}</span>
                         <span className="td-lang">{t(DRAFT_META[i].lang)}</span>
-                        <span className="td-ai-tag">{t('tp.aiTag')}</span>
+                        <span className="td-ai-tag">
+                          <AiMark />
+                          <span>{t('tp.aiTag')}</span>
+                        </span>
                         <span className="td-day-t">{t(DRAFT_META[i].day)}</span>
                         {edited[i] ? (
                           <span className="ds-badge ds-badge--success">{t('tp.editedByYou')}</span>
@@ -172,7 +211,7 @@ const AzzarTaskDetail = memo(() => {
                 <div className="td-sec-h">
                   <h2>{t('tp.weekT')}</h2>
                 </div>
-                <div className="td-week">
+                <div className="td-week" id="week">
                   {DAYS.map((d, i) => {
                     const p = POSTS[i];
                     return (
@@ -190,7 +229,7 @@ const AzzarTaskDetail = memo(() => {
                     );
                   })}
                 </div>
-                <div className="td-plan">
+                <div className="td-plan" id="plan">
                   {PLAN.map((p, i) => (
                     <div key={i}>{pick(p)}</div>
                   ))}
@@ -205,7 +244,7 @@ const AzzarTaskDetail = memo(() => {
               </section>
             </div>
             <aside className="td-right">
-              <div>
+              <div id="decide">
                 {paused ? (
                   <div className="td-dec">
                     <div className="td-dec-h">
@@ -280,8 +319,10 @@ const AzzarTaskDetail = memo(() => {
                           style={{ height: 40, padding: '0 20px' }}
                           type="button"
                           onClick={() => {
-                            setState('progress');
-                            fireToast(t('mh.approvedMsg'));
+                            setState('delivered');
+                            setDoneSteps(5);
+                            setAuditExtra((prev) => [...prev, ['Drafts approved by you', 'اعتمدت المسودات']]);
+                            fireToast(t('tp.approvedMsg'));
                           }}
                         >
                           {t('tp.approve')}
@@ -290,7 +331,10 @@ const AzzarTaskDetail = memo(() => {
                           className="ds-btn--ghost"
                           style={{ height: 40, padding: '0 20px' }}
                           type="button"
-                          onClick={() => setRejecting((v) => !v)}
+                          onClick={() => {
+                            setRejecting((v) => !v);
+                            setReasonErr(false);
+                          }}
                         >
                           {t('tp.reject')}
                         </button>
@@ -316,9 +360,13 @@ const AzzarTaskDetail = memo(() => {
                                   setReasonErr(true);
                                   return;
                                 }
-                                setState('declined');
+                                setState('stopped');
                                 setRejecting(false);
-                                fireToast(t('mh.rejectedMsg'));
+                                setAuditExtra((prev) => [
+                                  ...prev,
+                                  ['Approval rejected by you, reason recorded', 'رفضت الموافقة، والسبب مسجل'],
+                                ]);
+                                fireToast(t('tp.rejectedMsg'));
                               }}
                             >
                               {t('tp.confirmReject')}
@@ -327,7 +375,10 @@ const AzzarTaskDetail = memo(() => {
                               className="ds-btn--ghost"
                               style={{ height: 36, padding: '0 16px' }}
                               type="button"
-                              onClick={() => setRejecting(false)}
+                              onClick={() => {
+                                setRejecting(false);
+                                setReasonErr(false);
+                              }}
                             >
                               {t('tp.cancel')}
                             </button>
@@ -336,17 +387,24 @@ const AzzarTaskDetail = memo(() => {
                       ) : null}
                     </div>
                   </div>
-                ) : null}
+                ) : (
+                  <div className="td-state">
+                    <StChip id={state} />
+                    <span className="td-dec-p" style={{ color: 'var(--ds-text)' }}>
+                      {t(state === 'delivered' ? 'tp.approvedMsg' : 'tp.rejectedMsg')}
+                    </span>
+                  </div>
+                )}
               </div>
               <section className="td-sec td-sec--tight">
                 <div className="td-sec-h">
                   <h2>{t('tp.researchT')}</h2>
                 </div>
                 <p className="td-note td-note--blk">{t('tp.researchNote')}</p>
-                <div className="td-src">
+                <div className="td-src" id="sources">
                   {SOURCES.map((s, i) => (
                     <div className="td-srow" key={i}>
-                      <span className="td-sn">{dg(i + 1, ar)}</span>
+                      <span className="td-sn">{i + 1}</span>
                       <div>
                         <span className="td-st-t">{pick(s)}</span>
                         <span className="td-sk">{t(SRC_KIND[i])}</span>
@@ -365,8 +423,8 @@ const AzzarTaskDetail = memo(() => {
                 <div className="td-sec-h">
                   <h2>{t('tp.auditT')}</h2>
                 </div>
-                <ol className="td-audit">
-                  {AUDIT.map((a, i) => (
+                <ol className="td-audit" id="audit">
+                  {AUDIT.concat(auditExtra).map((a, i) => (
                     <li key={i}>{pick(a)}</li>
                   ))}
                 </ol>
@@ -376,11 +434,12 @@ const AzzarTaskDetail = memo(() => {
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <button
               className="ds-btn--ghost"
+              id="pausebtn"
               style={{ fontSize: 12.5, height: 34 }}
               type="button"
               onClick={() => setPaused((v) => !v)}
             >
-              {t('tp.pauseToggle')}
+              <span>{t(paused ? 'tp.pauseBack' : 'tp.pauseToggle')}</span>
             </button>
           </div>
         </div>
@@ -388,7 +447,7 @@ const AzzarTaskDetail = memo(() => {
       <div className={`ds-toast${toast ? ' show' : ''}`} role="status">
         {toast}
       </div>
-    </div>
+    </>
   );
 });
 
