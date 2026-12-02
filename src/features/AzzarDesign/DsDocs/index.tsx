@@ -1,163 +1,113 @@
 'use client';
 
 import '../azzar-ds.css';
+import './ds-ds-docs.css';
 
-import { memo } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { StChip } from '../St';
+import engineSrc from './engine.approved.js?raw';
 
-/** Page strings from the approved static page (short keys collide across pages, so kept local). TODO(wire). */
-const L = {
-  h1: ['AZZAR design system', 'نظام تصميم أذار'],
-  sub: ['The rules and tokens every screen follows. This page is the reference.', 'القواعد والرموز التي تتبعها كل شاشة. هذه الصفحة هي المرجع.'],
-  sLogo: ['Logo', 'الشعار'],
-  logoB: ['The Pearl mark is the logo. It is also the orchestrator avatar. One mark, one meaning, everywhere.', 'علامة اللؤلؤة هي الشعار، وهي أيضًا صورة المنسّق. علامة واحدة ومعنى واحد في كل مكان.'],
-  sColor: ['Color', 'الألوان'],
-  cBg: ['Background', 'الخلفية'],
-  cSurf: ['Surface', 'السطح'],
-  cLine: ['Line', 'الخط'],
-  cText: ['Text', 'النص'],
-  cMut: ['Muted', 'الخافت'],
-  cDan: ['Danger', 'الخطر'],
-  cSuc: ['Success', 'النجاح'],
-  cWar: ['Warning', 'التحذير'],
-  cInf: ['Info', 'المعلومة'],
-  cEdge: ['Pearl edge', 'حد اللؤلؤة'],
-  cEdgeN: ['The only gradient allowed in the product. Decorative, edges only.', 'التدرج الوحيد المسموح به في المنتج. زخرفي، على الحواف فقط.'],
-  sType: ['Type', 'الخط'],
-  tH: ['Headline, 650', 'عنوان، ٦٥٠'],
-  tB: ['Body, 400', 'نص، ٤٠٠'],
-  tM: ['Meta, 400 muted', 'بيانات، ٤٠٠ خافت'],
-  sStatus: ['Status', 'الحالة'],
-  statusN: ['Every task state is a drawn figure plus words. Never color alone.', 'كل حالة مهمة هي رسمة مرسومة مع كلمات. ليس اللون وحده أبدًا.'],
-  sProv: ['AI provenance', 'إثبات الذكاء'],
-  provB: ['AI-made content carries this chip: the avatar mark at 16px plus plain words. The old blue pill, sparkle and wand icons are banned.', 'المحتوى المولّد يحمل هذا الشيب: علامة الأفاتار ١٦px مع كلمات بسيطة. الـ pill الأزرق القديم وأيقونات sparkle وwand ممنوعة.'],
-  sRules: ['Rules', 'القواعد'],
-  r1: ['Dark only in the app. The identity pack keeps light assets for surfaces that need them.', 'داكن فقط في التطبيق. تحتفظ حزمة الهوية بأصول فاتحة للأسطح التي تحتاجها.'],
-  r2: ['No gradients except the Pearl edge.', 'لا تدرجات إلا حد اللؤلؤة.'],
-  r3: ['No bullet, dot or dash glyphs in rendered output or CSS markers.', 'لا نقاط ولا شرطات في النص المعروض ولا في علامات CSS.'],
-  r4: ['No stock icons. Every icon is drawn in the DS stroke style.', 'لا أيقونات جاهزة. كل أيقونة مرسومة بأسلوب خط النظام.'],
-  r5: ['English and Arabic, full RTL. Latin AZZAR in the interface, أذار in Arabic prose.', 'إنجليزي وعربي، RTL كامل. AZZAR لاتيني في الواجهة، وأذار في النص العربي.'],
-  r6: ['Money in EGP and ج.م. Work items are Tasks, always.', 'المال بالجنيه، ج.م. عناصر العمل هي مهام دائمًا.'],
-  r7: ['AI content gets the provenance chip.', 'محتوى الذكاء يأخذ شيب الإثبات.'],
-  prov: ['AI-generated', 'مولّد بالذكاء'],
-} as const;
+/* Key prefix: the approved page uses short data-i18n keys ("h1", "sub", ...)
+   that collide across the auth screens, so its dict lives under dsd.* in
+   design.json and every lookup goes through P. */
+const P = 'dsd.';
 
-const Badge = ({ size }: { size: number }) => (
-  <span className="azzar-badge azzar-badge--lg" style={{ height: size, width: size }}>
-    <svg aria-label="AZZAR" role="img" viewBox="0 0 256 256">
-      <circle className="azz-av-bg" cx="128" cy="128" r="112" />
-      <path
-        className="azz-av-st"
-        d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="26"
-      />
-      <circle className="azz-av-dot" cx="52" cy="172" r="17" />
-    </svg>
-  </span>
-);
+export const DsDocs = memo(function DsDocs() {
+  const { i18n, t } = useTranslation('design');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const i18nRef = useRef({ ar: () => false, t: (k: string) => k, lang: () => 'en' });
+  i18nRef.current = {
+    ar: () => i18n.language.startsWith('ar'),
+    t,
+    lang: () => (i18n.language.startsWith('ar') ? 'ar' : 'en'),
+  };
 
-const AzzarDsDocs = memo(() => {
-  const { i18n } = useTranslation('design');
-  const ar = i18n.language.startsWith('ar');
-  const pick = (pair: readonly [string, string]) => (ar ? pair[1] : pair[0]);
+  /* Approved apply(): fills data-i18n/-ph/-aria; replicated container-scoped
+     with the page key prefix. */
+  const apply = (root: HTMLElement) => {
+    const tt = i18nRef.current.t;
+    root.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = tt(P + (el.getAttribute('data-i18n') || ''));
+    });
+    root.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+      (el as HTMLInputElement).placeholder = tt(P + (el.getAttribute('data-i18n-ph') || ''));
+    });
+    root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      el.setAttribute('aria-label', tt(P + (el.getAttribute('data-i18n-aria') || '')));
+    });
+    /* Approved apply() also flips the lang button label; replicated so in-app
+       language toggles match the approved engine's set(). */
+    const lb = root.querySelector('#langbtn');
+    if (lb) lb.textContent = i18nRef.current.ar() ? 'EN' : 'عربي';
+  };
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const $ = (s: string, r?: ParentNode) => (r || root).querySelector(s);
+    const $$ = (s: string, r?: ParentNode) => Array.from((r || root).querySelectorAll(s));
+    const I18N = {
+      ar: () => i18nRef.current.ar(),
+      t: (k: string) => (k.startsWith('st.') ? i18nRef.current.t(k) : i18nRef.current.t(P + k)),
+      lang: () => i18nRef.current.lang(),
+      apply: () => apply(root),
+      set: (l: string) => {
+        if (l !== i18nRef.current.lang()) i18n.changeLanguage(l);
+        else apply(root);
+      },
+    };
+    const toast = () => {};
+    /* Approved order: the i18n apply runs BEFORE the engine, so engine init
+       (e.g. signup score()) wins over the static markup's data-i18n values. */
+    apply(root);
+    const run = new Function('$', '$$', 'I18N', 'toast', engineSrc);
+    run($, $$, I18N, toast);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const swatches: Array<[readonly [string, string], string]> = [
-    [L.cBg, 'var(--ds-bg)'],
-    [L.cSurf, 'var(--ds-surface)'],
-    [L.cLine, 'var(--ds-line-strong)'],
-    [L.cText, 'var(--ds-text)'],
-    [L.cMut, 'var(--ds-muted)'],
-    [L.cDan, 'var(--ds-danger)'],
-    [L.cSuc, 'var(--ds-success)'],
-    [L.cWar, 'var(--ds-warning)'],
-    [L.cInf, 'var(--ds-info)'],
-    // Final Pearl edge stops (Hazem, msg 42629826): #bfe0ff/#e9cfff/#ffe6c2/#fff
-    [L.cEdge, 'linear-gradient(90deg,#bfe0ff,#e9cfff,#ffe6c2,#fff)'],
-  ];
-  const statuses = ['created', 'progress', 'input', 'approval', 'delivered', 'accepted', 'declined', 'stopped'];
-  const rules = [L.r1, L.r2, L.r3, L.r4, L.r5, L.r6, L.r7];
+  const lang = i18n.language;
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    apply(root);
+    document.dispatchEvent(new CustomEvent('lang'));
+     
+  }, [lang]);
 
   return (
-    <div className="azzar-ds" style={{ height: '100%', overflowY: 'auto', width: '100%' }}>
-      <div className="st-page ds-grain ds-aurora">
-        <div className="st-wrap">
-          <div className="st-brand">
-            <Badge size={30} />
-            <span className="azzar-wordmark">AZZAR</span>
-          </div>
-          <h1 className="st-h1">
-            <span>{pick(L.h1)}</span>{' '}
-          </h1>
-          <p className="st-sub">{pick(L.sub)}</p>
+    <div className="azzar-ds" ref={rootRef}>
+<div className="st-page ds-grain ds-aurora stpg-dsd">
+<button className="ds-icon-btn st-lang" id="langbtn" aria-label="Switch language">عربي</button>
+<div className="st-wrap">
+<div className="st-brand"><span className="azzar-badge azzar-badge--lg"><svg viewBox="0 0 256 256" role="img" aria-label="AZZAR"><circle className="azz-av-bg" cx="128" cy="128" r="112" /><path className="azz-av-st" d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168" fill="none" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" /><circle className="azz-av-dot" cx="52" cy="172" r="17" /></svg></span><span className="azzar-wordmark">AZZAR</span></div>
+<h1 className="st-h1"><span data-i18n="h1">{t('dsd.h1')}</span> </h1>
+<p className="st-sub" data-i18n="sub">{t('dsd.sub')}</p>
 
-          <div className="ds-sec">
-            <div className="ds-ct">{pick(L.sLogo)}</div>
-            <div className="ds-logo">
-              <Badge size={44} />
-              <p>{pick(L.logoB)}</p>
-            </div>
-          </div>
+<div className="ds-sec"><div className="ds-ct" data-i18n="sLogo">{t('dsd.sLogo')}</div>
+ <div className="ds-logo"><span className="azzar-badge azzar-badge--lg"><svg viewBox="0 0 256 256" role="img" aria-label="AZZAR"><circle className="azz-av-bg" cx="128" cy="128" r="112" /><path className="azz-av-st" d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168" fill="none" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" /><circle className="azz-av-dot" cx="52" cy="172" r="17" /></svg></span><p data-i18n="logoB">{t('dsd.logoB')}</p></div></div>
 
-          <div className="ds-sec">
-            <div className="ds-ct">{pick(L.sColor)}</div>
-            <div className="ds-sw">
-              {swatches.map(([label, bg]) => (
-                <span className="ds-swi" key={label[0]}>
-                  <i style={{ background: bg }} />
-                  <span>{pick(label)}</span>
-                </span>
-              ))}
-            </div>
-            <p className="ds-note">{pick(L.cEdgeN)}</p>
-          </div>
+<div className="ds-sec"><div className="ds-ct" data-i18n="sColor">{t('dsd.sColor')}</div>
+ <div className="ds-sw" id="dssw"></div>
+ <p className="ds-note" data-i18n="cEdgeN">{t('dsd.cEdgeN')}</p></div>
 
-          <div className="ds-sec">
-            <div className="ds-ct">{pick(L.sType)}</div>
-            <div className="ds-type">
-              <span className="ds-th">{pick(L.tH)}</span>
-              <span className="ds-tb">{pick(L.tB)}</span>
-              <span className="ds-tm">{pick(L.tM)}</span>
-            </div>
-          </div>
+<div className="ds-sec"><div className="ds-ct" data-i18n="sType">{t('dsd.sType')}</div>
+ <div className="ds-type"><span className="ds-th" data-i18n="tH">{t('dsd.tH')}</span><span className="ds-tb" data-i18n="tB">{t('dsd.tB')}</span><span className="ds-tm" data-i18n="tM">{t('dsd.tM')}</span></div></div>
 
-          <div className="ds-sec">
-            <div className="ds-ct">{pick(L.sStatus)}</div>
-            <div className="ds-sts">
-              {statuses.map((s) => (
-                <StChip id={s} key={s} size={15} />
-              ))}
-            </div>
-            <p className="ds-note">{pick(L.statusN)}</p>
-          </div>
+<div className="ds-sec"><div className="ds-ct" data-i18n="sStatus">{t('dsd.sStatus')}</div>
+ <div className="ds-sts" id="dssts"></div>
+ <p className="ds-note" data-i18n="statusN">{t('dsd.statusN')}</p></div>
 
-          <div className="ds-sec">
-            <div className="ds-ct">{pick(L.sProv)}</div>
-            <div className="ds-provr">
-              <span className="prov">
-                <Badge size={16} />
-                <span>{pick(L.prov)}</span>
-              </span>
-            </div>
-            <p className="ds-note">{pick(L.provB)}</p>
-          </div>
+<div className="ds-sec"><div className="ds-ct" data-i18n="sProv">{t('dsd.sProv')}</div>
+ <div className="ds-provr"><span className="prov"><span className="azzar-badge" style={{ width: '16px', height: '16px', display: 'inline-block' }}><svg viewBox="0 0 256 256" role="img" aria-label="AZZAR" style={{ width: '100%', height: '100%', display: 'block' }}><circle className="azz-av-bg" cx="128" cy="128" r="112" /><path className="azz-av-st" d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168" fill="none" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" /><circle className="azz-av-dot" cx="52" cy="172" r="17" /></svg></span><span data-i18n="prov">{t('dsd.prov')}</span></span></div>
+ <p className="ds-note" data-i18n="provB">{t('dsd.provB')}</p></div>
 
-          <div className="ds-sec">
-            <div className="ds-ct">{pick(L.sRules)}</div>
-            <ol className="ds-rules">
-              {rules.map((r) => (
-                <li key={r[0]}>{pick(r)}</li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
+<div className="ds-sec"><div className="ds-ct" data-i18n="sRules">{t('dsd.sRules')}</div>
+ <ol className="ds-rules"><li data-i18n="r1"></li><li data-i18n="r2"></li><li data-i18n="r3"></li><li data-i18n="r4"></li><li data-i18n="r5"></li><li data-i18n="r6"></li><li data-i18n="r7"></li></ol></div>
+</div>
+</div>
+
     </div>
   );
 });
 
-export default AzzarDsDocs;
+export default DsDocs;
