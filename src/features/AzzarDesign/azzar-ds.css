@@ -703,6 +703,7 @@ change brand.json. */
    :root box-sizing/safe-area stays skipped; scoped border-box already covers
    the subtree. The approved --ds-text-2 var is defined but unused, skipped. */
 html,body{height:100%;margin:0}
+body{overflow:hidden}
 [dir="rtl"] .azzar-ds .ds-grp svg{transform:scaleX(-1)}
 .azzar-ds,.azzar-ds{height:100%}
 .azzar-ds{margin:0;background:var(--ds-bg);color:var(--ds-text);font:var(--ds-fs-base)/1.5 var(--ds-font);-webkit-font-smoothing:antialiased;min-height:100vh}
