@@ -6,7 +6,7 @@ import './ds-mobile-home.css';
 import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import engineSrc from './engine.approved.js?raw';
+import engineSrc from './engine-home.approved.js?raw';
 
 /* Key prefix: the approved page uses short data-i18n keys ("h1", "sub", ...)
    that collide across the auth screens, so its dict lives under mbh.* in
@@ -36,6 +36,14 @@ export const AzzarMobileHome = memo(function AzzarMobileHome() {
     root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       el.setAttribute('aria-label', tt(P + (el.getAttribute('data-i18n-aria') || '')));
     });
+    /* Approved apply() also refreshes digit spans with Arabic-Indic digits under AR;
+       replicated here so in-app language toggles match the approved engine's set(). */
+    const dgf = (v: string) =>
+      i18nRef.current.ar()
+        ? v.replace(/[0-9]/g, (ch) => '٠١٢٣٤٥٦٧٨٩'[+ch]).replace(/([٠-٩])\.([٠-٩])/g, '$1٫$2')
+        : v;
+    const bc = root.querySelector('.mb-bell .cnt');
+    if (bc && bc.textContent === '3') bc.textContent = dgf('3');
   };
   useEffect(() => {
     const root = rootRef.current;
