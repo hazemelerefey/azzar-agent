@@ -277,7 +277,9 @@ const AzzarShell = memo<{ children: ReactNode }>(({ children }) => {
               <Icon n="brain" />
               <span className="lbl">{pick(L.memory)}</span>
             </Link>
-            <Link to="/help" {...(navCurrent('/help') ? { 'aria-current': 'page' } : {})}>
+            <Link to="/help" {...(navCurrent('/help') && pathname !== '/shell-help' ? { 'aria-current': 'page' } : {})}>
+              {/* Approved help page: its sidebar Help link carries no
+                  data-view, so the engine never marks it current. */}
               <Icon n="help" />
               <span className="lbl">{pick(L.help)}</span>
             </Link>
