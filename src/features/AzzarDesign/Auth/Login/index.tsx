@@ -53,20 +53,20 @@ export const Login = memo(function Login() {
       },
     };
     const toast = () => {};
+    /* Approved order: the i18n apply runs BEFORE the engine, so engine init
+       (e.g. signup score()) wins over the static markup's data-i18n values. */
+    apply(root);
     const run = new Function('$', '$$', 'I18N', 'toast', engineSrc);
     run($, $$, I18N, toast);
-    const id = window.setTimeout(() => apply(root), 0);
-    return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const lang = i18n.language;
   useEffect(() => {
-    document.dispatchEvent(new CustomEvent('lang'));
     const root = rootRef.current;
     if (!root) return undefined;
-    const id = window.setTimeout(() => apply(root), 0);
-    return () => window.clearTimeout(id);
+    apply(root);
+    document.dispatchEvent(new CustomEvent('lang'));
      
   }, [lang]);
 
