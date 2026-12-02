@@ -965,18 +965,6 @@ html,body{height:100%;margin:0}
 .ds-rules{margin:0;padding-inline-start:20px;display:grid;gap:9px;font:400 13px/1.6 var(--ds-font);color:var(--ds-text)}
 .ds-rules li::marker{color:var(--ds-muted)}
 
-/* first run setup checklist on home (page 23) */
-.fr-setup{border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);background:var(--ds-surface);padding:18px 22px 12px}
-.fr-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.fr-prog{font:600 11.5px var(--ds-font);color:var(--ds-muted);flex:none}
-.fr-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ds-line)}
-.fr-row .i{width:18px;height:18px;flex:none;color:var(--ds-muted)}
-.fr-row.done .i{color:var(--ds-success)}
-.fr-tx{flex:1;display:grid;gap:2px;min-width:0}
-.fr-tx b{font:600 13px var(--ds-font);color:var(--ds-text)}
-.fr-tx span{font:400 12px/1.5 var(--ds-font);color:var(--ds-muted)}
-.fr-act{flex:none;height:36px;padding:0 14px;font-size:12.5px}
-
 
 /* shell reskin: DS dark canvas + type on the app chrome (structure untouched) */
 .azzar-ds-shell{background:var(--ds-bg);color:var(--ds-text);font-family:var(--ds-font)}

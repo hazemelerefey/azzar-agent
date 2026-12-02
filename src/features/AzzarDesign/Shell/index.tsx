@@ -168,7 +168,7 @@ const AzzarShell = memo<{ children: ReactNode }>(({ children }) => {
   const navCurrent = (to: string) =>
     pathname === to ||
     pathname === `/shell-${to.slice(1)}` ||
-    (to === '/home' && pathname === '/shell-composer') ||
+    (to === '/home' && (pathname === '/shell-composer' || pathname === '/shell-first-run')) ||
     // Approved task detail keeps the Tasks nav item current.
     (to === '/tasks' && (pathname.startsWith('/task') || pathname.startsWith('/shell-task') || pathname.startsWith('/shell-workflow') || pathname.startsWith('/shell-newtask'))) ||
     // Approved department detail keeps the Departments nav item current.
