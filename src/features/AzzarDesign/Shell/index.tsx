@@ -306,15 +306,16 @@ const AzzarShell = memo<{ children: ReactNode }>(({ children }) => {
             </button>
             <button
               aria-label={pick(L.lang)}
-              type="button"
-              onClick={() => i18n.changeLanguage(ar ? 'en' : 'ar')}
               className="ds-icon-btn"
+              id="langbtn"
+              type="button"
               // Approved rule: the lang switch renders in Cairo under RTL.
               style={{
                 font: ar ? "600 12.5px 'Cairo',var(--ds-font)" : '600 12.5px var(--ds-font)',
                 padding: '0 12px',
                 width: 'auto',
               }}
+              onClick={() => i18n.changeLanguage(ar ? 'en' : 'ar')}
             >
               {ar ? 'EN' : 'عربي'}
             </button>
