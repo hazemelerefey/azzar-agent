@@ -1292,5 +1292,18 @@
   "mbt.tb.tasks": "Tasks",
   "mbt.tb.mk": "Marketplace",
   "mbt.tb.agents": "Agents",
-  "mbt.tb.menu": "Menu"
+  "mbt.tb.menu": "Menu",
+  "mbd.back": "Tasks",
+  "mbd.title": "Ramadan campaign plan and post drafts",
+  "mbd.meta": "Marketing, waiting for your approval",
+  "mbd.cost": "120.00",
+  "mbd.egp": "EGP",
+  "mbd.aiNote": "Each draft is labelled AI-generated.",
+  "mbd.draftT": "Draft, week one posts",
+  "mbd.draftB": "Post 1: The workshop opens its doors for Ramadan evenings. Post 2: A behind-the-scenes look at the new collection. Post 3: Customer stories from last Ramadan.",
+  "mbd.approve": "Approve",
+  "mbd.decline": "Decline",
+  "mbd.approved": "Approved",
+  "mbd.approvedD": "The plan is accepted. Marketing starts on the calendar.",
+  "mbd.prov": "AI-generated"
 }
