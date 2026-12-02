@@ -36,6 +36,10 @@ export const Onboarding = memo(function Onboarding() {
     root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       el.setAttribute('aria-label', tt(P + (el.getAttribute('data-i18n-aria') || '')));
     });
+    /* Approved apply() also flips the lang button label; replicated so in-app
+       language toggles match the approved engine's set(). */
+    const lb = root.querySelector('#langbtn');
+    if (lb) lb.textContent = i18nRef.current.ar() ? 'EN' : 'عربي';
   };
   useEffect(() => {
     const root = rootRef.current;
@@ -84,7 +88,7 @@ export const Onboarding = memo(function Onboarding() {
 <div id="p1">
  <h1 className="wz-h1"><span data-i18n="h1a">{t('auOnboard.h1a')}</span> </h1>
  <p className="wz-sub" data-i18n="suba">{t('auOnboard.suba')}</p>
- <div className="wz-field"><label className="ds-label" htmlFor="ws"><span data-i18n="wsname">{t('auOnboard.wsname')}</span></label><input className="ds-input" id="ws" type="text" value="Cairo Workshop" /></div>
+ <div className="wz-field"><label className="ds-label" htmlFor="ws"><span data-i18n="wsname">{t('auOnboard.wsname')}</span></label><input className="ds-input" id="ws" type="text" defaultValue="Cairo Workshop" /></div>
 </div>
 <div hidden id="p2">
  <h1 className="wz-h1"><span data-i18n="h1b">{t('auOnboard.h1b')}</span></h1>

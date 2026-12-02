@@ -45,6 +45,10 @@ export const AzzarMobileTask = memo(function AzzarMobileTask() {
     root.querySelectorAll('[data-dg]').forEach((el) => {
       el.textContent = dgf(el.getAttribute('data-dg') || '');
     });
+    /* Approved apply() also flips the lang button label; replicated so in-app
+       language toggles match the approved engine's set(). */
+    const lb = root.querySelector('#langbtn');
+    if (lb) lb.textContent = i18nRef.current.ar() ? 'EN' : 'عربي';
   };
   useEffect(() => {
     const root = rootRef.current;

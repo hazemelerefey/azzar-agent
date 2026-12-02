@@ -36,6 +36,10 @@ export const ResetPassword = memo(function ResetPassword() {
     root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       el.setAttribute('aria-label', tt(P + (el.getAttribute('data-i18n-aria') || '')));
     });
+    /* Approved apply() also flips the lang button label; replicated so in-app
+       language toggles match the approved engine's set(). */
+    const lb = root.querySelector('#langbtn');
+    if (lb) lb.textContent = i18nRef.current.ar() ? 'EN' : 'عربي';
   };
   useEffect(() => {
     const root = rootRef.current;

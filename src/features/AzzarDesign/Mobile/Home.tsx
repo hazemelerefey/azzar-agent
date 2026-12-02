@@ -44,6 +44,10 @@ export const AzzarMobileHome = memo(function AzzarMobileHome() {
         : v;
     const bc = root.querySelector('.mb-bell .cnt');
     if (bc && bc.textContent === '3') bc.textContent = dgf('3');
+    /* Approved apply() also flips the lang button label; replicated so in-app
+       language toggles match the approved engine's set(). */
+    const lb = root.querySelector('#langbtn');
+    if (lb) lb.textContent = i18nRef.current.ar() ? 'EN' : 'عربي';
   };
   useEffect(() => {
     const root = rootRef.current;

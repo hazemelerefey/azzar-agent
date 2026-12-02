@@ -36,6 +36,10 @@ export const VerifyEmail = memo(function VerifyEmail() {
     root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       el.setAttribute('aria-label', tt(P + (el.getAttribute('data-i18n-aria') || '')));
     });
+    /* Approved apply() also flips the lang button label; replicated so in-app
+       language toggles match the approved engine's set(). */
+    const lb = root.querySelector('#langbtn');
+    if (lb) lb.textContent = i18nRef.current.ar() ? 'EN' : 'عربي';
   };
   useEffect(() => {
     const root = rootRef.current;
@@ -78,7 +82,7 @@ export const VerifyEmail = memo(function VerifyEmail() {
 <div className="au-brand"><span className="azzar-badge azzar-badge--lg"><svg aria-label="AZZAR" role="img" viewBox="0 0 256 256"><circle className="azz-av-bg" cx="128" cy="128" r="112" /><path className="azz-av-st" d="M80 176 C110 198 168 202 196 168 C220 138 210 96 176 78 C146 62 108 74 94 106 C84 130 90 156 106 168" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="26" /><circle className="azz-av-dot" cx="52" cy="172" r="17" /></svg></span><span className="azzar-wordmark">AZZAR</span></div>
 <h1 className="au-h1"><span data-i18n="h1">{t('auVerify.h1')}</span> </h1>
 <p className="au-sub" data-i18n="sub">{t('auVerify.sub')}</p>
-<div className="au-otp" id="otp"><input aria-label="digit 1" autoComplete="one-time-code" inputmode="numeric" maxlength="1" value="4" /><input aria-label="digit 2" autoComplete="one-time-code" inputmode="numeric" maxlength="1" value="2" /><input aria-label="digit 3" autoComplete="one-time-code" inputmode="numeric" maxlength="1" value="8" /><input aria-label="digit 4" autoComplete="one-time-code" inputmode="numeric" maxlength="1" value="" /><input aria-label="digit 5" autoComplete="one-time-code" inputmode="numeric" maxlength="1" value="" /><input aria-label="digit 6" autoComplete="one-time-code" inputmode="numeric" maxlength="1" value="" /></div>
+<div className="au-otp" id="otp"><input aria-label="digit 1" autoComplete="one-time-code" inputMode="numeric" maxLength="1" defaultValue="4" /><input aria-label="digit 2" autoComplete="one-time-code" inputMode="numeric" maxLength="1" defaultValue="2" /><input aria-label="digit 3" autoComplete="one-time-code" inputMode="numeric" maxLength="1" defaultValue="8" /><input aria-label="digit 4" autoComplete="one-time-code" inputMode="numeric" maxLength="1" defaultValue="" /><input aria-label="digit 5" autoComplete="one-time-code" inputMode="numeric" maxLength="1" defaultValue="" /><input aria-label="digit 6" autoComplete="one-time-code" inputMode="numeric" maxLength="1" defaultValue="" /></div>
 <div className="au-err" id="err"><svg className="i" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.4v.2" /></svg><span data-i18n="err">{t('auVerify.err')}</span></div>
 <button className="ds-btn au-btn" id="go"><span data-i18n="verify">{t('auVerify.verify')}</span></button>
 <div className="au-row" style={{ margin: '14px 0 0' }}><button className="au-link" data-i18n="resend" id="resend">{t('auVerify.resend')}</button><button className="au-link" data-i18n="change">{t('auVerify.change')}</button></div>
