@@ -1,0 +1,53 @@
+/* scoped from approved azzar page css */
+.azzar-ds .st-page.stpg-bil{min-height:100vh;background:var(--ds-bg);color:var(--ds-text);font:var(--ds-fs-base)/1.5 var(--ds-font);position:relative;padding:48px 20px 80px}
+.azzar-ds .stpg-bil .st-lang{position:fixed;top:16px;inset-inline-end:16px;z-index:30;width:auto;padding:0 12px;font:600 12.5px var(--ds-font)}
+.azzar-ds .stpg-bil .st-wrap{width:min(920px,100%);margin:0 auto}
+/* cross-page: other standalone pages use st-wrap 880px; billing is 920px. 3-class anchor wins here. */
+.azzar-ds .st-brand{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.azzar-ds .st-brand .azzar-badge--lg{width:30px;height:30px}
+.azzar-ds .st-brand .azzar-badge--lg svg{width:100%;height:100%;display:block}
+.azzar-ds .azzar-wordmark{font-family:'Clash Display','Inter',sans-serif;font-weight:600;font-size:18px;letter-spacing:.01em;color:#F6F5F1}
+.azzar-ds .st-h1{font:650 23px/1.25 var(--ds-font);color:var(--ds-text);margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.azzar-ds .st-sub{font:400 13.5px/1.6 var(--ds-font);color:var(--ds-muted);margin:0 0 26px}
+@keyframes lcrot{to{transform:rotate(360deg)}}
+.azzar-ds .bl-grid{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+@media (max-width:860px){.azzar-ds .bl-grid{grid-template-columns:1fr}}
+.azzar-ds .bl-col{display:grid;gap:14px}
+.azzar-ds .bl-card{border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);background:var(--ds-surface);padding:18px 20px}
+.azzar-ds .bl-ct{font:600 11px var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-muted);margin-bottom:14px}
+.azzar-ds .bl-u{display:grid;gap:7px;padding:11px 0;border-top:1px solid var(--ds-line)}
+.azzar-ds .bl-u:first-of-type{border-top:0;padding-top:0}
+.azzar-ds .bl-ur{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.azzar-ds .bl-ul{font:600 13px var(--ds-font);color:var(--ds-text)}
+.azzar-ds .bl-uv{font:500 12.5px var(--ds-font);color:var(--ds-text)}
+.azzar-ds .bl-up{font:400 11.5px var(--ds-font);color:var(--ds-muted)}
+.azzar-ds .bl-up.hot{color:var(--ds-warning);font-weight:600}
+.azzar-ds .bl-track{display:block;height:4px;border-radius:2px;background:var(--ds-line);overflow:hidden}
+.azzar-ds .bl-track i{display:block;height:100%;border-radius:2px;background:var(--ds-text)}
+.azzar-ds .bl-track.hot i{background:var(--ds-warning)}
+.azzar-ds .bl-un{font:400 11.5px/1.55 var(--ds-font);color:var(--ds-muted);margin:2px 0 0}
+.azzar-ds .bl-inv{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--ds-line);font:400 12.5px var(--ds-font);color:var(--ds-text);flex-wrap:wrap}
+.azzar-ds .bl-inv:first-of-type{border-top:0}
+.azzar-ds .bl-inv>span:first-child{flex:1;min-width:110px}
+.azzar-ds .bl-iv{font-weight:600}
+.azzar-ds .bl-iv i{font:400 10.5px var(--ds-font);color:var(--ds-muted);font-style:normal}
+.azzar-ds .bl-paid{font:600 11px var(--ds-font);color:var(--ds-success)}
+.azzar-ds .bl-pdf{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:1px solid var(--ds-line-strong);border-radius:var(--ds-r-md);font:600 11px var(--ds-font);color:var(--ds-text);cursor:pointer}
+.azzar-ds .bl-plan{display:flex;align-items:center;gap:10px}
+.azzar-ds .bl-plan b{font:650 17px var(--ds-font);color:var(--ds-text)}
+.azzar-ds .bl-pd{font:400 12.5px var(--ds-font);color:var(--ds-text-2,var(--ds-text));margin:8px 0 2px}
+.azzar-ds .bl-pm{font:400 12px var(--ds-font);color:var(--ds-muted);margin:0 0 12px}
+.azzar-ds .bl-pa{display:flex;gap:16px}
+.azzar-ds .bl-link{all:unset;font:500 12.5px var(--ds-font);color:var(--ds-text-2,var(--ds-text));text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ds-line-strong);cursor:pointer}
+.azzar-ds .bl-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;font:400 12.5px var(--ds-font);color:var(--ds-text)}
+.azzar-ds .bl-row b{font-weight:600}
+.azzar-ds .bl-row b i{font:400 10.5px var(--ds-font);color:var(--ds-muted);font-style:normal}
+.azzar-ds .bl-row.tot{border-top:1px solid var(--ds-line-strong);margin-top:6px;padding-top:12px;font-weight:600}
+.azzar-ds .bl-row.tot b{font:650 15px var(--ds-font)}
+.azzar-ds .bl-bn{display:flex;gap:9px;align-items:flex-start;font:400 11.5px/1.6 var(--ds-font);color:var(--ds-muted);margin:12px 0 0}
+.azzar-ds .bl-bn .i{flex:none;margin-top:2px}
+
+/* page overrides: approved block beats shared/leaked rules (dedupe skips) */
+.azzar-ds .st-page .i{vertical-align:middle}
+.azzar-ds .st-page .stm{flex:none}
+.azzar-ds .st-page .stm-crawl{animation:lcrot 2.4s linear infinite;transform-origin:center}
