@@ -1088,5 +1088,22 @@
   "provB": "AI-made content carries this chip: the avatar mark at 16px plus plain words. The old blue pill, sparkle and wand icons are banned.",
   "sRules": "Rules",
   "r4": "No stock icons. Every icon is drawn in the DS stroke style.",
-  "r6": "Money in EGP and ج.م. Work items are Tasks, always."
+  "r6": "Money in EGP and ج.م. Work items are Tasks, always.",
+  "auLogin.h1": "Log in to AZZAR",
+  "auLogin.sub": "Use your email to continue to your workspace.",
+  "auLogin.email": "Email",
+  "auLogin.emailPh": "you@company.com",
+  "auLogin.pass": "Password",
+  "auLogin.passPh": "Your password",
+  "auLogin.forgot": "Forgot password?",
+  "auLogin.show": "Show password",
+  "auLogin.hide": "Hide password",
+  "auLogin.login": "Log in",
+  "auLogin.noAcc": "New to AZZAR?",
+  "auLogin.create": "Create an account",
+  "auLogin.errCap": "State: wrong password",
+  "auLogin.err": "The email or password is incorrect. Try again.",
+  "auLogin.loadCap": "State: checking",
+  "auLogin.checking": "Checking...",
+  "auLogin.attempts": "3 attempts left before a 10 minute pause."
 }
